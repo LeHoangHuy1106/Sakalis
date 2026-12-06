@@ -586,3 +586,10 @@ body[data-page="home"] .site-head:before{content:"";position:absolute;left:0;rig
 .is-eink .stack-lines .stack-line{white-space:pre-wrap;overflow-wrap:anywhere}
 .is-eink .stack-sheet .stack-paper-content{overflow:auto;pointer-events:auto}
 .is-eink .eink-folio{margin-top:auto}
+
+/* Measure wrapped verse lines at their reading size, starting beneath the title. */
+.paper-stack-reader.is-eink .stack-sheet .stack-paper-content{justify-content:flex-start}
+.paper-stack-reader.is-eink .stack-sheet{gap:6px;padding:3.5% 5%}
+.paper-stack-reader.is-eink .stack-line{line-height:1.42}
+.paper-stack-reader.is-eink .stack-stanza-gap{display:block;height:.52em}
+.paper-stack-reader.is-eink .eink-heading h2{margin:.25em 0 .2em;font-size:clamp(17px,2.2vw,23px)}

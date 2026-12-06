@@ -231,6 +231,7 @@ function initializePaperStack(){
  const on=(el,type,fn,opts={})=>el?.addEventListener(type,fn,{...opts,signal});
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let eink=false;
+ let cardPages=[], paperLines=[];
  let pages=[],index=0,poem=null,active=false,busy=false,drag=null,animationTimer=null,resize=null,fontScale=1;
  const bound=(n,a,b)=>Math.max(a,Math.min(b,n));
  const parseLines=text=>{
@@ -256,12 +257,51 @@ function initializePaperStack(){
   element.innerHTML=`<div class="postcard-art" aria-hidden="true"></div><header class="postcard-heading"><div><span class="postcard-edition">SAKALIS · THIỆP THƠ</span><h2>${esc(poem.title)}</h2></div><div class="postcard-stamp" aria-hidden="true"><img src="${stamp}" alt="" draggable="false" onerror="this.onerror=null;this.src='./assets/images/image-05.webp'"><span>✳</span></div></header><div class="stack-paper-content"><div class="stack-lines">${lines}</div></div><footer class="stack-paper-foot"><span class="postcard-collection">${esc(poem.collection||'Sakalis')}</span><span class="postcard-index">${String(i+1).padStart(2,'0')} / ${String(pages.length).padStart(2,'0')}</span>${i===pages.length-1?'<span class="stack-signature">BNA</span>':'<span class="postcard-symbol" aria-hidden="true">❦</span>'}</footer>`;
   return element;
  }
+ function reflowPaper(content,holder){
+  const anchor=pages.slice(0,index).reduce((count,group)=>count+group.filter(Boolean).length,0);
+  holder.replaceChildren();
+  const fragment=document.createDocumentFragment();
+  for(const line of paperLines){
+   const row=document.createElement('span');
+   row.className=line?'stack-line':'stack-stanza-gap';
+   row.textContent=line;
+   fragment.append(row);
+  }
+  holder.append(fragment);
+  const available=content.clientHeight;
+  const groups=[];
+  let group=[],used=0,pendingGap=0;
+  for(const row of holder.children){
+   const height=row.getBoundingClientRect().height;
+   if(!row.textContent){pendingGap=height;continue;}
+   if(group.length && used+pendingGap+height>available){
+    groups.push(group);group=[];used=0;
+   }
+   if(group.length && pendingGap){group.push('');used+=pendingGap;}
+   group.push(row.textContent);used+=height;pendingGap=0;
+  }
+  if(group.length)groups.push(group);
+  pages=groups.length?groups:[['Bài thơ chưa có nội dung.']];
+  index=0;
+  let offset=0;
+  while(index<pages.length-1){
+   offset+=pages[index].filter(Boolean).length;
+   if(offset>anchor)break;
+   index++;
+  }
+  render();
+ }
  function fit(){
   if(!active||!deck.isConnected)return;
   const top=deck.querySelector('.stack-sheet--top');if(!top)return;
   deck.style.removeProperty('--stack-font-size');
   const content=top.querySelector('.stack-paper-content'),holder=top.querySelector('.stack-lines');
   if(!holder||!content.clientHeight||!holder.clientWidth)return;
+  if(eink){
+   deck.style.setProperty('--stack-font-size',Math.max(12,18*fontScale)+'px');
+   reflowPaper(content,holder);
+   return;
+  }
   const css=getComputedStyle(holder),base=parseFloat(css.fontSize)*fontScale;
   const ctx=document.createElement('canvas').getContext('2d');if(!ctx||!base)return;
   ctx.font=`${eink?500:400} ${base}px ${css.fontFamily}`;
@@ -282,7 +322,7 @@ function initializePaperStack(){
   label.textContent=`Trang ${index+1} / ${pages.length}`;
   seek.max=String(pages.length);seek.value=String(index+1);
   prev.disabled=index===0;next.disabled=index===pages.length-1;
-  requestAnimationFrame(fit);
+  if(!eink)requestAnimationFrame(fit);
  }
  function go(target,dragX=0){
   target=bound(target,0,pages.length-1);
@@ -306,7 +346,12 @@ function initializePaperStack(){
  }
  function setMode(mode){
   const stack=mode!=='scroll';
-  eink=mode==='eink';
+  const nextEink=mode==='eink';
+  if(eink!==nextEink){
+   pages=nextEink?[paperLines]:cardPages;
+   index=0;
+  }
+  eink=nextEink;
   clearTimeout(animationTimer);busy=false;drag=null;
   reader.classList.toggle('is-eink',eink);
   reader.setAttribute('aria-label',eink?'Đọc giấy':'Đọc thơ dạng xấp thiệp');
@@ -359,10 +404,11 @@ function initializePaperStack(){
  });
  on(document,'fullscreenchange',()=>{full.querySelector('span').textContent=document.fullscreenElement===reader?'Thoát toàn màn hình':'Toàn màn hình';requestAnimationFrame(fit);});
  on(document,'keydown',e=>{if(e.key==='Escape')document.documentElement.classList.remove('sakalis-stack-fullscreen');});
- if(typeof ResizeObserver!=='undefined'){resize=new ResizeObserver(fit);resize.observe(stage);}else on(window,'resize',fit);
+ if(typeof ResizeObserver!=='undefined'){resize=new ResizeObserver(fit);resize.observe(deck);}else on(window,'resize',fit);
+ on(document.fonts,'loadingdone',fit);
  document.fonts?.ready.then(()=>{if(!signal.aborted)fit();});
  return {
-  setFont(value){fontScale=value/24;fit();},setPoem(p){poem=p;pages=parseLines(p.content);index=0;setMode('scroll');},
+  setFont(value){fontScale=value/24;fit();},setPoem(p){poem=p;cardPages=parseLines(p.content);pages=cardPages;paperLines=String(p.content||'').normalize('NFC').replace(/\r\n?/g,'\n').split('\n').map(line=>line.trim()?line:'');index=0;setMode('scroll');},
   refresh:fit,
   destroy(){ctrl.abort();clearTimeout(animationTimer);resize?.disconnect();document.documentElement.classList.remove('sakalis-stack-fullscreen');}
  };
