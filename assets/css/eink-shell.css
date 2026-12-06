@@ -1,0 +1,130 @@
+/* Shared electronic-paper surface and matte bezel. */
+:root{
+  --bezel:clamp(5px,1.15vw,18px);
+  --ink:#1d1e1c; --grey:#545650; --muted:#53544f;
+  --ivory:#d3d3cf; --paper:#d9d9d5; --paper-light:#e1e1dd;
+  --canvas:#d3d3cf; --stone:#bdbeb8; --line:#a7a8a1;
+  --accent:#363834; --dark:#272825;
+  --depth:0 2px 4px #20202016; --shadow:var(--depth);
+  --serif:'Sakalis E Ink',Georgia,serif;
+  --sheet-grain:linear-gradient(#d3d3cfee,#d3d3cfee),url('../images/eink-grain.png');
+  scroll-padding-block:calc(var(--bezel) + 12px);
+  accent-color:#42443f;
+}
+html{background:#343533}
+body{
+  min-width:0;min-height:100dvh;margin:0;padding:var(--bezel);
+  color:var(--ink);background:var(--sheet-grain);
+}
+html::after{
+  content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;
+  border:var(--bezel) solid #323331;border-radius:calc(var(--bezel) + 5px);
+  box-shadow:inset 0 0 0 1px #555652,inset 0 2px 7px #1a1a1a38,0 0 0 30px #323331;
+}
+body::after,body::before{display:none}
+#app,.studio-app{min-height:calc(100dvh - 2 * var(--bezel))}
+.site-head,.topbar{background:#dcdcd8;color:var(--ink);border-color:#9fa09a}
+.head-top{height:26px;color:#53554e;border-color:var(--line)}
+.head-main{min-height:60px}
+.brand-symbol,.marquee-ribbon div{animation:none}
+.shell{max-width:1190px}
+.nav-links a,.head-season{color:#40423d}
+.nav-links a[aria-current="page"]{color:#151614;text-decoration:underline;text-underline-offset:.43em}
+.hero-watercolor{
+  background:var(--sheet-grain);border:1px solid #abadA5;
+  border-radius:5px;box-shadow:inset 0 1px 5px #34343217;
+}
+.hero-watercolor__art,.hero-watercolor::before,.hero-watercolor::after,
+.feature-layout,.poem-gallery,.archive-card,.chapter-card,.detail-portrait,
+.volume-book-mount,.volume-hero,.collection-card,.hero-art{filter:grayscale(1)}
+.hero-watercolor__copy h1,.hero-watercolor__copy h1 em,.section-title h2,.detail-title-block h1{
+  color:#232421;font-family:var(--serif);font-weight:500;
+}
+.hero-watercolor__copy em,.section-title h2 em{color:#51534e}
+.hero-watercolor__copy p,.hero-watercolor__eyebrow{color:#43443f}
+.site-head,.site-footer,.nav-mobile,.library-page,.volume-page,.collection-page,.home-section,.related-wrap,.detail-intro{filter:grayscale(1)}
+body[data-page] img{filter:grayscale(1)}
+.filter-panel,.detail-aside-info,.reading-toolbar,.reader-settings,.volume-chapters,.collection-detail-page .volume-endnote{
+  background-color:var(--paper);border-color:var(--line);box-shadow:none;
+}
+.detail-aside,.volume-mobile-index,.detail-next,.poem-actions{filter:grayscale(1)}
+.button-ink,.load-more{background:#30322e;color:#f1f1eb;border-color:#30322e}
+.button-ghost,.filter-selects select,.search-box,.reading-modes{border-color:#969890}
+.paper-stack-reader.is-eink .stack-deck{box-shadow:0 2px 8px #18181825}
+::selection{background:#40423e;color:white}
+:where(a,button,input,select,textarea,[contenteditable]):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* Studio controls use ink tones. Cover artwork and colour samples retain their editing values. */
+.studio-app .topbar{top:var(--bezel);background:#30312f;color:#f0f0eb}
+.studio-app .topbar-actions,.studio-app .brand-wrap,.studio-app .editor-statusbar{filter:grayscale(1)}
+.studio-app .covers-sidebar,.studio-app .inspector-sidebar{background:#dbdcd6;border-color:#a9aaa4}
+.studio-app .creative-workspace{background:var(--sheet-grain)}
+.studio-app .workspace-head,.studio-app .inspector-intro,.studio-app .aside-head,.studio-app .gallery-head{filter:grayscale(1)}
+.studio-app .form-control{background:#eeeee9;border-color:#a2a39c;color:#252622}
+.studio-app .editor-toolbar{background:#dedfd9;border-color:#a4a69e}
+.studio-app .top-button-accent{background:#dedfd9;color:#272924}
+@media(max-width:700px){
+  :root{--bezel:5px}
+  .head-main{min-height:52px}
+  .head-top{height:22px}
+  .studio-app .topbar{top:var(--bezel)}
+}
+@media print{
+  html::after{display:none}
+  body{padding:0;background:white}
+}
+.reading-area[data-reader-paper="ivory"]{
+  --reader-paper:#d8d8d3;--reader-paper-alt:#c9cac4;
+  --reader-ink:#21221f;--reader-muted:#53554f;--reader-stroke:#9ea098;
+}
+.book-shelf,.collection-hero,.collection-toolbar,.mood-gallery,.volume-book-object{filter:grayscale(1)}
+.studio-app .editable-content{color:var(--ink)}
+@media(max-width:360px){:root{--bezel:3px}}
+
+body{padding:0;background:#e9e9e7;color:#232421}
+html::after{display:none}
+.reader-console{width:min(100% - 20px,536px);margin:0 auto;padding:8px 0 12px}
+.console-bar,.console-keys,.console-drawer header,.console-type{display:flex;align-items:center;gap:8px}
+.console-bar{height:44px;font:600 13px/1.3 system-ui,sans-serif}
+.console-bar button,.console-keys button,.console-drawer button{font:inherit;color:#32332f;border:0;background:transparent;cursor:pointer}
+.console-bar button{min-height:36px;white-space:nowrap}
+.console-caption{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-left:1px solid #bbb;padding-left:10px}
+.console-type{margin-left:auto}
+.console-type[hidden],.console-reading-options[hidden]{display:none}
+.console-device{background:linear-gradient(#393a39e8,#292a2aec),url('../images/eink-grain.png');padding:23px 23px 0;border:1px solid #242522;border-radius:32px;box-shadow:0 13px 25px #2223,inset 0 1px 1px #fff4}
+.console-glass{height:clamp(330px,calc(100dvh - 188px),710px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--sheet-grain);border-radius:4px;box-shadow:inset 0 1px 7px #2225;position:relative;isolation:isolate;container-type:inline-size}
+.console-logo{text-align:center;font:italic 17px/44px Georgia,serif;color:#aaa}
+.console-keys{margin:12px auto 0;max-width:320px;justify-content:space-between;font:600 12px system-ui,sans-serif}
+.console-keys button{width:43px;height:38px;border:1px solid #bdbfb9;border-radius:8px;background:#eeefeb;font:24px/1 Georgia,serif}
+.console-keys button:disabled{opacity:.4}
+.console-glass :is(#app,.studio-app){min-height:0}
+.console-glass .site-head,.console-glass .site-footer,.console-glass #leaf-fall-layer{display:none}
+.console-glass .shell{width:calc(100% - 28px);margin-inline:auto}
+.console-glass .appear{opacity:1;transform:none}
+.console-drawer{width:min(calc(100% - 36px),340px);max-height:85dvh;overflow:auto;padding:22px;background:#deded8;border:1px solid #8a8c83;border-radius:12px;color:#242521;font:500 15px/1.5 system-ui,sans-serif}
+.console-drawer::backdrop{background:#20211e77}
+.console-drawer header{justify-content:space-between;margin-bottom:12px;font:600 22px Georgia,serif}
+.console-drawer a,.console-reading-options button{display:block;padding:9px 5px;width:100%;text-align:left;border-bottom:1px solid #bdbfb5;color:inherit;text-decoration:none}
+.console-drawer a:hover,.console-reading-options button:hover{background:#cfd0ca}
+.console-reading-options{margin-top:12px}
+.console-glass .detail-aside,.console-glass .archive-heading-art,.console-glass .volume-cover-display,.console-glass .result-intro,.console-glass .filter-top small{display:none}
+.console-glass :is(.detail-layout,.volume-cover-hero,.archive-heading,.collection-hero,.filter-row,.hero-watercolor,.feature-layout,.app-layout,.artboards){display:block;height:auto;min-height:0}
+.console-glass :is(.archive-grid,.chapter-grid,.book-shelf,.mood-gallery,.filter-selects){display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.console-glass .archive-card,.console-glass .chapter-card{min-height:165px}
+.console-glass .archive-heading,.console-glass .collection-hero,.console-glass .hero-watercolor,.console-glass .volume-cover-hero{padding:18px 10px}
+.console-glass .filter-panel{padding:12px}
+.console-glass .search-box{width:100%;margin-bottom:8px}
+.console-glass h1{font-size:clamp(24px,7cqw,38px);overflow-wrap:anywhere}
+.console-glass .studio-app .app-layout{display:flex;flex-direction:column}
+.console-glass .studio-app .app-layout>*{width:100%;position:static;display:block;max-height:none;overflow:visible}
+.console-glass .studio-app .creative-workspace{order:-1;padding:12px}
+.console-glass .studio-app .artboards>*{width:100%;max-width:100%;min-width:0}
+.console-glass .studio-app .topbar{position:static;height:auto;min-height:50px;flex-wrap:wrap;padding:8px}
+.console-glass .studio-app .paper,.console-glass .studio-app .paper-outer{min-width:0;max-width:100%}
+.console-glass .studio-app .cover-work-area{margin-bottom:12px}
+.reader-console.is-reading .console-glass{overflow:hidden}
+.is-reading .console-glass :is(.detail-intro,.reading-toolbar,.reader-settings,.poem-actions,.detail-next,.related-wrap,.volume-mobile-index,.stack-toolbar,.stack-nav,.stack-seek,.stack-hint,.volume-reading-index,.detail-aside){display:none!important}
+.is-reading .console-glass :is(#app,main,.detail-shell,#detail-container,.detail-layout,.reading-area,.paper-stack-reader,.stack-stage,.stack-deck){display:block!important;width:100%!important;max-width:none!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;background:none!important;filter:none!important}
+.is-reading .console-glass .stack-sheet--top{inset:0;border:0;border-radius:4px;box-shadow:inset 0 1px 7px #2225;padding:15px clamp(16px,5cqw,30px) 12px}
+.is-reading .console-glass .eink-heading h2{text-transform:none;margin:.55em 0 .35em}
+.is-reading .console-glass .stack-line{text-align:left}
+@media(max-width:500px){.reader-console{width:calc(100% - 12px);padding-top:2px}.console-device{padding:13px 13px 0;border-radius:21px}.console-logo{line-height:32px}.console-glass{height:clamp(320px,calc(100dvh - 156px),730px)}}

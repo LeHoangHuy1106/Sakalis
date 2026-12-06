@@ -509,7 +509,7 @@ function initChrome(){
 }
 
 
-function leafModeEnabled(){return localStorage.getItem('sakalis-falling-leaves')!=='off';}
+function leafModeEnabled(){return localStorage.getItem('sakalis-falling-leaves')==='on';}
 function updateLeafButtons(){const enabled=leafModeEnabled();document.querySelectorAll('#leaf-toggle,#leaf-toggle-mobile').forEach(btn=>{btn.classList.toggle('is-on',enabled);btn.setAttribute('aria-pressed',String(enabled));const textNode=btn.querySelector('span');if(textNode){textNode.textContent=btn.id==='leaf-toggle-mobile'?(enabled?'Tắt lá rụng':'Bật lá rụng'):(enabled?'Lá rụng':'Bật lá');}});}
 function renderLeafField(){const layer=document.getElementById('leaf-fall-layer');if(!layer)return;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!leafModeEnabled()||reduced){layer.innerHTML='';layer.hidden=true;document.body.classList.remove('leaves-on');updateLeafButtons();return;}const leaves=Array.from({length:18},(_,i)=>{const left=(Math.random()*100).toFixed(2);const delay=(-Math.random()*14).toFixed(2);const dur=(11+Math.random()*12).toFixed(2);const drift=(-80+Math.random()*160).toFixed(0);const size=(16+Math.random()*24).toFixed(0);const sway=(4+Math.random()*8).toFixed(2);const opacity=(.22+Math.random()*.3).toFixed(2);return `<span class="leaf-fall" style="--left:${left}%;--delay:${delay}s;--duration:${dur}s;--drift:${drift}px;--size:${size}px;--sway:${sway}s;--opacity:${opacity}">${svg('leaf',18)}</span>`;}).join('');layer.hidden=false;layer.innerHTML=leaves;document.body.classList.add('leaves-on');updateLeafButtons();}
 function setLeafMode(enabled){localStorage.setItem('sakalis-falling-leaves',enabled?'on':'off');renderLeafField();toast(enabled?'Đã bật lá rụng toàn trang.':'Đã tắt hiệu ứng lá rụng.');}
@@ -627,6 +627,7 @@ async function detail(){mount(`<div class="shell detail-shell"><div id="detail-l
  ${volumeItems.length?`<div class="volume-mobile-index">${volumeToc}</div>`:""}<div class="poem-actions"><span>Giữ lại một dòng chữ, giữ lại một cảm xúc.</span><button id="share-bottom" type="button">Chia sẻ bài thơ ${svg('north',16)}</button></div></div></div><section class="related-wrap">${sectionHead('04','NẾU BẠN CÒN MUỐN Ở LẠI','Đọc thêm <em>một trang nữa.</em>','Đến thư viện','./list.html')}${libraryCards(poems.filter(q=>q.id!==p.id).slice(0,3))}</section><div class="detail-next"><a href="${poemURL(prev)}"><span>← BÀI TRƯỚC</span><strong>${esc(prev.title)}</strong></a><span>✳</span><a href="${poemURL(next)}"><span>BÀI TIẾP →</span><strong>${esc(next.title)}</strong></a></div>`;busy.remove();area.hidden=false;bindBookmarks();
  // Never restore flip mode automatically. Readers always enter normal reading mode.
  const flip=initializePaperStack();currentFlip=flip;flip.setPoem(p);
+ document.querySelector('[data-reader-mode="eink"]').click();
  let font=Number(localStorage.getItem('sakalis-font-size')||24);
  const readingArea=document.querySelector('.reading-area');
  const options={gastie:'"FC Gastie", "Literata", Georgia, serif',literata:'"Literata", Georgia, serif',newsreader:'"Newsreader", Georgia, serif',georgia:'Georgia, serif',sans:'"Be Vietnam Pro", Arial, sans-serif'};
@@ -656,7 +657,12 @@ async function renderRoute(){
  try{
   // Một promise CSV dùng suốt vòng đời của tab; sessionStorage dùng lại khi refresh.
   await loadPoems(); if(token!==routeID)return;
-  if(page==='home')await home();else if(page==='list')await list();else if(page==='collection')await collection();else if(page==='collection-detail')await collectionDetail();else if(page==='detail')await detail();else await home();
+  if(page==='home' && args.get('view')!=='overview'){
+   const poems=newest(await loadPoems());
+   if(!poems.length){await home();return;}
+   args.set('id',String(poems[0].id));
+   await detail();
+  }else if(page==='home')await home();else if(page==='list')await list();else if(page==='collection')await collection();else if(page==='collection-detail')await collectionDetail();else if(page==='detail')await detail();else await home();
  }catch(e){console.error('[Sakalis SPA]',e);if(token===routeID)root.innerHTML=`<main class="fatal-fallback">${errorMarkup(e)}</main>`;}
 }
 function navigate(url,replace=false){
