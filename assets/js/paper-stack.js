@@ -7,6 +7,7 @@ export function initializePaperStack(){
  const ctrl=new AbortController(),signal=ctrl.signal;
  const on=(el,type,fn,opts={})=>el?.addEventListener(type,fn,{...opts,signal});
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let eink=false;
  let pages=[],index=0,poem=null,active=false,busy=false,drag=null,animationTimer=null,resize=null,fontScale=1;
  const bound=(n,a,b)=>Math.max(a,Math.min(b,n));
  const parseLines=text=>{
@@ -24,6 +25,10 @@ export function initializePaperStack(){
   const element=document.createElement('article');element.className=`stack-sheet stack-sheet--${role}`;element.dataset.index=i;element.dataset.design=String(i%3);
   if(role!=='top')element.setAttribute('aria-hidden','true');
   const lines=pages[i].map(line=>line?`<span class="stack-line">${esc(line)}</span>`:'<span class="stack-stanza-gap" aria-hidden="true"></span>').join('');
+  if(eink){
+   element.innerHTML=`<header class="eink-heading"><small>SAKALIS</small><h2>${esc(poem.title)}</h2></header><div class="stack-paper-content"><div class="stack-lines">${lines}</div></div><footer class="eink-folio">${i+1} / ${pages.length}</footer>`;
+   return element;
+  }
   const stamp=esc(photo(poem,i));
   element.innerHTML=`<div class="postcard-art" aria-hidden="true"></div><header class="postcard-heading"><div><span class="postcard-edition">SAKALIS · THIỆP THƠ</span><h2>${esc(poem.title)}</h2></div><div class="postcard-stamp" aria-hidden="true"><img src="${stamp}" alt="" draggable="false" onerror="this.onerror=null;this.src='./assets/images/image-05.webp'"><span>✳</span></div></header><div class="stack-paper-content"><div class="stack-lines">${lines}</div></div><footer class="stack-paper-foot"><span class="postcard-collection">${esc(poem.collection||'Sakalis')}</span><span class="postcard-index">${String(i+1).padStart(2,'0')} / ${String(pages.length).padStart(2,'0')}</span>${i===pages.length-1?'<span class="stack-signature">BNA</span>':'<span class="postcard-symbol" aria-hidden="true">❦</span>'}</footer>`;
   return element;
@@ -36,7 +41,7 @@ export function initializePaperStack(){
   if(!holder||!content.clientHeight||!holder.clientWidth)return;
   const css=getComputedStyle(holder),base=parseFloat(css.fontSize)*fontScale;
   const ctx=document.createElement('canvas').getContext('2d');if(!ctx||!base)return;
-  ctx.font=`400 ${base}px ${css.fontFamily}`;
+  ctx.font=`${eink?500:400} ${base}px ${css.fontFamily}`;
   let factor=1;
   for(const group of pages)for(const line of group){if(!line)continue;const width=ctx.measureText(line).width;if(width>holder.clientWidth-6)factor=Math.min(factor,(holder.clientWidth-6)/width);}
   const heightRequirement=Math.max(...pages.map(group=>group.reduce((sum,line)=>sum+(line?1.55:.6),0)));
@@ -47,9 +52,9 @@ export function initializePaperStack(){
   if(!pages.length)return;
   deck.replaceChildren();deck.classList.remove('stack-is-backward');
   // Paint text, artwork and footer on EVERY visible sheet, including those underneath.
-  if(index>0)deck.append(sheet(index-1,'previous'));
-  if(index+2<pages.length)deck.append(sheet(index+2,'back2'));
-  if(index+1<pages.length)deck.append(sheet(index+1,'back1'));
+  if(!eink && index>0)deck.append(sheet(index-1,'previous'));
+  if(!eink && index+2<pages.length)deck.append(sheet(index+2,'back2'));
+  if(!eink && index+1<pages.length)deck.append(sheet(index+1,'back1'));
   deck.append(sheet(index,'top'));
   label.textContent=`Trang ${index+1} / ${pages.length}`;
   seek.max=String(pages.length);seek.value=String(index+1);
@@ -60,7 +65,7 @@ export function initializePaperStack(){
   target=bound(target,0,pages.length-1);
   if(!active||busy||target===index)return false;
   const goingForward=target>index,old=deck.querySelector('.stack-sheet--top');
-  if(reduced){index=target;render();return true;}
+  if(reduced||eink){index=target;render();return true;}
   busy=true;index=target;render();
   const entering=deck.querySelector('.stack-sheet--top');
   old.className='stack-sheet stack-sheet--top stack-exit';old.dataset.index=String(goingForward?index-1:index+1);
@@ -76,9 +81,16 @@ export function initializePaperStack(){
   animationTimer=setTimeout(()=>{old.remove();entering.classList.remove('stack-under-enter');busy=false;fit();},580);
   return true;
  }
- function setMode(stack){
+ function setMode(mode){
+  const stack=mode!=='scroll';
+  eink=mode==='eink';
+  clearTimeout(animationTimer);busy=false;drag=null;
+  reader.classList.toggle('is-eink',eink);
+  reader.setAttribute('aria-label',eink?'Đọc giấy':'Đọc thơ dạng xấp thiệp');
+  reader.querySelector('.stack-toolbar .eyebrow').textContent=eink?'ĐỌC GIẤY':'THIỆP THƠ';
+  reader.querySelector('.stack-hint').textContent=eink?'Vuốt trái hoặc phải để lật trang':'Vuốt trái hoặc phải để chuyển thiệp';
   active=stack;layout?.classList.toggle('is-paper-reading',stack);normal.hidden=stack;reader.hidden=!stack;
-  modes.forEach(button=>{const selected=button.dataset.readerMode===(stack?'stack':'scroll');button.classList.toggle('is-active',selected);button.setAttribute('aria-pressed',String(selected));});
+  modes.forEach(button=>{const selected=button.dataset.readerMode===mode;button.classList.toggle('is-active',selected);button.setAttribute('aria-pressed',String(selected));});
   if(stack){render();requestAnimationFrame(fit);}else{
    drag=null;clearTimeout(animationTimer);busy=false;
    if(document.fullscreenElement===reader)document.exitFullscreen?.().catch(()=>{});
@@ -86,7 +98,7 @@ export function initializePaperStack(){
    if(typeof readingFit==='function')requestAnimationFrame(readingFit);
   }
  }
- modes.forEach(b=>on(b,'click',()=>setMode(b.dataset.readerMode==='stack')));
+ modes.forEach(b=>on(b,'click',()=>setMode(b.dataset.readerMode)));
  on(prev,'click',()=>go(index-1));on(next,'click',()=>go(index+1));
  on(seek,'input',()=>{if(busy){clearTimeout(animationTimer);busy=false;}index=bound(Number(seek.value)-1,0,pages.length-1);render();});
  on(stage,'pointerdown',e=>{
@@ -100,6 +112,7 @@ export function initializePaperStack(){
   if(!drag.horizontal)return;
   const blocked=(dx>0&&index===0)||(dx<0&&index===pages.length-1);
   drag.dx=dx*(blocked?.18:1);
+  if(eink)return;
   deck.classList.toggle('stack-is-backward',dx>0);
   const top=deck.querySelector('.stack-sheet--top');if(top){top.style.transition='none';top.style.transform=`translateX(${drag.dx}px) rotate(${drag.dx/28}deg)`;}
  });
@@ -126,7 +139,7 @@ export function initializePaperStack(){
  if(typeof ResizeObserver!=='undefined'){resize=new ResizeObserver(fit);resize.observe(stage);}else on(window,'resize',fit);
  document.fonts?.ready.then(()=>{if(!signal.aborted)fit();});
  return {
-  setFont(value){fontScale=value/24;fit();},setPoem(p){poem=p;pages=parseLines(p.content);index=0;setMode(false);},
+  setFont(value){fontScale=value/24;fit();},setPoem(p){poem=p;pages=parseLines(p.content);index=0;setMode('scroll');},
   refresh:fit,
   destroy(){ctrl.abort();clearTimeout(animationTimer);resize?.disconnect();document.documentElement.classList.remove('sakalis-stack-fullscreen');}
  };

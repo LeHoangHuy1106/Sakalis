@@ -1,4 +1,4 @@
-/* SAKALIS v9 · Vanilla JavaScript / Classic bundle. */
+/* SAKALIS v10 · Vanilla JavaScript / Classic bundle. */
 'use strict';
 
 /* SAKALIS — Data adapter. Các endpoint được giữ nguyên từ source 2026. */
@@ -230,6 +230,7 @@ function initializePaperStack(){
  const ctrl=new AbortController(),signal=ctrl.signal;
  const on=(el,type,fn,opts={})=>el?.addEventListener(type,fn,{...opts,signal});
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let eink=false;
  let pages=[],index=0,poem=null,active=false,busy=false,drag=null,animationTimer=null,resize=null,fontScale=1;
  const bound=(n,a,b)=>Math.max(a,Math.min(b,n));
  const parseLines=text=>{
@@ -247,6 +248,10 @@ function initializePaperStack(){
   const element=document.createElement('article');element.className=`stack-sheet stack-sheet--${role}`;element.dataset.index=i;element.dataset.design=String(i%3);
   if(role!=='top')element.setAttribute('aria-hidden','true');
   const lines=pages[i].map(line=>line?`<span class="stack-line">${esc(line)}</span>`:'<span class="stack-stanza-gap" aria-hidden="true"></span>').join('');
+  if(eink){
+   element.innerHTML=`<header class="eink-heading"><small>SAKALIS</small><h2>${esc(poem.title)}</h2></header><div class="stack-paper-content"><div class="stack-lines">${lines}</div></div><footer class="eink-folio">${i+1} / ${pages.length}</footer>`;
+   return element;
+  }
   const stamp=esc(photo(poem,i));
   element.innerHTML=`<div class="postcard-art" aria-hidden="true"></div><header class="postcard-heading"><div><span class="postcard-edition">SAKALIS · THIỆP THƠ</span><h2>${esc(poem.title)}</h2></div><div class="postcard-stamp" aria-hidden="true"><img src="${stamp}" alt="" draggable="false" onerror="this.onerror=null;this.src='./assets/images/image-05.webp'"><span>✳</span></div></header><div class="stack-paper-content"><div class="stack-lines">${lines}</div></div><footer class="stack-paper-foot"><span class="postcard-collection">${esc(poem.collection||'Sakalis')}</span><span class="postcard-index">${String(i+1).padStart(2,'0')} / ${String(pages.length).padStart(2,'0')}</span>${i===pages.length-1?'<span class="stack-signature">BNA</span>':'<span class="postcard-symbol" aria-hidden="true">❦</span>'}</footer>`;
   return element;
@@ -259,7 +264,7 @@ function initializePaperStack(){
   if(!holder||!content.clientHeight||!holder.clientWidth)return;
   const css=getComputedStyle(holder),base=parseFloat(css.fontSize)*fontScale;
   const ctx=document.createElement('canvas').getContext('2d');if(!ctx||!base)return;
-  ctx.font=`400 ${base}px ${css.fontFamily}`;
+  ctx.font=`${eink?500:400} ${base}px ${css.fontFamily}`;
   let factor=1;
   for(const group of pages)for(const line of group){if(!line)continue;const width=ctx.measureText(line).width;if(width>holder.clientWidth-6)factor=Math.min(factor,(holder.clientWidth-6)/width);}
   const heightRequirement=Math.max(...pages.map(group=>group.reduce((sum,line)=>sum+(line?1.55:.6),0)));
@@ -270,9 +275,9 @@ function initializePaperStack(){
   if(!pages.length)return;
   deck.replaceChildren();deck.classList.remove('stack-is-backward');
   // Paint text, artwork and footer on EVERY visible sheet, including those underneath.
-  if(index>0)deck.append(sheet(index-1,'previous'));
-  if(index+2<pages.length)deck.append(sheet(index+2,'back2'));
-  if(index+1<pages.length)deck.append(sheet(index+1,'back1'));
+  if(!eink && index>0)deck.append(sheet(index-1,'previous'));
+  if(!eink && index+2<pages.length)deck.append(sheet(index+2,'back2'));
+  if(!eink && index+1<pages.length)deck.append(sheet(index+1,'back1'));
   deck.append(sheet(index,'top'));
   label.textContent=`Trang ${index+1} / ${pages.length}`;
   seek.max=String(pages.length);seek.value=String(index+1);
@@ -283,7 +288,7 @@ function initializePaperStack(){
   target=bound(target,0,pages.length-1);
   if(!active||busy||target===index)return false;
   const goingForward=target>index,old=deck.querySelector('.stack-sheet--top');
-  if(reduced){index=target;render();return true;}
+  if(reduced||eink){index=target;render();return true;}
   busy=true;index=target;render();
   const entering=deck.querySelector('.stack-sheet--top');
   old.className='stack-sheet stack-sheet--top stack-exit';old.dataset.index=String(goingForward?index-1:index+1);
@@ -299,9 +304,16 @@ function initializePaperStack(){
   animationTimer=setTimeout(()=>{old.remove();entering.classList.remove('stack-under-enter');busy=false;fit();},580);
   return true;
  }
- function setMode(stack){
+ function setMode(mode){
+  const stack=mode!=='scroll';
+  eink=mode==='eink';
+  clearTimeout(animationTimer);busy=false;drag=null;
+  reader.classList.toggle('is-eink',eink);
+  reader.setAttribute('aria-label',eink?'Đọc giấy':'Đọc thơ dạng xấp thiệp');
+  reader.querySelector('.stack-toolbar .eyebrow').textContent=eink?'ĐỌC GIẤY':'THIỆP THƠ';
+  reader.querySelector('.stack-hint').textContent=eink?'Vuốt trái hoặc phải để lật trang':'Vuốt trái hoặc phải để chuyển thiệp';
   active=stack;layout?.classList.toggle('is-paper-reading',stack);normal.hidden=stack;reader.hidden=!stack;
-  modes.forEach(button=>{const selected=button.dataset.readerMode===(stack?'stack':'scroll');button.classList.toggle('is-active',selected);button.setAttribute('aria-pressed',String(selected));});
+  modes.forEach(button=>{const selected=button.dataset.readerMode===mode;button.classList.toggle('is-active',selected);button.setAttribute('aria-pressed',String(selected));});
   if(stack){render();requestAnimationFrame(fit);}else{
    drag=null;clearTimeout(animationTimer);busy=false;
    if(document.fullscreenElement===reader)document.exitFullscreen?.().catch(()=>{});
@@ -309,7 +321,7 @@ function initializePaperStack(){
    if(typeof readingFit==='function')requestAnimationFrame(readingFit);
   }
  }
- modes.forEach(b=>on(b,'click',()=>setMode(b.dataset.readerMode==='stack')));
+ modes.forEach(b=>on(b,'click',()=>setMode(b.dataset.readerMode)));
  on(prev,'click',()=>go(index-1));on(next,'click',()=>go(index+1));
  on(seek,'input',()=>{if(busy){clearTimeout(animationTimer);busy=false;}index=bound(Number(seek.value)-1,0,pages.length-1);render();});
  on(stage,'pointerdown',e=>{
@@ -323,6 +335,7 @@ function initializePaperStack(){
   if(!drag.horizontal)return;
   const blocked=(dx>0&&index===0)||(dx<0&&index===pages.length-1);
   drag.dx=dx*(blocked?.18:1);
+  if(eink)return;
   deck.classList.toggle('stack-is-backward',dx>0);
   const top=deck.querySelector('.stack-sheet--top');if(top){top.style.transition='none';top.style.transform=`translateX(${drag.dx}px) rotate(${drag.dx/28}deg)`;}
  });
@@ -349,11 +362,69 @@ function initializePaperStack(){
  if(typeof ResizeObserver!=='undefined'){resize=new ResizeObserver(fit);resize.observe(stage);}else on(window,'resize',fit);
  document.fonts?.ready.then(()=>{if(!signal.aborted)fit();});
  return {
-  setFont(value){fontScale=value/24;fit();},setPoem(p){poem=p;pages=parseLines(p.content);index=0;setMode(false);},
+  setFont(value){fontScale=value/24;fit();},setPoem(p){poem=p;pages=parseLines(p.content);index=0;setMode('scroll');},
   refresh:fit,
   destroy(){ctrl.abort();clearTimeout(animationTimer);resize?.disconnect();document.documentElement.classList.remove('sakalis-stack-fullscreen');}
  };
 }
+
+
+/* One continuous book for every poem in a volume. */
+function initializeVolumeBook(poems, volumeName) {
+  const mount = document.getElementById('volume-book-mount');
+  if (!mount || !poems?.length) return;
+  const safe = (value) => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const pages = [{ type: 'cover', title: volumeName }];
+  const capacity = () => matchMedia('(max-width: 640px)').matches ? 12 : 16;
+  const makePages = () => {
+    pages.splice(1);
+    const max = capacity();
+    poems.forEach((poem, poemIndex) => {
+      const lines = String(poem.content || 'Bài thơ chưa có nội dung.').normalize('NFC').replace(/\r\n?/g, '\n').split('\n');
+      let chunks = [], chunk = [];
+      for (const line of lines) {
+        if (!line.trim()) { if (chunk.length && chunk.at(-1) !== '') chunk.push(''); continue; }
+        if (chunk.filter(Boolean).length >= max) { while (chunk.at(-1) === '') chunk.pop(); chunks.push(chunk); chunk = []; }
+        chunk.push(line);
+      }
+      while (chunk.at(-1) === '') chunk.pop();
+      if (chunk.length) chunks.push(chunk);
+      if (!chunks.length) chunks = [['Bài thơ chưa có nội dung.']];
+      chunks.forEach((chunkLines, part) => pages.push({type:'poem', poem, poemIndex, part, lines:chunkLines}));
+    });
+    pages.push({ type: 'end', title: volumeName });
+  };
+  makePages();
+  mount.innerHTML = `<section class="volume-reader" id="volume-reader" aria-label="Đọc tập thơ ${safe(volumeName)}">
+    <div class="volume-reader-heading"><div><span class="eyebrow">MỞ SÁCH / ĐỌC LIỀN MẠCH</span><h2>Một cuốn sách,<br><em>${safe(poems.length)} bài thơ.</em></h2><p>Các bài thơ được xếp theo thứ tự trong tập. Lật trang để đi từ bài này sang bài tiếp theo.</p></div><button class="volume-toc-toggle" id="volume-toc-toggle" type="button" aria-expanded="false" aria-controls="volume-toc">Mục lục <span>+</span></button></div>
+    <div class="volume-reader-layout"><nav class="volume-book-toc" id="volume-toc" aria-label="Mục lục tập thơ"><span class="volume-toc-label">TRONG CUỐN SÁCH</span>${poems.map((p,i)=>`<button type="button" data-poem-index="${i}"><span>${String(i+1).padStart(2,'0')}</span><strong>${safe(p.title)}</strong></button>`).join('')}</nav>
+    <div class="volume-book-area"><div class="volume-book-scene" id="volume-book-scene"><div class="volume-book-shadow"></div><div class="volume-book-object"><div class="volume-book-back"></div><article class="volume-book-page" id="volume-book-page" aria-live="polite"></article><button class="volume-book-cover" id="volume-book-cover" type="button" aria-label="Mở sách"><span>SAKALIS<br><small>TUYỂN TẬP THƠ</small></span><strong>${safe(volumeName)}</strong><i>❦</i><span class="volume-cover-byline">BNA · ${poems.length} BÀI THƠ</span></button></div><button class="volume-page-zone volume-page-zone--prev" type="button" aria-label="Trang trước"></button><button class="volume-page-zone volume-page-zone--next" type="button" aria-label="Trang sau"></button><span class="volume-book-halo" aria-hidden="true"></span></div>
+    <div class="volume-book-controls"><button type="button" id="volume-page-prev" aria-label="Trang trước">‹</button><span id="volume-page-status" role="status" aria-live="polite"></span><button type="button" id="volume-page-next" aria-label="Trang sau">›</button><button type="button" id="volume-book-fullscreen" aria-label="Toàn màn hình">⛶</button></div><input class="volume-book-seek" id="volume-book-seek" type="range" min="1" max="${pages.length}" value="1" aria-label="Chọn trang trong sách"><p class="volume-book-hint">Vuốt hoặc dùng phím mũi tên để lật trang</p></div></div>
+  </section>`;
+  const scene=document.getElementById('volume-book-scene'), book=mount.querySelector('.volume-book-object'), cover=document.getElementById('volume-book-cover'), paper=document.getElementById('volume-book-page'), toc=document.getElementById('volume-toc'), toggle=document.getElementById('volume-toc-toggle'), status=document.getElementById('volume-page-status'), seek=document.getElementById('volume-book-seek'), prev=document.getElementById('volume-page-prev'), next=document.getElementById('volume-page-next');
+  let index=0, opened=false, busy=false, timer=0, startX=0;
+  const render = () => {
+    const page=pages[index];
+    if(page.type==='cover') paper.innerHTML=`<div class="volume-paper-cover"><span>SAKALIS · THƯ VIỆN THƠ</span><i>❦</i><strong>${safe(volumeName)}</strong><small>TUYỂN TẬP THƠ · BNA</small><b>✦</b></div>`;
+    else if(page.type==='end') paper.innerHTML=`<div class="volume-paper-end"><span>❦</span><strong>Hết một tập thơ.</strong><small>Cảm ơn bạn đã đọc đến trang cuối.</small><a href="#volume-poem-grid">Trở về mục lục</a></div>`;
+    else { const first=page.part===0; paper.innerHTML=`<header class="volume-paper-head"><span>${safe(volumeName)}</span><b>✦</b></header>${first?`<div class="volume-poem-heading"><small>BÀI THƠ ${String(page.poemIndex+1).padStart(2,'0')} / ${safe(page.poem.collection||'SAKALIS')}</small><h3>${safe(page.poem.title)}</h3><time>${safe(compositionDate(page.poem))}</time></div>`:`<div class="volume-poem-continuation"><span>${safe(page.poem.title)}</span><small>TIẾP THEO</small></div>`}<div class="volume-poem-lines">${page.lines.map(line=>line?`<span>${safe(line)}</span>`:'<i aria-hidden="true"></i>').join('')}</div><footer class="volume-paper-foot"><span>BNA</span><span>${String(index).padStart(2,'0')}</span></footer>`; }
+    status.textContent=`${index+1} / ${pages.length}`; seek.value=String(index+1); prev.disabled=index===0; next.disabled=index===pages.length-1;
+  };
+  render();
+  const turn = (step) => { if (!opened) { cover.click(); return; } const target=Math.max(0,Math.min(pages.length-1,index+step)); if(target===index||busy)return; busy=true; const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches; if(reduced){index=target;render();busy=false;return;} paper.classList.remove('is-turning-forward','is-turning-back'); void paper.offsetWidth; paper.classList.add(step>0?'is-turning-forward':'is-turning-back'); timer=setTimeout(()=>{paper.classList.remove('is-turning-forward','is-turning-back');index=target;render();busy=false;},430); };
+  cover.addEventListener('click',()=>{ if(opened)return; opened=true; scene.classList.add('is-open'); book.classList.add('is-open'); cover.setAttribute('aria-label','Đã mở sách'); timer=setTimeout(()=>{index=1;render();},360); });
+  prev.addEventListener('click',()=>turn(-1));next.addEventListener('click',()=>turn(1));
+  scene.querySelector('.volume-page-zone--prev').addEventListener('click',()=>turn(-1));scene.querySelector('.volume-page-zone--next').addEventListener('click',()=>turn(1));
+  seek.addEventListener('input',()=>{clearTimeout(timer);busy=false;opened=true;scene.classList.add('is-open');book.classList.add('is-open');index=Math.max(0,Math.min(pages.length-1,Number(seek.value)-1));render();});
+  toc.querySelectorAll('[data-poem-index]').forEach(button=>button.addEventListener('click',()=>{opened=true;scene.classList.add('is-open');book.classList.add('is-open');index=pages.findIndex(page=>page.type==='poem'&&page.poemIndex===Number(button.dataset.poemIndex));render();if(innerWidth<760){toc.classList.remove('is-expanded');toggle.setAttribute('aria-expanded','false');}}));
+  toggle.addEventListener('click',()=>{const expanded=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(expanded));toc.classList.toggle('is-expanded',expanded);});
+  scene.addEventListener('pointerdown',event=>{if(event.isPrimary)startX=event.clientX;});scene.addEventListener('pointerup',event=>{const dx=event.clientX-startX;if(Math.abs(dx)>55)turn(dx<0?1:-1);});
+  document.addEventListener('keydown',event=>{if(!mount.isConnected||/INPUT|SELECT|TEXTAREA/.test(event.target.tagName))return;if(event.key==='ArrowRight')turn(1);if(event.key==='ArrowLeft')turn(-1);});
+  document.getElementById('volume-book-fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement===mount)await document.exitFullscreen();else await mount.requestFullscreen();}catch{mount.classList.toggle('is-reader-fullscreen');}});
+  const resize=()=>{const wasOpen=opened;makePages();seek.max=String(pages.length);index=Math.min(index,pages.length-1);render();if(wasOpen){book.classList.add('is-open');scene.classList.add('is-open');}};
+  let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(resize,180);},{passive:true});
+}
+
 
 
 /* Sakalis Atelier v5. Vanilla JS. API logic lives in data.js and is deliberately unchanged. */
@@ -479,9 +550,10 @@ async function collectionDetail(){
   document.title=`${group.name} | ${isTopic?'Chủ đề':'Tập thơ'} · Sakalis`;
   target.innerHTML=`<nav class="volume-crumb" aria-label="Đường dẫn"><a href="./index.html">Trang chủ</a><span>/</span><a href="./collection.html?type=${isTopic?'topic':'collection'}">${isTopic?'Chủ đề':'Tập thơ'}</a><span>/</span><strong>${esc(group.name)}</strong></nav>
   <section class="volume-cover-hero"><div class="volume-cover-display"><div class="volume-display-glow"></div><div class="volume-book"><div class="volume-book-front volume-vector-front" style="--cover-ink:${coverTheme.ink}"><div class="volume-vector-art">${coverArt}</div><div class="volume-book-shade"></div><span class="volume-book-imprint">SAKALIS / THƯ VIỆN</span><strong>${esc(group.name)}</strong><span class="volume-book-author">TUYỂN TẬP THƠ</span></div><span class="volume-book-spine"></span></div><span class="volume-plate-index">SAKALIS — VOLUME / ${String(groups.indexOf(group)+1).padStart(2,'0')}</span></div>
-  <div class="volume-intro"><span class="eyebrow">${isTopic?'CHỦ ĐỀ / NHỮNG CẢM XÚC':'TỦ SÁCH / CHI TIẾT TẬP THƠ'}</span><h1>${esc(group.name)}</h1><p class="volume-intro-note">${firstLines.length?'“'+firstLines.join('<br>')+'”':'Một tập thơ để đọc thật chậm.'}</p><div class="volume-metrics"><div><strong>${String(items.length).padStart(2,'0')}</strong><span>BÀI THƠ</span></div><div><strong>${esc(yearLabel)}</strong><span>THỜI GIAN</span></div></div><div class="volume-topic-pills">${tags.map(t=>`<a href="${topicURL(t)}">${esc(t)}</a>`).join('')}</div><a href="${poemURL(first)}" class="volume-read-first">Bắt đầu đọc <span>${svg('arrow',21)}</span></a></div></section>
-  <section class="volume-chapters"><header class="volume-chapters-head"><div><span class="eyebrow">TRANG SÁCH / MỤC LỤC</span><h2>${isTopic?'Những bài thơ thuộc chủ đề.':'Những bài thơ trong tập.'}</h2><p>Mục lục của riêng tập thơ này. Chọn một bài để bắt đầu đọc.</p></div><label class="volume-order">THỨ TỰ <select id="volume-order"><option value="original">Theo tập thơ</option><option value="newest">Mới nhất</option><option value="oldest">Cũ nhất</option><option value="popular">Đọc nhiều</option></select></label></header><div id="volume-poem-grid">${chapterCards(items)}</div></section><div class="volume-endnote"><span>❦</span><p>Khép một bài thơ, mở một khoảng lặng.</p><a href="./collection.html?type=${isTopic?'topic':'collection'}">Trở về tủ sách ${svg('north',17)}</a></div>`;
+  <div class="volume-intro"><span class="eyebrow">${isTopic?'CHỦ ĐỀ / NHỮNG CẢM XÚC':'TỦ SÁCH / CHI TIẾT TẬP THƠ'}</span><h1>${esc(group.name)}</h1><p class="volume-intro-note">${firstLines.length?'“'+firstLines.join('<br>')+'”':'Một tập thơ để đọc thật chậm.'}</p><div class="volume-metrics"><div><strong>${String(items.length).padStart(2,'0')}</strong><span>BÀI THƠ</span></div><div><strong>${esc(yearLabel)}</strong><span>THỜI GIAN</span></div></div><div class="volume-topic-pills">${tags.map(t=>`<a href="${topicURL(t)}">${esc(t)}</a>`).join('')}</div><a href="#volume-book-mount" class="volume-read-first">Mở cuốn sách <span>${svg('arrow',21)}</span></a></div></section>
+  <div id="volume-book-mount"></div><section class="volume-chapters" id="volume-chapters"><header class="volume-chapters-head"><div><span class="eyebrow">TRANG SÁCH / MỤC LỤC</span><h2>${isTopic?'Những bài thơ thuộc chủ đề.':'Những bài thơ trong tập.'}</h2><p>Mục lục của riêng tập thơ này. Chọn một bài để bắt đầu đọc.</p></div><label class="volume-order">THỨ TỰ <select id="volume-order"><option value="original">Theo tập thơ</option><option value="newest">Mới nhất</option><option value="oldest">Cũ nhất</option><option value="popular">Đọc nhiều</option></select></label></header><div id="volume-poem-grid">${chapterCards(items)}</div></section><div class="volume-endnote"><span>❦</span><p>Khép một bài thơ, mở một khoảng lặng.</p><a href="./collection.html?type=${isTopic?'topic':'collection'}">Trở về tủ sách ${svg('north',17)}</a></div>`;
   bindBookmarks();
+  initializeVolumeBook(items,group.name);
   const order=document.getElementById('volume-order'),slot=document.getElementById('volume-poem-grid');
   order.addEventListener('change',()=>{let sorted=[...items];if(order.value==='newest')sorted=newest(sorted);if(order.value==='oldest')sorted=newest(sorted).reverse();if(order.value==='popular')sorted=popular(sorted);slot.innerHTML=chapterCards(sorted);});
  }catch(e){target.innerHTML=errorMarkup(e)}
@@ -501,7 +573,7 @@ async function detail(){mount(`<div class="shell detail-shell"><div id="detail-l
  const tocItems=volumeItems.map((q,i)=>`<a class="volume-reading-item ${q.id===p.id?'is-current':''}" ${q.id===p.id?'aria-current="true"':''} href="${poemURL(q)}"><span>${String(i+1).padStart(2,'0')}</span><strong>${esc(q.title)}</strong>${q.id===p.id?'<span class="volume-reading-now">●</span>':''}</a>`).join('');
  const volumeToc=volumeItems.length?`<section class="volume-reading-index" aria-label="Bài thơ trong tập"><div class="volume-reading-kicker">MỤC LỤC · ${esc(p.collection)}</div><div class="volume-reading-current">ĐANG ĐỌC ${volumeIndex+1} / ${volumeItems.length}</div><div class="volume-reading-scroll">${tocItems}</div><a class="volume-reading-all" href="${collectionURL(p.collection)}">Mở toàn bộ tập thơ ${svg('north',15)}</a></section>`:'';
  document.title=`${p.title} | Sakalis`;const desc=document.querySelector('meta[name="description"]');if(desc)desc.content=excerpt(p,155);
- area.innerHTML=`<section class="detail-intro"><div class="detail-breadcrumb"><a href="./index.html">Trang đầu</a><span>/</span><a href="./list.html">Thư viện</a><span>/</span> Đọc thơ</div><div class="detail-title-block"><span class="eyebrow">MỘT TRANG THƠ / ${esc(p.collection||'SAKALIS')}</span><h1>${esc(p.title)}</h1><div class="detail-meta"><span>THƠ BNA</span><span>✳</span><span>${esc(compositionDate(p))}</span><span>✳</span><span>${formatNumber(p.views)} LƯỢT ĐỌC</span></div></div></section><div class="detail-layout"><aside class="detail-aside"><figure class="detail-portrait">${image(p,0)}<figcaption>✳ &nbsp; PHÍA SAU MỖI CÂU CHỮ</figcaption></figure><div class="detail-aside-info"><span class="eyebrow">THUỘC TỦ SÁCH</span><a href="${p.collection?collectionURL(p.collection):'./list.html'}">${esc(p.collection||'Sakalis')} ${svg('north',15)}</a>${p.topics.length?`<div class="aside-tags">${p.topics.map(t=>`<a href="${topicURL(t)}">${esc(t)}</a>`).join('')}</div>`:''}</div>${volumeToc}<div class="aside-quote">“Có những con chữ đi cùng ta lâu hơn một đời người.”</div></aside><div class="reading-area"><div class="reading-toolbar"><div class="reading-modes" aria-label="Chọn chế độ đọc"><button type="button" data-reader-mode="scroll" class="detail-reading-option is-active" aria-pressed="true">${svg('book',17)} Đọc thơ</button><button type="button" data-reader-mode="stack" class="detail-reading-option" aria-pressed="false">Thiệp thơ</button></div><div class="reading-tools"><button type="button" class="tool-button" id="smaller-font" aria-label="Giảm cỡ chữ">A−</button><button type="button" class="tool-button" id="larger-font" aria-label="Tăng cỡ chữ">A+</button><button type="button" class="tool-button" id="music-toggle" aria-pressed="false" title="Phát nhạc nền">${svg('headphones',18)}</button>${saveButton(p,'toolbar-save')}<button type="button" class="tool-button reader-settings-button" id="reader-settings-toggle" aria-expanded="false" aria-controls="reader-settings" aria-label="Tùy chỉnh font và màu giấy">Aa ✳</button><button type="button" class="tool-button" id="share-poem" aria-label="Chia sẻ bài thơ">${svg('share',18)}</button></div></div>
+ area.innerHTML=`<section class="detail-intro"><div class="detail-breadcrumb"><a href="./index.html">Trang đầu</a><span>/</span><a href="./list.html">Thư viện</a><span>/</span> Đọc thơ</div><div class="detail-title-block"><span class="eyebrow">MỘT TRANG THƠ / ${esc(p.collection||'SAKALIS')}</span><h1>${esc(p.title)}</h1><div class="detail-meta"><span>THƠ BNA</span><span>✳</span><span>${esc(compositionDate(p))}</span><span>✳</span><span>${formatNumber(p.views)} LƯỢT ĐỌC</span></div></div></section><div class="detail-layout"><aside class="detail-aside"><figure class="detail-portrait">${image(p,0)}<figcaption>✳ &nbsp; PHÍA SAU MỖI CÂU CHỮ</figcaption></figure><div class="detail-aside-info"><span class="eyebrow">THUỘC TỦ SÁCH</span><a href="${p.collection?collectionURL(p.collection):'./list.html'}">${esc(p.collection||'Sakalis')} ${svg('north',15)}</a>${p.topics.length?`<div class="aside-tags">${p.topics.map(t=>`<a href="${topicURL(t)}">${esc(t)}</a>`).join('')}</div>`:''}</div>${volumeToc}<div class="aside-quote">“Có những con chữ đi cùng ta lâu hơn một đời người.”</div></aside><div class="reading-area"><div class="reading-toolbar"><div class="reading-modes" aria-label="Chọn chế độ đọc"><button type="button" data-reader-mode="scroll" class="detail-reading-option is-active" aria-pressed="true">${svg('book',17)} Đọc thơ</button><button type="button" data-reader-mode="stack" class="detail-reading-option" aria-pressed="false">Thiệp thơ</button><button type="button" data-reader-mode="eink" class="detail-reading-option" aria-pressed="false">Đọc giấy</button></div><div class="reading-tools"><button type="button" class="tool-button" id="smaller-font" aria-label="Giảm cỡ chữ">A−</button><button type="button" class="tool-button" id="larger-font" aria-label="Tăng cỡ chữ">A+</button><button type="button" class="tool-button" id="music-toggle" aria-pressed="false" title="Phát nhạc nền">${svg('headphones',18)}</button>${saveButton(p,'toolbar-save')}<button type="button" class="tool-button reader-settings-button" id="reader-settings-toggle" aria-expanded="false" aria-controls="reader-settings" aria-label="Tùy chỉnh font và màu giấy">Aa ✳</button><button type="button" class="tool-button" id="share-poem" aria-label="Chia sẻ bài thơ">${svg('share',18)}</button></div></div>
  <section class="reader-settings" id="reader-settings" hidden aria-label="Tùy chỉnh không gian đọc"><div><span class="eyebrow">GÓC CỦA NGƯỜI ĐỌC</span><strong>Chọn dáng chữ & sắc giấy</strong></div><label>Kiểu chữ<select id="reading-font"><option value="gastie">FC Gastie · Thơ</option><option value="literata">Literata · Sách</option><option value="newsreader">Newsreader · Cổ điển</option><option value="georgia">Georgia · Dịu mắt</option><option value="sans">Be Vietnam Pro · Hiện đại</option></select></label><fieldset class="reader-swatches"><legend>Màu giấy</legend><label><input type="radio" name="reader-paper" value="ivory" checked><span class="swatch-ivory" title="Giấy ngà"></span></label><label><input type="radio" name="reader-paper" value="white"><span class="swatch-white" title="Trắng"></span></label><label><input type="radio" name="reader-paper" value="mist"><span class="swatch-mist" title="Xám sương"></span></label><label><input type="radio" name="reader-paper" value="rose"><span class="swatch-rose" title="Hồng bụi"></span></label><label><input type="radio" name="reader-paper" value="charcoal"><span class="swatch-charcoal" title="Mực đêm"></span></label></fieldset><button type="button" id="reader-reset" class="reader-reset">Mặc định ↺</button></section>
  <article class="poem-paper" id="poem-detail-layout"><div class="poem-paper-top"><span>SAKALIS &nbsp; / &nbsp; VĂN HỌC</span><span>✳</span></div><div class="poem-text-block"><span class="paper-kicker">MỘT BÀI THƠ CỦA BNA</span><h2 class="paper-poem-title">${esc(p.title)}</h2><div class="poem-body" id="poem-body">${stanzaHtml(p.content)}</div><div class="poem-signature"><span>❦</span><strong>BNA</strong><small>${esc(compositionDate(p))}</small></div></div><div class="poem-paper-bottom"><span>Đọc chậm. Cảm nhận sâu.</span><span>Nº ${String(ind+1).padStart(3,'0')} / SAKALIS</span></div></article>
  ${stackMarkup()}
@@ -564,3 +636,5 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  let raf=0;document.addEventListener('pointermove',e=>{if(raf)return;const x=e.clientX,y=e.clientY;raf=requestAnimationFrame(()=>{raf=0;const hero=document.querySelector('.hero-art-image');if(hero){hero.style.setProperty('--mx',`${((x/innerWidth)-.5)*14}px`);hero.style.setProperty('--my',`${((y/innerHeight)-.5)*12}px`);}});},{passive:true});
 }
 renderRoute();
+
+
