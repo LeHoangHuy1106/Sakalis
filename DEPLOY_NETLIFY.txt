@@ -1,5 +1,0 @@
-SAKALIS v7
-1. Giải nén ZIP.
-2. Deploy toàn bộ nội dung chứa index.html vào Netlify (không cần build).
-3. Ctrl+Shift+R để làm mới cache.
-Local: python -m http.server 8080 rồi mở http://localhost:8080/.

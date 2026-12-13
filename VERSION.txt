@@ -1,0 +1,1 @@
+Sakalis Reader Web v1.6.0 | 2604 poems | offline voice via browser speechSynthesis | local views and ranking
