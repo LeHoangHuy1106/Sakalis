@@ -286,35 +286,33 @@
   function bootShell(){
     $('#app').className='';$('#app').innerHTML=ICONS+`
     <div class="app-shell" id="shell">
-      <nav class="rail" aria-label="Điều hướng chính">
-        <a href="./index.html" class="rail-brand" data-view="library" title="SAKALIS">S<span>✳</span></a>
+      <nav class="rail" id="primaryNav" aria-label="Điều hướng chính">
+        <a href="./index.html?view=home" class="rail-brand" data-view="home" title="Về trang chủ Sakalis">
+          <span class="rail-brand-symbol">S<span>✳</span></span>
+          <span class="rail-brand-copy"><strong>sakalis<sup>✦</sup></strong><small>Một khoảng lặng, dành cho thơ.</small></span>
+        </a>
+        <div class="rail-nav-heading">THƯ VIỆN SAKALIS</div>
         <div class="rail-icons">
-          <button type="button" class="rail-link" data-view="home" title="Trang chủ" aria-label="Trang chủ Sakalis">${icon('home','lg')}</button>
-          <button type="button" class="rail-link" data-view="books" title="Tủ sách · Các tập thơ" aria-label="Tủ sách các tập thơ">${icon('library','lg')}</button>
-          <button type="button" class="rail-link" data-view="library" title="Tất cả bài thơ" aria-label="Danh sách bài thơ">${icon('list','lg')}</button>
-          <button type="button" class="rail-link" data-view="ranking" title="Bảng xếp hạng lượt xem" aria-label="Xếp hạng bài thơ theo lượt xem">${icon('trophy','lg')}</button>
-          <button type="button" class="rail-link" data-view="stats" title="Thống kê và báo cáo đối soát thơ" aria-label="Thống kê và báo cáo">${icon('chart','lg')}</button>
-          <button type="button" class="rail-link" data-view="read" title="Phòng đọc" aria-label="Phòng đọc">${icon('book','lg')}</button>
-          <button type="button" class="rail-link" data-view="saved" title="Tác phẩm đã lưu" aria-label="Tác phẩm đã lưu">${icon('heart','lg')}</button>
-          <button type="button" class="rail-link" data-view="history" title="Đã đọc gần đây" aria-label="Đã đọc gần đây">${icon('history','lg')}</button>
-          <button type="button" class="rail-link" data-view="studio" title="Phòng viết" aria-label="Phòng viết">${icon('feather','lg')}</button>
+          <button type="button" class="rail-link" data-view="home" title="Trang chủ" aria-label="Trang chủ Sakalis">${icon('home','lg')}<span class="rail-label">Trang chủ</span></button>
+          <button type="button" class="rail-link" data-view="library" title="Danh sách bài thơ" aria-label="Danh sách bài thơ">${icon('list','lg')}<span class="rail-label">Bài thơ</span></button>
+          <button type="button" class="rail-link" data-view="books" title="Các tập thơ" aria-label="Các tập thơ">${icon('library','lg')}<span class="rail-label">Tập thơ</span></button>
+          <span class="rail-divider" aria-hidden="true"></span>
+          <button type="button" class="rail-link" data-view="read" title="Phòng đọc" aria-label="Phòng đọc">${icon('book','lg')}<span class="rail-label">Phòng đọc</span></button>
+          <button type="button" class="rail-link" data-view="saved" title="Tác phẩm đã lưu" aria-label="Tác phẩm đã lưu">${icon('heart','lg')}<span class="rail-label">Đã lưu</span></button>
+          <button type="button" class="rail-link" data-view="history" title="Đã đọc gần đây" aria-label="Đã đọc gần đây">${icon('history','lg')}<span class="rail-label">Gần đây</span></button>
+          <span class="rail-divider" aria-hidden="true"></span>
+          <button type="button" class="rail-link" data-view="ranking" title="Xếp hạng lượt đọc" aria-label="Bảng xếp hạng lượt đọc">${icon('trophy','lg')}<span class="rail-label">Xếp hạng</span></button>
+          <button type="button" class="rail-link" data-view="stats" title="Thống kê tác phẩm" aria-label="Thống kê tác phẩm">${icon('chart','lg')}<span class="rail-label">Thống kê</span></button>
+          <button type="button" class="rail-link" data-view="studio" title="Phòng sáng tác" aria-label="Phòng sáng tác">${icon('feather','lg')}<span class="rail-label">Phòng sáng tác</span></button>
         </div>
-        <span class="rail-tip">YOUR QUIET CORNER</span>
-        <div class="rail-bottom"><button class="rail-link" type="button" data-action="settings" title="Cài đặt đọc">${icon('sliders','lg')}</button></div>
+        <div class="rail-bottom"><button class="rail-link" type="button" data-action="settings" title="Cài đặt đọc" aria-label="Mở cài đặt đọc">${icon('sliders','lg')}<span class="rail-label">Cài đặt đọc</span></button></div>
+        <div class="rail-caption" aria-hidden="true">S A K A L I S · THƠ VÀ KÝ ỨC</div>
       </nav>
-      <aside class="sidebar" id="sidebar" aria-label="Danh mục thơ">
-        <div class="side-brand"><div class="wordmark">sakalis<small>✦</small></div><p>Một khoảng lặng, dành cho thơ.</p><div class="version-mark" title="Thư viện Sakalis">S A K A L I S · THƠ VÀ KỶ NIỆM</div></div>
-        <div class="side-search-wrap"><label class="side-search">${icon('search','sm')}<input id="sideSearch" type="search" placeholder="Tìm bài thơ, câu thơ..." aria-label="Tìm bài thơ hoặc nội dung thơ" autocomplete="off"/><span class="shortcut">⌘ K</span></label></div>
-        <div class="side-filters" id="sideFilters"></div>
-        <div class="side-group-row"><label for="sideCollection">TẬP THƠ</label><select class="side-select" id="sideCollection" aria-label="Lọc theo tập thơ"></select></div>
-        <div class="side-list" id="sideList" role="list" aria-label="Danh sách bài thơ"></div>
-        <div class="sidebar-footer"><div class="mini-mark">${icon('book','sm')}</div><div><strong id="sideTotal"></strong><small>Những câu chữ được lưu giữ</small></div></div>
-      </aside>
       <main class="main-shell" id="main-shell">
         <header class="topbar"><div class="topbar-start">
           <button class="icon-btn nav-back" data-action="back" type="button" title="Quay l&#7841;i" aria-label="Quay l&#7841;i">${icon('chev-left')}</button>
           <button class="nav-home" data-action="home" type="button" title="Trang ch&#7911;" aria-label="V&#7873; trang ch&#7911;">${icon('home','sm')}<span>Trang ch&#7911;</span></button>
-          <button class="icon-btn mobile-menu" data-action="sidebar" title="Mục lục" aria-label="Mở danh sách thơ">${icon('menu')}</button>
+          <button class="icon-btn mobile-menu" data-action="sidebar" title="Menu" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="primaryNav">${icon('menu')}</button>
           <span class="mobile-top-brand">sakalis</span>
           <span class="topbar-section" id="topSection">PHÒNG ĐỌC</span><span class="topbar-slash">/</span><span class="topbar-detail" id="topDetail">Chậm lại một chút, và đọc</span>
         </div><div class="top-actions">
@@ -340,22 +338,12 @@
     </nav><section class="voice-player" id="voicePlayer" aria-label="Trình đọc thơ bằng giọng nói" hidden>
       <div class="voice-primary"><div class="voice-player-icon">${icon('volume')}</div><div class="voice-info"><span id="voiceCount">Đọc thơ bằng giọng Việt</span><strong id="voiceTitle">Chưa bắt đầu</strong></div><div class="voice-rate"><button type="button" data-action="voice-slower" title="Đọc chậm hơn" aria-label="Đọc chậm hơn">−</button><span id="voiceRateValue">0.85×</span><button type="button" data-action="voice-faster" title="Đọc nhanh hơn" aria-label="Đọc nhanh hơn">+</button></div></div>
       <div class="voice-controls"><button type="button" data-action="settings" title="Âm lượng và tốc độ đọc" aria-label="Cài đặt âm thanh">${icon('sliders')}</button><button type="button" data-action="voice-prev" aria-label="Đọc bài trước">${icon('skip-prev')}</button><button type="button" class="voice-main" id="voicePause" data-action="voice-pause" aria-label="Tạm dừng hoặc đọc tiếp">${icon('pause')}</button><button type="button" data-action="voice-next" aria-label="Đọc bài tiếp">${icon('skip-next')}</button><button type="button" data-action="voice-stop" aria-label="Dừng đọc">${icon('stop')}</button></div>
-    </section><audio id="backgroundAudio" src="./assets/audio/sakalis-background.mp3" loop preload="none" aria-label="Nhạc nền thư viện"></audio><button type="button" class="shade" data-action="sidebar" aria-label="Đóng mục lục"></button><div class="settings-popover" id="settings" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div>`;
-    $('#sideCollection').innerHTML=`<option value="all">Tất cả tập thơ</option><option value="${normalize('Chưa xếp tập')}">Chưa xếp tập</option>`+S.groups.map(g=>`<option value="${escapeHTML(normalize(g.name))}">${escapeHTML(g.name)} (${g.count})</option>`).join('');
-    $('#sideTotal').textContent=formatN(S.poems.length)+' bài thơ';
-    renderSidebarControls();renderSideList();
+    </section><audio id="backgroundAudio" src="./assets/audio/sakalis-background.mp3" loop preload="none" aria-label="Nhạc nền thư viện"></audio><button type="button" class="shade" data-action="sidebar" aria-label="Đóng menu điều hướng"></button><div class="settings-popover" id="settings" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div>`;
     setPrefs();renderView();initMusic();
   }
-  function renderSidebarControls(){
-    $('#sideFilters').innerHTML=[['all','Tất cả'],['available','Có nội dung'],['lost','Thất lạc']].map(([key,title])=>`<button type="button" class="filter-chip ${S.filter===key?'active':''}" data-filter="${key}">${title}</button>`).join('');
-    $('#sideCollection').value=S.collection;
-    $('#sideSearch').value=S.search;
-  }
-  function renderSideList(){
-    const items=filtered();const limit=S.sideLimit;
-    const content=items.slice(0,limit).map((p,i)=>`<button type="button" role="listitem" class="side-poem ${keyOf(p)===S.currentId&&S.view==='read'?'active':''}" data-poem="${p.id}" title="${escapeHTML(p.title)}"><span class="side-num num">${String(i+1).padStart(2,'0')}</span><span class="side-info"><span class="side-title">${escapeHTML(p.title)}</span><span class="side-meta"><span>${escapeHTML(yearOf(p))}</span><span class="sep"></span>${statusDot(p)}</span></span>${S.bookmarks.has(keyOf(p))?icon('heart-fill','sm side-bookmark'):''}</button>`).join('');
-    $('#sideList').innerHTML=content+(items.length>limit?`<button class="load-more" type="button" data-action="side-more">Xem thêm · ${formatN(items.length-limit)} bài</button>`:'')+(!items.length?`<div class="empty-list">Không có bài phù hợp.<br>Thử một từ khóa khác.</div>`:'');
-  }
+  // V2.5: the redundant left poem list was removed. Catalogue controls live in the main library.
+  function renderSidebarControls(){}
+  function renderSideList(){}
   function navSnapshot(){
     return {view:S.view,currentId:S.currentId,collection:S.collection,yearFilter:S.yearFilter,filter:S.filter,search:S.search};
   }
@@ -365,7 +353,7 @@
     if(S.navStack.length>75)S.navStack.shift();
   }
   function closePanels(){
-    S.settingsOpen=false;settingsUI();S.sidebarOpen=false;document.body.classList.remove('sidebar-open');
+    S.settingsOpen=false;settingsUI();S.sidebarOpen=false;document.body.classList.remove('sidebar-open');const menu=$('.mobile-menu');if(menu)menu.setAttribute('aria-expanded','false');
     if(S.focus){S.focus=false;document.body.classList.remove('focus-mode');}
   }
   function goHome(){
@@ -401,7 +389,7 @@
     if(countView && (S.view!=='read'||S.currentId!==keyOf(p)))recordPoemView(p.id);
     S.currentId=keyOf(p);S.view='read';S.page=0;S.pages=[];safeSet('lastPoem',S.currentId);
     S.history=[S.currentId,...S.history.filter(x=>x!==S.currentId)].slice(0,150);safeSet('history',S.history);
-    S.sidebarOpen=false;document.body.classList.remove('sidebar-open');
+    S.sidebarOpen=false;document.body.classList.remove('sidebar-open');const menu=$('.mobile-menu');if(menu)menu.setAttribute('aria-expanded','false');
     renderSideList();renderView();if(push)updateURL(true);
   }
   function topbar(){
@@ -939,9 +927,9 @@
   let toastTimer=0;
   function toast(message){const t=$('#toast');if(!t)return;t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2800);}
   function toggleSettings(){S.settingsOpen=!S.settingsOpen;settingsUI();}
-  function toggleSidebar(){S.sidebarOpen=!S.sidebarOpen;document.body.classList.toggle('sidebar-open',S.sidebarOpen);}
+  function toggleSidebar(){S.sidebarOpen=!S.sidebarOpen;document.body.classList.toggle('sidebar-open',S.sidebarOpen);const menu=$('.mobile-menu');if(menu)menu.setAttribute('aria-expanded',String(S.sidebarOpen));}
   function toggleFocus(){S.focus=!S.focus;document.body.classList.toggle('focus-mode',S.focus);toast(S.focus?'Chế độ tập trung':'Đã trở lại giao diện đầy đủ');setTimeout(paginateSoon,180);}
-  function searchFocus(){if(window.innerWidth<=840&&!S.sidebarOpen)toggleSidebar();setTimeout(()=>{$('#sideSearch')?.focus();$('#sideSearch')?.select();},50);}
+  function searchFocus(){if(S.view!=='library')setView('library');setTimeout(()=>{const input=$('#librarySearch');if(input){input.focus();input.select();}},30);}
   function saveSettings(){safeSet('theme',S.theme);safeSet('fontSize',S.fontSize);safeSet('lineHeight',S.lineHeight);safeSet('face',S.face);}
   function startListener(){
     document.addEventListener('click',e=>{

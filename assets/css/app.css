@@ -517,3 +517,119 @@ body[data-theme='dark'] .home-hero{box-shadow:0 14px 42px rgba(0,0,0,.22)}
 @media(max-width:1000px){.home-hero{grid-template-columns:1fr 160px;min-height:230px}.home-hero h1{font-size:30px}.home-art-script{font-size:59px}.home-art-orbit{width:160px}.poetry-card{min-height:185px;padding:15px 15px 13px}.poetry-card-title{font-size:16px}.home-section-header h2{font-size:23px}}
 @media(max-width:640px){.home-inner{padding:24px 16px 60px}.home-hero{grid-template-columns:1fr;min-height:0;padding:27px 23px;margin-top:17px;border-radius:17px}.home-hero h1{font-size:27px}.home-hero p{font-size:15px}.home-hero-art{display:none}.home-section-header h2{font-size:21px}.home-section-header p{font-size:13px}.home-section-header{margin-top:24px}.home-state-legend{gap:9px 14px;font-size:12px}.poetry-card-grid,.library-view .work-grid,.ranking-grid{grid-template-columns:1fr;gap:10px}.poetry-card{min-height:169px;padding:15px 18px 12px}.poetry-card-title{font-size:17px}.home-poems-section+.home-poems-section{margin-top:30px}.home-next{align-items:flex-start;flex-direction:column}.home-count{font-size:12px}.library-view .library-title{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.poetry-card,.home-hero-actions button{transition:none}.poetry-card:hover,.home-hero-actions button:hover{transform:none}}
+
+
+/* ================================================================
+   SAKALIS v2.5 — Unified wide navigation; no redundant poem list.
+   Only the reading-app layout is changed; Cards and content stay.
+   ================================================================ */
+.app-shell {grid-template-columns: 252px minmax(0, 1fr) 274px;}
+.rail {
+  min-width:0; padding:22px 14px 17px;
+  align-items:stretch; gap:0;
+  overflow-y:auto; overflow-x:hidden;
+  scrollbar-width:thin; scrollbar-color:rgba(210,228,205,.23) transparent;
+}
+.rail-brand {
+  margin:0 0 20px; padding:7px 8px 17px;
+  width:100%; min-height:78px; height:auto;
+  display:flex; gap:12px; align-items:center;
+  border-radius:0; border-bottom:1px solid rgba(235,248,230,.15);
+  font:inherit; text-decoration:none; color:#f6f3e8;
+}
+.rail-brand > .rail-brand-symbol {
+  display:grid;place-items:center; position:relative; flex-shrink:0;
+  width:43px; height:48px; border-radius:11px;
+  border:1px solid rgba(239,248,233,.16);
+  font:500 30px/1 Cambria,Georgia,serif; color:#fff5da;
+  background:rgba(255,255,255,.035);
+}
+.rail-brand > .rail-brand-symbol > span {
+  position:absolute; right:5px; top:3px; color:#d8bc84;
+  font:13px/1 sans-serif;
+}
+.rail-brand > .rail-brand-copy {
+  display:flex;flex-direction:column;gap:4px;position:static;
+  min-width:0;color:#f6f3e8;
+}
+.rail-brand-copy strong {
+  font:500 27px/1.12 Cambria,Georgia,serif;
+  letter-spacing:.4px; white-space:nowrap;
+}
+.rail-brand-copy sup {font-size:12px;color:#ddc38b;margin-left:2px;vertical-align:top;}
+.rail-brand-copy small {font-size:9px;color:#a9c1b1;line-height:1.5;white-space:normal;}
+.rail-nav-heading {color:#90af99;font-size:10px;font-weight:750;letter-spacing:2px;padding:1px 14px 13px;}
+.rail-icons {
+  display:flex;align-items:stretch;flex-direction:column;
+  gap:4px; width:100%;min-height:0;flex:0 0 auto;
+}
+.rail-link {
+  width:100%;min-width:0;height:45px; flex:0 0 auto;
+  padding:0 13px; display:flex;align-items:center;justify-content:flex-start;gap:13px;
+  text-align:left; color:#b9cdbd;border-radius:11px;
+  font-size:13px;font-weight:550;letter-spacing:.05px;white-space:nowrap;
+}
+.rail-link .icon {width:20px;height:20px;flex-shrink:0;}
+.rail-link .rail-label {display:block;overflow:hidden;text-overflow:ellipsis;line-height:1.25;}
+.rail-link:hover {background:rgba(220,241,222,.09);color:#fff;}
+.rail-link.active {background:#446758;color:#fff;box-shadow:inset 0 0 0 1px rgba(235,255,236,.09);font-weight:700;}
+.rail-link.active:before {left:0;top:12px;bottom:12px;width:3px;height:auto;background:#dbc995;}
+.rail-divider {display:block;height:1px;background:rgba(238,249,232,.11);margin:9px 11px 10px;}
+.rail-tip {display:none;}
+.rail-bottom {margin-top:auto;padding-top:13px;width:100%;margin-bottom:0;border-top:1px solid rgba(238,249,232,.11);gap:0;}
+.rail-caption {margin:12px 13px 0;font-size:8px;letter-spacing:1.7px;color:#789486;}
+
+/* Preserve 3-column layout at desktop; sidebar is truly removed in HTML. */
+@media (max-width:1460px) {
+  .app-shell {grid-template-columns:232px minmax(0,1fr) 244px;}
+  .rail {padding-inline:11px;}
+  .rail-brand {gap:9px;}
+  .rail-brand-copy strong {font-size:25px;}
+  .rail-link {font-size:12.5px;}
+}
+@media (max-width:1180px) {
+  .app-shell {grid-template-columns:224px minmax(0,1fr);}
+  .inspector {display:none;}
+}
+@media (max-height:740px) and (min-width:841px) {
+  .rail {padding-top:12px;padding-bottom:10px;}
+  .rail-brand {margin-bottom:11px;padding-bottom:10px;min-height:58px;}
+  .rail-link {height:39px;}
+  .rail-divider {margin:5px 10px 6px;}
+  .rail-nav-heading {padding-bottom:5px;}
+  .rail-caption {display:none;}
+}
+@media (max-width:840px) {
+  .app-shell {grid-template-columns:minmax(0,1fr);}
+  .rail {
+    position:fixed;left:0;top:0;bottom:0;
+    width:min(294px,calc(100vw - 55px));
+    padding:22px 14px 18px;
+    display:flex;z-index:115;
+    visibility:hidden; opacity:0;pointer-events:none;
+    transform:translateX(-105%);
+    transition:transform .25s var(--ease),opacity .2s ease,visibility .2s ease;
+    box-shadow:14px 0 50px rgba(8,22,16,.24);
+  }
+  body.sidebar-open .rail {
+    visibility:visible;opacity:1;pointer-events:auto;transform:translateX(0);
+  }
+  .rail-brand {margin:0 0 18px;min-height:75px;}
+  .rail-link {width:100%;height:47px;}
+  .rail-link.active:before {left:0;}
+  .shade {display:none;}
+  body.sidebar-open .shade {display:block;position:fixed;inset:0;z-index:108;background:rgba(9,24,19,.58);}
+  .mobile-menu {display:inline-flex;}
+  .main-shell {min-width:0;}
+}
+@media (max-width:560px) {
+  .app-shell {display:block;}
+  .rail {display:flex;}
+  .rail-caption {display:block;}
+}
+/* Focus mode still gives the paper all the available width. */
+body.focus-mode .app-shell {grid-template-columns:0 minmax(0,1fr) 0;}
+@media (max-width:840px) {
+  body.focus-mode .app-shell {display:block;}
+  body.focus-mode .rail {visibility:hidden;pointer-events:none;opacity:0;}
+}
