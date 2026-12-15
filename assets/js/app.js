@@ -12,6 +12,30 @@
   const safeInt = (v, fallback) => v===null||v===undefined||v==='' ? fallback : (Number.isFinite(Number(v)) ? Number(v) : fallback);
   const safeGet = key => { try { return JSON.parse(localStorage.getItem('sakalis-reader:'+key)||'null'); } catch { return null; } };
   const safeSet = (key,value) => {try{localStorage.setItem('sakalis-reader:'+key,JSON.stringify(value));}catch{}};
+  // Companion prose is read-only literary content, keyed to the exact 2026 poem.
+  // Never write it back to Google Sheets or confuse it with the original verse.
+  const PROSE_2026 = new Map();
+  const normalizeProseTitle = value => normalize(value).replace(/[^a-z0-9 ]+/gi,' ').replace(/\s+/g,' ').trim();
+  function companionProse(poem){
+    if(!poem || !hasText(poem) || compositionYear(poem)!=='2026')return null;
+    const entry=PROSE_2026.get(Number(poem.id));
+    if(!entry||normalizeProseTitle(entry.title)!==normalizeProseTitle(poem.title))return null;
+    // A source revision requires an editorial review before showing outdated prose.
+    return entry;
+  }
+  function renderProseCompanion(poem){
+    const record=companionProse(poem);
+    if(!record)return '';
+    const paragraphs=String(record.prose||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+    return `<section class="prose-companion" id="proseSection" aria-labelledby="proseHeading">
+      <div class="prose-divider" aria-hidden="true"><span>✦</span></div>
+      <div class="prose-kicker">SAKALIS · TỪ THƠ SANG VĂN XUÔI</div>
+      <h2 class="prose-title" id="proseHeading">Văn xuôi chuyển thể</h2>
+      <span class="prose-subtitle">${escapeHTML(poem.title)}</span>
+      <div class="prose-paragraphs">${paragraphs.map(t=>`<p>${escapeHTML(t)}</p>`).join('')}</div>
+      <div class="prose-ending"><span aria-hidden="true">✦</span><button type="button" data-action="jump-poem" title="Trở về bài thơ gốc">Trở lại bài thơ ↑</button></div>
+    </section>`;
+  }
   const S = {
     poems:[], sorted:[], byId:new Map(), groups:[],
     currentId:null, view:'home', navStack:[], page:0, pages:[], mode:'scroll', positions:safeGet('positions')||{},
@@ -421,8 +445,9 @@
       <div class="reader-tools"><button type="button" class="cloud-edit-current" data-action="edit-current" title="Sửa bài thơ trong Google Sheets">${icon('feather','sm')}<span>Sửa thơ</span></button><button type="button" class="voice-reader-btn" data-action="voice-from-current" title="Nghe từ bài thơ này">${icon('volume','sm')}<span>Nghe từ bài này</span></button><span class="reading-chip"><span class="status-dot"></span>TRANG GIẤY DỌC · CUỘN ĐỂ ĐỌC</span><button type="button" class="icon-btn reader-save-btn ${S.bookmarks.has(S.currentId)?'selected':''}" id="readerBookmark" data-action="bookmark" aria-label="L&#432;u b&#224;i th&#417;" aria-pressed="${S.bookmarks.has(S.currentId)}" title="L&#432;u b&#224;i th&#417;">${icon(S.bookmarks.has(S.currentId)?'heart-fill':'heart','sm')}</button><button type="button" class="icon-btn" data-action="share" title="Sao chép liên kết bài" aria-label="Sao chép liên kết">${icon('link','sm')}</button></div></div>
       <div class="reader-paper-wrap"><article class="paper-sheet" id="paperSheet" aria-label="${escapeHTML(p.title)}">
         <div class="paper-head"><span>SAKALIS <span class="dot"></span> THƠ & KÝ ỨC</span><span class="paper-head-right">${escapeHTML(yearOf(p))}</span></div>
-        <header class="poem-heading"><div class="poem-context">${escapeHTML(p.collection||'Tác phẩm độc lập')}</div><h1>${escapeHTML(p.title)}</h1><div class="poem-composed">${escapeHTML(dateText(p.started_at))}${p.ended_at?' — '+escapeHTML(dateText(p.ended_at)):''}</div><div class="poem-view-count">${icon('eye','sm')} ${formatN(viewCount(p))} lượt xem trên thiết bị</div><div class="ornament"><span>✦</span></div></header>
+        <header class="poem-heading"><div class="poem-context">${escapeHTML(p.collection||'Tác phẩm độc lập')}</div><h1>${escapeHTML(p.title)}</h1><div class="poem-composed">${escapeHTML(dateText(p.started_at))}${p.ended_at?' — '+escapeHTML(dateText(p.ended_at)):''}</div><div class="poem-view-count">${icon('eye','sm')} ${formatN(viewCount(p))} lượt xem trên thiết bị</div>${companionProse(p)?`<button type="button" class="poem-prose-link" data-action="jump-prose" title="Đến bản văn xuôi chuyển thể">${icon('feather','sm')} <span>Đọc bản văn xuôi</span> ${icon('chev-right','sm')}</button>`:''}<div class="ornament"><span>✦</span></div></header>
         <div class="poem-lines" id="poemLines"></div>
+        ${renderProseCompanion(p)}
         <div class="paper-footer"><span>SAKALIS EDITION</span><span id="paperPageNumber">HẾT BÀI · ✦</span></div>
       </article></div>
       <footer class="reader-bottom"><div class="page-side"><button type="button" class="nav-button" data-action="prev" title="Đọc bài thơ trước">${icon('chev-left')}<span>Bài trước</span></button></div>
@@ -957,6 +982,8 @@
       const action=btn.dataset.action;if(!action)return;
       e.preventDefault();
       switch(action){
+        case 'jump-prose':document.getElementById('proseSection')?.scrollIntoView({behavior:'smooth',block:'start'});break;
+        case 'jump-poem':document.getElementById('paperSheet')?.scrollIntoView({behavior:'smooth',block:'start'});break;
         case 'home':goHome();break;
         case 'back':goBack();break;
         case 'sidebar':toggleSidebar();break;
@@ -1046,6 +1073,19 @@
     try{
       const data=window.__SAKALIS_DATA||await (async()=>{const response=await fetch(url.href,{cache:'default'});if(!response.ok)throw Error('HTTP '+response.status);return response.json();})();if(!Array.isArray(data.poems)||!data.poems.length)throw Error('JSON không có danh mục thơ.');
       S.basePoems=data.poems.map(p=>({...p,id:Number(p.id),title:tidy(p.title)||`Bài thơ #${p.id}`,content:typeof p.content==='string'?p.content:null}));
+      // A missing companion JSON may never prevent the poetry library from opening.
+      try{
+        const response=await fetch(new URL('assets/data/van-xuoi-2026.json?v=2.6.0',document.baseURI),{cache:'no-cache'});
+        if(response.ok){
+          const companion=await response.json();
+          if(companion && companion.year===2026 && companion.entries){
+            for(const [id,entry] of Object.entries(companion.entries)){
+              if(Number.isSafeInteger(Number(id)) && typeof entry?.title==='string' && typeof entry?.prose==='string')PROSE_2026.set(Number(id),entry);
+            }
+          }
+        }
+      }catch(error){console.warn('Không tải được bản văn xuôi chuyển thể, giữ nguyên nội dung thơ.',error);}
+
       applyCloudPoems(safeGet('cloudPoems')||[],false);
       const last=safeGet('lastPoem');S.currentId=last&&S.byId.has(last)?last:null;route();
       bootShell();startListener();initBrowserVoices();settingsUI();

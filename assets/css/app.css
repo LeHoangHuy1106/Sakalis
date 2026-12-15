@@ -633,3 +633,48 @@ body.focus-mode .app-shell {grid-template-columns:0 minmax(0,1fr) 0;}
   body.focus-mode .app-shell {display:block;}
   body.focus-mode .rail {visibility:hidden;pointer-events:none;opacity:0;}
 }
+
+
+/* SAKALIS v2.6 — companion literary prose for the 2026 poetry collection. */
+.poem-prose-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  margin:16px auto 0;padding:8px 12px;border-radius:999px;
+  border:1px solid rgba(92,124,101,.23);background:rgba(105,135,107,.065);
+  color:var(--paper-ink);font:600 11px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:.16px;transition:background .2s,transform .2s,border-color .2s;cursor:pointer;
+}
+.poem-prose-link .icon{width:14px;height:14px;opacity:.78;}
+.poem-prose-link:hover,.poem-prose-link:focus-visible{background:rgba(99,137,104,.14);border-color:rgba(84,118,95,.51);transform:translateY(-1px);outline-offset:3px;}
+.prose-companion{
+  display:block;flex:0 0 auto;color:var(--paper-ink);width:100%;
+  padding:18px 0 30px;margin:0;scroll-margin-top:25px;
+}
+.prose-divider{display:flex;align-items:center;gap:18px;margin:4px auto 39px;color:var(--paper-sub);opacity:.9;text-align:center;}
+.prose-divider:before,.prose-divider:after{content:"";height:1px;flex:1;background:currentColor;opacity:.34;}
+.prose-divider span{font:16px/1 Georgia,serif;color:#7a917d;}
+.prose-kicker{text-align:center;font-family:'Patrick Hand',cursive;letter-spacing:2.2px;font-size:14px;color:var(--paper-sub);}
+.prose-title{
+  font-family:'Playwrite DE Grund',Georgia,'Times New Roman',serif;
+  font-weight:300;font-size:clamp(20px,2.2vw,26px);line-height:1.75;
+  letter-spacing:-.55px;text-align:center;margin:8px auto 10px;
+  color:var(--paper-ink);overflow-wrap:anywhere;
+}
+.prose-subtitle{display:block;text-align:center;margin:0 0 41px;font:italic 13px/1.8 Georgia,'Times New Roman',serif;color:var(--paper-sub);}
+.prose-paragraphs{font:400 clamp(16px,1.2vw,18px)/2.02 Georgia,'Times New Roman',serif;letter-spacing:.04px;overflow-wrap:break-word;word-break:normal;hyphens:auto;}
+.prose-paragraphs p{margin:0 0 23px;text-align:justify;text-justify:inter-word;text-indent:1.6em;}
+.prose-paragraphs p:last-child{margin-bottom:4px;}
+.prose-ending{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:36px;border-top:1px solid rgba(125,126,100,.20);padding-top:22px;color:var(--paper-sub);font-size:12px;}
+.prose-ending>span{font-size:16px;color:#869a83;}
+.prose-ending button{border:0;border-bottom:1px solid currentColor;padding:4px 0;color:inherit;background:none;font-size:12px;cursor:pointer;}
+.prose-ending button:hover{color:var(--paper-ink);}
+@media(max-width:560px){
+  .poem-prose-link{font-size:10px;margin-top:12px;padding:8px 11px;}
+  .prose-companion{padding-top:10px;padding-bottom:20px;}
+  .prose-divider{margin-bottom:27px;}
+  .prose-kicker{font-size:12px;letter-spacing:1.5px;}
+  .prose-title{font-size:20px;line-height:1.7;}
+  .prose-subtitle{font-size:11px;margin-bottom:25px;}
+  .prose-paragraphs{font-size:16px;line-height:1.97;}
+  .prose-paragraphs p{margin-bottom:18px;text-indent:1.25em;}
+}
+@media(prefers-reduced-motion:reduce){.poem-prose-link{transition:none;}}
