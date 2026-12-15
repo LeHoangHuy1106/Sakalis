@@ -8,6 +8,8 @@ const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u03
 const legacyPrefix = 'sakalis-firebase:edit:';
 const newDraftPrefix = 'sakalis-firebase:studio-draft:';
 const fontSizeKey = 'sakalis-firebase:studio-font';
+const deviceTokenKey = 'sakalis:sheets-token'; // Per-browser remembered login; contains NO password.
+let restoreInProgress=false;
 const sheets = window.SakalisSheets;
 const ownerUid = window.SAKALIS_FIREBASE_OWNER_UID || '';
 let base=[],remote=[],catalog=[],trash=[],selectedId=null,activeDraftId=null,selectedTrashed=false,sidebarTab='recent';
@@ -289,13 +291,13 @@ async function moveToTrash(){
  const id=selectedId,p=catalog.find(p=>p.id===id);if(!p||!confirm('Chuyển bài #'+id+' vào Thùng rác?'))return;
  flushDraft();busy=true;$('#moveToTrash').disabled=true;
  try{const r=await sheets.post({action:'trash',token:currentUser.token,id});remote=remote.filter(p=>Number(p.id)!==id).concat([r.poem]);updateCatalog();setSidebarTab('trash');selectTrash(id,{skipFlush:true});status('Đã đưa bài #'+id+' vào Thùng rác Google Sheets.','success');}
- catch(e){status('Lỗi: '+errorText(e),'error');}finally{busy=false;$('#moveToTrash').disabled=false;}
+ catch(e){if(!expiredWhileEditing(e))status('Lỗi: '+errorText(e),'error');}finally{busy=false;$('#moveToTrash').disabled=false;}
 }
 async function restoreFromTrash(){
  if(!selectedTrashed||selectedId===null||!canSave())return;
  const id=selectedId;busy=true;$('#restorePoem').disabled=true;
  try{const r=await sheets.post({action:'restore',token:currentUser.token,id});remote=remote.filter(p=>Number(p.id)!==id).concat([r.poem]);updateCatalog();setSidebarTab('recent');selectPoem(id,{skipFlush:true});status('Đã khôi phục bài #'+id+'.','success');}
- catch(e){status('Khôi phục thất bại: '+errorText(e),'error');}finally{busy=false;$('#restorePoem').disabled=false;}
+ catch(e){if(!expiredWhileEditing(e))status('Khôi phục thất bại: '+errorText(e),'error');}finally{busy=false;$('#restorePoem').disabled=false;}
 }
 function makeDraftId(){return 'new-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);}
 function selectPoem(id,{skipFlush=false}={}){
@@ -344,7 +346,7 @@ async function submitPoem(e){
    // Chỉ xóa nháp SAU KHI máy chủ trả bản ghi đã đọc kiểm chứng.
    removeLocal(priorDraftKey);selectPoem(id,{skipFlush:true});
    status('Đã lưu bài #'+id+' vào Google Sheets và kiểm chứng thành công.','success');
- }catch(err){saveLocalDraft();status('Chưa xác nhận lưu dữ liệu: '+errorText(err),'error');}
+ }catch(err){saveLocalDraft();if(!expiredWhileEditing(err))status('Chưa xác nhận lưu dữ liệu: '+errorText(err),'error');}
  finally{busy=false;$('#publishButton').disabled=false;}
 }
 async function listenPoems(){
@@ -352,6 +354,66 @@ async function listenPoems(){
  try{const result=await sheets.list();remote=(result.poems||[]).map(p=>({...p,id:Number(p.id)}));
    updateCatalog();status('Đã tải '+remote.length.toLocaleString('vi-VN')+' bài trực tiếp từ Google Sheets.','success');
  }catch(e){status('Không đọc được Google Sheets: '+errorText(e),'error');}
+}
+function readDeviceToken(){
+ let token='';
+ try{token=localStorage.getItem(deviceTokenKey)||'';}catch{}
+ if(!token)try{token=sessionStorage.getItem(deviceTokenKey)||'';}catch{}
+ return /^[a-f0-9]{64}$/.test(token)?token:null;
+}
+function rememberDeviceToken(token){
+ if(!/^[a-f0-9]{64}$/.test(String(token||'')))return false;
+ try{
+  localStorage.setItem(deviceTokenKey,token);
+  if(localStorage.getItem(deviceTokenKey)!==token)throw Error('Không thể lưu phiên.');
+  try{sessionStorage.removeItem(deviceTokenKey);}catch{}
+  return true;
+ }catch{
+  // Browser privacy settings can reject persistent storage. Keep this tab usable.
+  try{sessionStorage.setItem(deviceTokenKey,token);}catch{}
+  return false;
+ }
+}
+function forgetDeviceToken(){
+ try{localStorage.removeItem(deviceTokenKey);}catch{}
+ try{sessionStorage.removeItem(deviceTokenKey);}catch{}
+}
+function expiredDeviceSession(err){
+ return /Phiên quản trị.*(hết hạn|đăng xuất|không hợp lệ)|Đăng nhập lại\.?/i.test(String(err?.message||''));
+}
+function expiredWhileEditing(err){
+ if(!expiredDeviceSession(err))return false;
+ forgetDeviceToken();authState(null);
+ status('Phiên đăng nhập đã bị thu hồi hoặc hết hạn. Đăng nhập một lần để lưu lại thiết bị.','error');
+ return true;
+}
+async function restoreDeviceSession(){
+ if(restoreInProgress||currentUser)return;
+ const token=readDeviceToken();if(!token){authState(null);return;}
+ restoreInProgress=true;
+ $('#retryDeviceLogin').hidden=true;
+ status('Đang nhận diện thiết bị đã đăng nhập...');
+ try{
+  const result=await sheets.post({action:'verify',token});
+  if(result.persistent!==true){
+   forgetDeviceToken();authState(null);
+   status('Cần cập nhật Code.gs và đăng nhập lại một lần để bật ghi nhớ thiết bị.','error');
+   return;
+  }
+  const stored=rememberDeviceToken(token);
+  authState({token});
+  if(!stored)showToast('Trình duyệt đang chặn lưu đăng nhập. Hãy bật lưu dữ liệu trang web để không phải đăng nhập lại.','error');
+ }catch(err){
+  if(expiredDeviceSession(err)){
+   forgetDeviceToken();authState(null);
+   status('Phiên cũ đã hết hạn hoặc bị thu hồi. Hãy đăng nhập lại một lần.','error');
+  }else{
+   // Do not throw away a valid saved token merely because network/API is temporarily down.
+   authState(null);
+   $('#retryDeviceLogin').hidden=false;
+   status('Chưa kiểm tra được phiên đã nhớ do lỗi kết nối. Phiên vẫn được giữ trên thiết bị; bấm Thử lại.','error');
+  }
+ }finally{restoreInProgress=false;}
 }
 function authState(user){
  currentUser=user;$('#workspace').hidden=!user;$('#authPanel').hidden=!!user;
@@ -434,13 +496,33 @@ async function setup(){
   $('#closeDetails').addEventListener('click',()=>$('#detailsPane').classList.remove('open'));
   $('#importBasePoems').addEventListener('click',importBaseLibrary);$('#importBasePoems').disabled=true;
   $('#exportJson').addEventListener('click',()=>saveFile('SAKALIS_SAO_LUU_SHEETS_'+new Date().toISOString().slice(0,10)+'.json',{catalogue:'SAKALIS',exportedAt:new Date().toISOString(),poems:catalog.slice().sort((a,b)=>a.id-b.id),trash:trash.slice().sort((a,b)=>a.id-b.id)}));
-  $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();$('#loginButton').disabled=true;
- try{const r=await sheets.post({action:'login',code:$('#email').value,password:$('#password').value});
-   $('#password').value='';sessionStorage.setItem('sakalis:sheets-token',r.token);authState({token:r.token});
- }catch(err){status('Đăng nhập thất bại: '+errorText(err),'error');}
- finally{$('#loginButton').disabled=false;}});
-  $('#logoutButton').addEventListener('click',async()=>{flushDraft();const token=currentUser?.token;
- sessionStorage.removeItem('sakalis:sheets-token');authState(null);if(token)try{await sheets.post({action:'logout',token});}catch{};});
+  $('#loginForm').addEventListener('submit',async e=>{
+    e.preventDefault();$('#loginButton').disabled=true;
+    try{
+      const r=await sheets.post({action:'login',code:$('#email').value,password:$('#password').value});
+      $('#password').value='';
+      if(r.persistent!==true){
+        // Old Apps Script deployments only support a six-hour session.
+        try{sessionStorage.setItem(deviceTokenKey,r.token);}catch{}
+        authState({token:r.token});
+        showToast('Máy chủ chưa hỗ trợ ghi nhớ thiết bị. Hãy triển khai Code.gs v2.4 để bật tính năng.','error');
+      }else{
+        const saved=rememberDeviceToken(r.token);
+        authState({token:r.token});
+        if(!saved)showToast('Trình duyệt chặn lưu phiên lâu dài. Đăng nhập chỉ tồn tại trong tab hiện tại.','error');
+      }
+      $('#retryDeviceLogin').hidden=true;
+    }catch(err){status('Đăng nhập thất bại: '+errorText(err),'error');}
+    finally{$('#loginButton').disabled=false;}
+  });
+  $('#retryDeviceLogin').addEventListener('click',restoreDeviceSession);
+  window.addEventListener('online',()=>{if(!currentUser&&readDeviceToken())restoreDeviceSession();});
+  $('#logoutButton').addEventListener('click',async()=>{
+    flushDraft();const token=currentUser?.token;
+    forgetDeviceToken();authState(null);$('#retryDeviceLogin').hidden=true;
+    if(token)try{await sheets.post({action:'logout',token});}
+    catch{status('Đã đăng xuất khỏi trình duyệt. Chưa xác nhận thu hồi phiên trên máy chủ do lỗi kết nối.','error');}
+  });
   document.addEventListener('keydown',e=>{
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveLocalDraft(true);return;}
     if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();$('#poemForm').requestSubmit();return;}
@@ -461,9 +543,7 @@ async function setup(){
   if(target && catalog.some(p=>p.id===Number(target)))selectPoem(Number(target),{skipFlush:true});
   else {startNew({focus:false,skipFlush:true});}
   if(!sheets?.configured()){status('Chưa cấu hình API Apps Script. Đọc SETUP_WINDOWS.txt','error');return;}
-  const token=sessionStorage.getItem('sakalis:sheets-token');
-  if(token){try{await sheets.post({action:'verify',token});authState({token});}catch{sessionStorage.removeItem('sakalis:sheets-token');authState(null);}}
-  else authState(null);
+  await restoreDeviceSession();
 
 }
 setup();

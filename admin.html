@@ -13,12 +13,12 @@
   <meta name="description" content="Phòng sáng tác Sakalis - viết thơ, lưu bản nháp, biên tập và đồng bộ Google Sheets.">
   <title>Phòng sáng tác | Sakalis Google Sheets</title>
   <link rel="icon" href="./favicon.ico">
-  <link rel="stylesheet" href="./assets/css/admin.css?v=sheets-netlify-2.3.0">
-  <link rel="stylesheet" href="./assets/css/youtube-playlist.css?v=sheets-netlify-2.3.0">
-  <script src="./sheets-config.js?v=sheets-netlify-2.3.0"></script>
-  <script src="./assets/js/sheets-client.js?v=sheets-netlify-2.3.0"></script>
-  <script defer src="./assets/js/youtube-playlist.js?v=sheets-netlify-2.3.0"></script>
-  <script type="module" src="./assets/js/admin.js?v=sheets-netlify-2.3.0"></script>
+  <link rel="stylesheet" href="./assets/css/admin.css?v=sheets-netlify-2.4.0">
+  <link rel="stylesheet" href="./assets/css/youtube-playlist.css?v=sheets-netlify-2.4.0">
+  <script src="./sheets-config.js?v=sheets-netlify-2.4.0"></script>
+  <script src="./assets/js/sheets-client.js?v=sheets-netlify-2.4.0"></script>
+  <script defer src="./assets/js/youtube-playlist.js?v=sheets-netlify-2.4.0"></script>
+  <script type="module" src="./assets/js/admin.js?v=sheets-netlify-2.4.0"></script>
 </head>
 <body>
   <header class="topbar">
@@ -42,7 +42,7 @@
     <section class="login-card" id="authPanel" hidden>
       <div class="eyebrow">SAKALIS · KHÔNG GIAN CÁ NHÂN</div>
       <h1>Một nơi để<br><em>viết những điều chưa nói.</em></h1>
-      <p>Đăng nhập bằng tài khoản quản trị để mở bản thảo và đồng bộ thơ lên Google Sheets. Khi đổi tên miền sang Netlify, cần cập nhật WEBSITE_ORIGIN trong Apps Script.</p>
+      <p>Đăng nhập một lần trên trình duyệt này. Những lần sau, phòng sáng tác sẽ tự mở khi phiên đã lưu còn hợp lệ.</p>
       <form id="loginForm">
         <label for="email">Mã quản trị</label>
         <input id="email" type="text" autocomplete="username" required placeholder="Nhập mã quản trị">
@@ -50,7 +50,8 @@
         <input id="password" type="password" autocomplete="current-password" required placeholder="Mật khẩu đăng nhập">
         <button id="loginButton" class="button button-primary" type="submit">Vào phòng sáng tác <span aria-hidden="true">→</span></button>
       </form>
-      <p class="login-note">Bản nháp được lưu trong trình duyệt. Chỉ chủ sở hữu mới được ghi dữ liệu lên Google Sheets.</p>
+      <button id="retryDeviceLogin" type="button" class="button button-outline" hidden style="margin-top:12px;width:100%">↻ Thử mở lại phiên đã nhớ</button>
+      <p class="login-note">Sau lần đăng nhập đầu tiên, trình duyệt sẽ ghi nhớ thiết bị này. Không lưu mật khẩu; đăng xuất khi dùng máy chung. Bản nháp vẫn được lưu riêng trên thiết bị.</p>
     </section>
 
     <section class="workspace" id="workspace" hidden>
