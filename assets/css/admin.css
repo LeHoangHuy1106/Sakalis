@@ -69,3 +69,15 @@ body.focus-mode .studio-layout{grid-template-columns:minmax(500px,850px);justify
 /* SAKALIS 2.3 font additions */
 .login-card h1 em{font-family:'Playwrite DE Grund','Patrick Hand',Georgia,serif;font-size:.78em;line-height:1.7;}
 .wordmark-name small{font-family:'Patrick Hand',sans-serif;letter-spacing:1.4px;}
+
+
+/* SAKALIS v2.7 — the prose companion is a separate editable manuscript. */
+.prose-editor-section{display:flex;flex-direction:column;margin:37px 0 11px;padding:23px 0 0;border-top:1px solid #e3e8dd;}
+.prose-editor-divider{text-align:center;color:#8b9d82;font:16px Georgia,serif;margin:-35px 0 17px;}
+.prose-editor-divider span{display:inline-block;background:#fffefb;padding:0 14px;}
+.prose-editor-label{display:block;font:italic 16px/1.4 Georgia,serif;color:#64816b;text-align:center;margin:0 0 9px;}
+.prose-editor-help{text-align:center;max-width:490px;margin:0 auto 20px!important;color:#829587;font:12px/1.7 'Segoe UI',sans-serif;}
+#proseContent{min-height:310px;height:auto;width:100%;resize:none;overflow-y:hidden;border:0;outline:0;background:transparent;color:#314539;font:400 17px/1.95 Georgia,'Times New Roman',serif;white-space:pre-wrap;padding:7px 0 12px;}
+#proseContent::placeholder{color:#9ca99a;opacity:1;}
+.prose-editor-stats{align-self:flex-end;color:#9daa9b;font:11px 'Segoe UI',sans-serif;}
+@media(max-width:540px){.prose-editor-section{margin-top:29px;padding-top:20px}.prose-editor-label{font-size:14px}.prose-editor-help{font-size:11px}#proseContent{font-size:16px;min-height:230px;line-height:1.9}}

@@ -13,12 +13,12 @@
   <meta name="description" content="Phòng sáng tác Sakalis - viết thơ, lưu bản nháp, biên tập và đồng bộ Google Sheets.">
   <title>Phòng sáng tác | Sakalis Google Sheets</title>
   <link rel="icon" href="./favicon.ico">
-  <link rel="stylesheet" href="./assets/css/admin.css?v=sheets-netlify-2.6.0">
-  <link rel="stylesheet" href="./assets/css/youtube-playlist.css?v=sheets-netlify-2.6.0">
-  <script src="./sheets-config.js?v=sheets-netlify-2.6.0"></script>
-  <script src="./assets/js/sheets-client.js?v=sheets-netlify-2.6.0"></script>
-  <script defer src="./assets/js/youtube-playlist.js?v=sheets-netlify-2.6.0"></script>
-  <script type="module" src="./assets/js/admin.js?v=sheets-netlify-2.6.0"></script>
+  <link rel="stylesheet" href="./assets/css/admin.css?v=sheets-netlify-2.8.0">
+  <link rel="stylesheet" href="./assets/css/youtube-playlist.css?v=sheets-netlify-2.8.0">
+  <script src="./sheets-config.js?v=sheets-netlify-2.8.0"></script>
+  <script src="./assets/js/sheets-client.js?v=sheets-netlify-2.8.0"></script>
+  <script defer src="./assets/js/youtube-playlist.js?v=sheets-netlify-2.8.0"></script>
+  <script type="module" src="./assets/js/admin.js?v=sheets-netlify-2.8.0"></script>
 </head>
 <body>
   <header class="topbar">
@@ -113,6 +113,13 @@
                 <div class="paper-ornament" aria-hidden="true"><span></span> ✦ <span></span></div>
                 <label class="sr-only" for="poemContent">Nội dung bài thơ</label>
                 <textarea id="poemContent" name="content" placeholder="Hãy bắt đầu bằng một câu thơ...&#10;&#10;Mỗi dòng là một điều muốn giữ lại." spellcheck="false" aria-describedby="writingHint"></textarea>
+                <div class="prose-editor-section" aria-label="Văn xuôi đi cùng bài thơ">
+                  <div class="prose-editor-divider"><span aria-hidden="true">✦</span></div>
+                  <label class="prose-editor-label" for="proseContent">(Văn xuôi chuyển thể)</label>
+                  <p class="prose-editor-help">Văn xuôi độc lập, bám từng câu thơ theo thứ tự. Có thể để trống và thêm sau; nội dung được lưu riêng cùng bài thơ vào Google Sheets.</p>
+                  <textarea id="proseContent" name="prose" maxlength="48000" placeholder="Viết bản chuyển thể thành văn xuôi ở đây..." spellcheck="true"></textarea>
+                  <small id="proseStats" class="prose-editor-stats" aria-live="polite">0 từ · 0 ký tự</small>
+                </div>
               </div>
               <div class="paper-bottom-mark">S A K A L I S <span>✳</span></div>
             </div>

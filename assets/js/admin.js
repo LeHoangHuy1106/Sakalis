@@ -16,6 +16,14 @@ let base=[],remote=[],catalog=[],trash=[],selectedId=null,activeDraftId=null,sel
 let currentUser=null,busy=false;
 let edited=false,autosaveTimer=null,fontSize=21;
 let poemImeComposing=false;
+const companionFallback=new Map();
+const yearOfPoem=p=>String(p?.started_at||'').slice(0,4);
+function editorProse(p){
+  if(typeof p.prose==='string'&&p.prose.trim())return p.prose;
+  const bundled=yearOfPoem(p)==='2026'?companionFallback.get(Number(p.id)):null;
+  if(bundled && norm(bundled.title)===norm(p.title))return bundled.prose;
+  return typeof p.prose==='string'?p.prose:'';
+}
 const vietnameseGraphemes=(typeof Intl!=='undefined' && typeof Intl.Segmenter==='function')
   ? new Intl.Segmenter('vi',{granularity:'grapheme'}) : null;
 
@@ -78,7 +86,7 @@ function nowLocal(){const d=new Date();const p=x=>String(x).padStart(2,'0');retu
 function formatDate(v){if(!v)return '';const s=String(v);const m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}/${m[1]}`:s.slice(0,10);}
 function formatClock(v){if(!v)return '';const m=String(v).match(/T(\d{2}:\d{2})/);return m?.[1]||'';}
 function getStamp(v){if(!v)return 0;if(typeof v.toMillis==='function')return v.toMillis();if(v.seconds)return v.seconds*1000;const d=new Date(v);return Number.isFinite(d.getTime())?d.getTime():0;}
-function editorFields(){return {title:clean($('#poemTitle').value),content:$('#poemContent').value,collection:clean($('#collection').value)||null,started_at:clean($('#startedAt').value)||null,ended_at:clean($('#endedAt').value)||null,storage:$('#storage').value};}
+function editorFields(){return {title:clean($('#poemTitle').value),content:$('#poemContent').value,prose:$('#proseContent').value,collection:clean($('#collection').value)||null,started_at:clean($('#startedAt').value)||null,ended_at:clean($('#endedAt').value)||null,storage:$('#storage').value};}
 // Calendar and 24-hour clock are separate for ease of use; Google Sheets keeps the existing ISO-local strings.
 function decodePoemDate(raw){
   const m=String(raw||'').match(/^(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}))?/);
@@ -119,7 +127,7 @@ function setPoemDateOffset(prefix,days,withCurrentTime=true){
 }
 
 function currentDraftKey(){return selectedId!==null ? legacyPrefix+selectedId : newDraftPrefix+(activeDraftId||'unspecified');}
-function contentExists(x){return Boolean(clean(x?.title)||clean(x?.content));}
+function contentExists(x){return Boolean(clean(x?.title)||clean(x?.content)||clean(x?.prose));}
 function draftList(){
   const arr=[];
   try{
@@ -153,10 +161,10 @@ function flushDraft(){clearTimeout(autosaveTimer);if(edited)saveLocalDraft();}
 function markDirty(){if(selectedTrashed)return;edited=true;savedLabel('● Đang viết · chưa lưu',true);updateWritingStats();updatePaperDate();clearTimeout(autosaveTimer);autosaveTimer=setTimeout(()=>saveLocalDraft(),650);}
 function fitPoemPage(){
   // The composition page follows the text, instead of scrolling inside a textarea.
-  const field=$('#poemContent');if(!field)return;
-  field.style.height='auto';
-  const minimum=window.matchMedia('(max-width:540px)').matches?320:425;
-  field.style.height=Math.max(minimum,field.scrollHeight+3)+'px';
+  for(const [id,minimum] of [['poemContent',window.matchMedia('(max-width:540px)').matches?320:425],['proseContent',window.matchMedia('(max-width:540px)').matches?230:310]]){
+    const field=$('#'+id);if(!field)return;
+    field.style.height='auto';field.style.height=Math.max(minimum,field.scrollHeight+3)+'px';
+  }
 }
 function updateWritingStats(){
   fitPoemPage();
@@ -169,6 +177,7 @@ function updateWritingStats(){
   $('#liveStats').textContent=`${fmt(nonEmpty)} dòng · ${fmt(words)} từ · ${fmt(characters)} ký tự`;
   $('#liveStats').title='Ký tự tính cả khoảng trắng và xuống dòng.';
   $('#liveCharsNoSpaces').textContent=`${fmt(nonWhitespace)} không tính khoảng trắng`;
+  const prose=$('#proseContent').value;$('#proseStats').textContent=`${fmt(prose.trim()?prose.trim().split(/\s+/u).length:0)} từ · ${fmt(characterCount(prose))} ký tự`;
 }
 function updatePaperDate(){
   const date=$('#startedAt').value;
@@ -242,6 +251,7 @@ function setEditor(values,{id=null,draftId=null,draft=null,trashed=false}={}){
   const v=values||{};
   $('#poemTitle').value=v.title||'';
   $('#poemContent').value=v.content||'';
+  $('#proseContent').value=editorProse(v);
   setPoemDate('startedAt',v.started_at|| (id===null?nowLocal():''));
   setPoemDate('endedAt',v.ended_at||'');
   $('#collection').value=v.collection||'';
@@ -265,7 +275,7 @@ function updateEditorActions(){
   $('#restorePoem').hidden=!trashed;
   $('#saveDraft').hidden=trashed;
   $('#publishButton').hidden=trashed;
-  for(const id of ['poemTitle','poemContent'])$('#'+id).readOnly=trashed;
+  for(const id of ['poemTitle','poemContent','proseContent'])$('#'+id).readOnly=trashed;
   for(const id of ['startedAtDate','startedAtTime','endedAtDate','endedAtTime','collection','storage','nowStart','nowEnd','todayStart','yesterdayStart','clearEnd'])$('#'+id).disabled=trashed;
 }
 function selectTrash(id,{skipFlush=false}={}){
@@ -276,7 +286,7 @@ function selectTrash(id,{skipFlush=false}={}){
   $('#editorHeading').textContent='Bài thơ đã lưu trữ';
 }
 function cloudPayload(p,id){
-  return {id,title:clean(p.title),content:typeof p.content==='string'?p.content:'',
+  return {id,title:clean(p.title),content:typeof p.content==='string'?p.content:'',prose:typeof p.prose==='string'?p.prose:'',
     collection:p.collection??null,started_at:p.started_at??null,ended_at:p.ended_at??null,
     storage:p.storage??'chưa xác định',source_id:p.source_id??null,source_file:p.source_file??null,
     source_paragraph:p.source_paragraph??null,note:p.note??null,
@@ -334,7 +344,7 @@ async function submitPoem(e){
  if(!navigator.onLine){saveLocalDraft();status('Không có Internet. Nháp còn trên thiết bị.','error');return;}
  if(selectedId===null&&!$('#endedAt').value)setPoemDate('endedAt',nowLocal());
  const form=editorFields();if(!form.title){status('Hãy đặt tên bài thơ.','error');return;}
- if(form.title.length>150||form.content.length>150000||!clean(form.content)){status('Thiếu nội dung hoặc vượt giới hạn.','error');return;}
+ if(form.title.length>150||form.content.length>150000||form.prose.length>48000||!clean(form.content)){status('Thiếu nội dung hoặc vượt giới hạn.','error');return;}
  const original=selectedId!==null?catalog.find(p=>p.id===selectedId):null;
  const patch={...form,source_id:original?.source_id??null,source_file:original?.source_file??null,source_paragraph:original?.source_paragraph??null,note:original?.note??null,content_status:original?.content_status??null,source_range:original?.source_range??null};
  if(selectedId!==null)patch.id=selectedId;
@@ -342,6 +352,7 @@ async function submitPoem(e){
  status('Đang ghi vào Google Sheets, chưa được rời trang...');
  try{const result=await sheets.post({action:'save',token:currentUser.token,create:selectedId===null,poem:patch});
    const saved=result.poem,id=Number(saved.id);
+   if(typeof saved.prose!=='string' || saved.prose!==form.prose)throw Error('Máy chủ chưa lưu văn xuôi. Hãy triển khai Code.gs v2.7 trước rồi thử lưu lại.');
    remote=remote.filter(p=>Number(p.id)!==id).concat([saved]);updateCatalog();
    // Chỉ xóa nháp SAU KHI máy chủ trả bản ghi đã đọc kiểm chứng.
    removeLocal(priorDraftKey);selectPoem(id,{skipFlush:true});
@@ -454,6 +465,12 @@ async function setup(){
     const response=await fetch('./assets/data/sakalis.json',{cache:'default'});
     if(!response.ok)throw Error('Không đọc được assets/data/sakalis.json');
     const j=await response.json();base=(j.poems||[]).map(p=>({...p,id:Number(p.id)}));
+    try{
+      const response=await fetch('./assets/data/van-xuoi-2026.json?v=2.7.0',{cache:'default'});
+      if(response.ok){const json=await response.json();if(json?.entries)for(const [id,record] of Object.entries(json.entries)){
+        if(typeof record?.prose==='string'&&typeof record?.title==='string')companionFallback.set(Number(id),record);
+      }}
+    }catch(err){console.warn('Không tải được văn xuôi 2026; có thể nhập thủ công.',err);}
     remote=parseLocal('sakalis-reader:cloudPoems')||[];updateCatalog();
   }catch(err){status('Không tải được thư viện gốc: '+errorText(err),'error');return;}
   initStudioMusic();

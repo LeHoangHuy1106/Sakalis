@@ -678,3 +678,203 @@ body.focus-mode .app-shell {grid-template-columns:0 minmax(0,1fr) 0;}
   .prose-paragraphs p{margin-bottom:18px;text-indent:1.25em;}
 }
 @media(prefers-reduced-motion:reduce){.poem-prose-link{transition:none;}}
+
+
+/* SAKALIS v2.7 — two independent reading surfaces, separate TTS controls. */
+.reader-stage{min-width:0;overflow:hidden;padding:14px clamp(10px,1.65vw,27px) 11px;}
+.reader-stage .reader-toolbar,.reader-stage .reader-bottom{max-width:100%;}
+.reader-paper-wrap.paired-reader{max-width:none;min-height:0;height:100%;align-items:stretch;gap:clamp(10px,1.25vw,20px);}
+.paired-reader.is-paired{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+.paired-reader:not(.is-paired){display:flex;justify-content:center;}
+.paired-reader:not(.is-paired)>.poem-sheet{max-width:780px;}
+.paired-reader>.reading-panel{min-width:0;width:100%;max-width:none;max-height:none;height:100%;min-height:0;padding:20px clamp(18px,2.2vw,40px) 15px;border-radius:12px;box-shadow:0 10px 34px rgba(14,38,28,.13);}
+.paired-reader .paper-head{flex-shrink:0;}
+.paired-reader .poem-sheet .poem-heading{padding:15px 0 15px;}
+.paired-reader .poem-heading h1{font-family:'Playwrite DE Grund',Cambria,Georgia,serif;font-size:clamp(24px,2.2vw,39px);line-height:1.43;font-weight:350;letter-spacing:-.6px;margin:11px auto 10px;overflow-wrap:anywhere;}
+.paired-reader .poem-heading .ornament{margin-top:12px;}
+.paired-reader .poem-lines{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;padding:12px 7px 20px 0;font-size:var(--reading-size);line-height:var(--reading-line);overscroll-behavior:contain;}
+.paired-reader .prose-sheet{background:var(--paper);color:var(--paper-ink);display:flex;flex-direction:column;}
+.paired-reader .prose-heading{display:flex;flex-direction:column;align-items:center;flex-shrink:0;text-align:center;padding:15px 0 18px;border-bottom:1px solid rgba(126,136,114,.2);}
+.paired-reader .prose-kicker{font-family:'Patrick Hand',cursive;font-size:12px;letter-spacing:1.55px;}
+.paired-reader .prose-title{font-family:'Playwrite DE Grund',Cambria,Georgia,serif;font-weight:350;font-size:clamp(23px,2vw,35px);line-height:1.45;margin:12px auto 2px;letter-spacing:-.65px;overflow-wrap:anywhere;text-align:center;}
+.paired-reader .prose-type{font:italic 400 12px/1.65 Georgia,serif;color:var(--paper-sub);letter-spacing:.2px;margin:6px 0 8px;}
+.paired-reader .prose-paragraphs{flex:1;min-height:0;padding:20px 7px 16px 0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;font:400 clamp(16px,1.14vw,18px)/1.95 Georgia,'Times New Roman',serif;}
+.paired-reader .prose-paragraphs p{margin:0 0 20px;text-align:justify;text-indent:1.45em;}
+.paired-reader .paper-footer{flex-shrink:0;margin-top:5px;}
+.reader-listen-btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;width:max-content;max-width:100%;padding:9px 14px;border-radius:999px;border:1px solid rgba(76,116,91,.28);background:rgba(105,133,106,.09);color:var(--paper-ink);font:650 11px/1.25 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;cursor:pointer;transition:background .18s,border-color .18s;}
+.reader-listen-btn:hover,.reader-listen-btn:focus-visible{background:rgba(91,131,105,.21);border-color:rgba(76,116,91,.65);}
+.reader-listen-btn.is-speaking{background:#d7e7d9;color:#21422e;border-color:#739f7d;box-shadow:0 0 0 2px rgba(115,159,125,.14);}
+.poem-heading .reader-listen-btn{margin:13px auto 0;}
+.paired-reader .prose-heading .reader-listen-btn{margin:7px auto 0;}
+.reader-panel-switch{display:none;}
+@media(max-width:1360px){.reader-stage .reader-toolbar{gap:8px}.paired-reader>.reading-panel{padding-inline:clamp(15px,1.7vw,27px)}.paired-reader .poem-heading h1{font-size:clamp(21px,2.15vw,33px)}.paired-reader .prose-title{font-size:clamp(22px,2vw,30px)}.paired-reader .prose-paragraphs{font-size:16px;line-height:1.85;}}
+@media(max-width:980px){
+ .reader-stage.reader-has-prose .reader-paper-wrap{display:block;position:relative;}
+ .reader-stage.reader-has-prose .reader-paper-wrap>.reading-panel{display:none;}
+ .reader-stage.reader-has-prose .reader-paper-wrap[data-active-pane='poem']>.poem-sheet,
+ .reader-stage.reader-has-prose .reader-paper-wrap[data-active-pane='prose']>.prose-sheet{display:flex;}
+ .reader-panel-switch{display:flex;align-items:center;gap:4px;align-self:center;padding:4px;margin:-1px 0 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);}
+ .reader-panel-switch button{background:transparent;border:0;border-radius:9px;padding:8px 22px;font-weight:700;font-size:12px;color:var(--sub);}
+ .reader-panel-switch button.active{color:var(--accent-dark);background:var(--paper);box-shadow:0 2px 9px rgba(22,48,32,.08);}
+ .reader-stage.reader-has-prose .reader-paper-wrap>.reading-panel{max-width:760px;margin:0 auto;}
+}
+@media(max-width:560px){
+ .reader-stage{padding:8px 9px 8px;}
+ .reader-stage .reader-toolbar{height:33px;min-height:33px;margin-bottom:6px;}
+ .reader-panel-switch{margin-bottom:8px;}
+ .reader-panel-switch button{padding:8px 20px;}
+ .reader-stage .reader-paper-wrap>.reading-panel{padding:14px 17px 12px;border-radius:7px;}
+ .paired-reader .poem-heading h1{font-size:clamp(23px,5.7vw,32px);line-height:1.48;}
+ .paired-reader .prose-title{font-size:clamp(22px,5.35vw,30px);}
+ .paired-reader .prose-heading{padding:14px 0 12px;}
+ .paired-reader .prose-paragraphs{font-size:16px;line-height:1.88;padding-top:17px;}
+ .paired-reader .prose-paragraphs p{margin-bottom:17px;}
+ .reader-listen-btn{padding:8px 12px;}
+ .reader-stage .reader-bottom{margin-top:7px;min-height:42px;}
+}
+@media(prefers-reduced-motion:reduce){.reader-listen-btn{transition:none}}
+
+/* v2.7 layout guard: legacy one-page reading rules cannot expand both columns. */
+.reader-stage.reader-has-prose,.reader-stage.reader-poem-only{
+  display:flex;flex-direction:column;overflow:hidden;height:100%;min-height:0;
+}
+.reader-stage .reader-paper-wrap.paired-reader{
+  flex:1 1 0;height:auto;min-height:0;max-height:100%;overflow:hidden;
+}
+.reader-stage .paired-reader.is-paired{grid-template-rows:minmax(0,1fr);}
+.reader-stage .paired-reader>.paper-sheet,
+.reader-stage .paired-reader>.paper-sheet.scroll-mode{
+  display:flex;flex-direction:column;flex:1 1 auto;width:100%;height:100%;
+  max-width:none;max-height:100%;min-height:0;overflow:hidden;
+}
+.reader-stage .paired-reader .paper-sheet.scroll-mode .poem-lines,
+.reader-stage .paired-reader .paper-sheet .poem-lines{
+  display:block;flex:1 1 0;min-height:0;max-height:none;
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;
+  padding:12px 7px 20px 0;white-space:pre-wrap;
+}
+.reader-stage .paired-reader .paper-sheet .paper-footer{margin-top:0;padding-top:6px;}
+@media(max-width:980px){
+ .reader-stage.reader-has-prose .reader-paper-wrap>.reading-panel{display:none;}
+ .reader-stage.reader-has-prose .reader-paper-wrap[data-active-pane='poem']>.poem-sheet,
+ .reader-stage.reader-has-prose .reader-paper-wrap[data-active-pane='prose']>.prose-sheet{display:flex;}
+}
+
+
+/* SAKALIS v2.8 — FIX: full poem visible with natural page scrolling.
+ * The v2.7 fixed-height flex panels showed only 2 lines of long poems.
+ * No text truncation or inner scroll; the full original and prose share a
+ * natural vertical document while retaining two columns on wide screens. */
+.reader-stage.reader-poem-only,
+.reader-stage.reader-has-prose{
+  display:block;
+  flex:1 1 auto;
+  height:auto;
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  scroll-behavior:smooth;
+  scrollbar-width:thin;
+  padding-bottom:clamp(23px,3vw,44px);
+}
+.reader-stage .reader-paper-wrap.paired-reader{
+  display:flex;
+  width:100%;
+  height:auto;
+  max-height:none;
+  min-height:0;
+  flex:none;
+  overflow:visible;
+  align-items:flex-start;
+}
+.reader-stage .reader-paper-wrap.paired-reader.is-paired{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:auto;
+  align-items:start;
+}
+.reader-stage .reader-paper-wrap.paired-reader:not(.is-paired){
+  justify-content:center;
+}
+.reader-stage .paired-reader>.paper-sheet,
+.reader-stage .paired-reader>.paper-sheet.scroll-mode{
+  display:flex;
+  flex-direction:column;
+  flex:0 1 auto;
+  width:100%;
+  height:auto;
+  max-height:none;
+  min-height:0;
+  overflow:visible;
+}
+.reader-stage .paired-reader:not(.is-paired)>.poem-sheet{
+  max-width:min(100%,780px);
+}
+.reader-stage .paired-reader .paper-sheet.scroll-mode .poem-lines,
+.reader-stage .paired-reader .paper-sheet .poem-lines{
+  display:block;
+  flex:none;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  overflow:visible;
+  padding:12px 1px 25px 0;
+  white-space:pre-wrap;
+}
+.reader-stage .paired-reader .prose-paragraphs{
+  display:block;
+  flex:none;
+  height:auto;
+  max-height:none;
+  min-height:0;
+  overflow:visible;
+  padding:20px 0 24px;
+}
+.reader-stage .paired-reader .paper-sheet .paper-footer{
+  flex-shrink:0;
+  min-height:34px;
+  height:auto;
+  margin-top:15px;
+  padding-top:12px;
+}
+.reader-stage.reader-poem-only .paired-reader .poem-sheet .poem-heading{
+  padding:18px 0 23px;
+}
+.reader-stage .reader-bottom{
+  margin-top:20px;
+}
+@media(max-width:980px){
+  .reader-stage.reader-has-prose .reader-paper-wrap.paired-reader{
+    display:block;
+    position:relative;
+  }
+  .reader-stage.reader-has-prose .reader-paper-wrap>.reading-panel{
+    display:none;
+  }
+  .reader-stage.reader-has-prose .reader-paper-wrap[data-active-pane='poem']>.poem-sheet,
+  .reader-stage.reader-has-prose .reader-paper-wrap[data-active-pane='prose']>.prose-sheet{
+    display:flex;
+  }
+  .reader-stage .reader-paper-wrap.paired-reader>.reading-panel{
+    max-width:min(100%,760px);
+    margin:0 auto;
+  }
+}
+@media(max-width:560px){
+  .reader-stage.reader-poem-only,
+  .reader-stage.reader-has-prose{
+    padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  }
+  .reader-stage .paired-reader .poem-sheet .poem-heading{
+    padding:17px 0 20px;
+  }
+  .reader-stage .reader-paper-wrap.paired-reader>.reading-panel{
+    max-width:100%;
+  }
+  .reader-stage .paired-reader .poem-lines,
+  .reader-stage .paired-reader .prose-paragraphs{
+    padding-bottom:18px;
+  }
+}
