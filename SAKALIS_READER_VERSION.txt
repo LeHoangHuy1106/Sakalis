@@ -1,2 +1,2 @@
-SAKALIS READER v3.0.0
-Longform reading: no textarea, no nested poem/prose scrollbars.
+SAKALIS READER v3.1.0
+Văn xuôi không bắt buộc; lưu thơ độc lập, không báo lỗi giả khi thiếu cột prose.
