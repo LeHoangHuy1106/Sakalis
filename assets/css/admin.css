@@ -65,3 +65,7 @@ body.focus-mode .studio-layout{grid-template-columns:minmax(500px,850px);justify
 .sidebar-tabs button{min-width:0;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sidebar-tabs{margin-inline:0}
 @media(max-width:540px){.sidebar-tabs button{font-size:10px}}
+
+/* SAKALIS 2.3 font additions */
+.login-card h1 em{font-family:'Playwrite DE Grund','Patrick Hand',Georgia,serif;font-size:.78em;line-height:1.7;}
+.wordmark-name small{font-family:'Patrick Hand',sans-serif;letter-spacing:1.4px;}

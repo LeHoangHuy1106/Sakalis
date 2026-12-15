@@ -437,3 +437,83 @@ body.focus-mode .paper-sheet{max-width:650px;}
 .audit-report-foot{border-top:1px solid var(--line);margin-top:17px;padding-top:14px;font-size:11px;color:var(--sub);line-height:1.8}
 @media(max-width:900px){.audit-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.audit-poem-row{grid-template-columns:45px minmax(0,1.8fr) minmax(115px,1.3fr) 75px;gap:8px}}
 @media(max-width:620px){.audit-report{padding:18px 12px;margin:18px 0}.audit-report-head{display:block}.audit-export-actions{margin-top:16px}.audit-filters{grid-template-columns:1fr 1fr}.audit-search{grid-column:1/-1}.audit-poem-row{grid-template-columns:43px minmax(0,1fr) auto;gap:8px 6px;padding:12px 3px}.audit-poem-status{grid-column:2/-1;grid-row:2}.audit-poem-edit{grid-column:3;grid-row:1}.audit-poem-main strong{font-size:12px}.audit-poem-main small{font-size:9px}.audit-summary-grid strong{font-size:27px}.audit-table-head>span:last-child{display:none}.audit-quick button{font-size:10px;padding:9px 10px}.audit-report-head h2{font-size:27px}}
+
+
+/* SAKALIS 2.3 — individual poem cards and dedicated daily homepage. */
+:root{--font-playwrite:'Playwrite DE Grund','Patrick Hand',Georgia,serif;--font-patrick:'Patrick Hand','Segoe UI',sans-serif;--font-pinyon:'Pinyon Script','Brush Script MT',cursive;}
+.home-inner{max-width:1260px;padding-top:33px;padding-bottom:66px;}
+.home-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(170px,.6fr);gap:18px;min-height:258px;margin:22px 0 21px;padding:38px clamp(27px,4.1vw,52px);border-radius:22px;background:linear-gradient(135deg,#25453b 0%,#315448 65%,#49645a 100%);overflow:hidden;color:#fbf7ea;box-shadow:0 20px 38px rgba(24,58,43,.10);}
+.home-hero:after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 75% 85%,rgba(231,223,172,.11),transparent 52%)}
+.home-hero-copy{position:relative;z-index:2;max-width:600px;}
+.home-hero-eyebrow{display:block;font:600 10px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:1.55px;color:#d0d9c6;text-transform:uppercase;}
+.home-hero h1{font:300 clamp(29px,2.9vw,41px)/1.42 var(--font-playwrite);letter-spacing:-1.2px;margin:14px 0 14px;}
+.home-hero h1 em{font-style:normal;color:#d4ddbc;}
+.home-hero p{font:400 16px/1.65 var(--font-patrick);color:#e5e8db;margin:0 0 22px;max-width:490px;}
+.home-hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+.home-hero-actions button{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:39px;border-radius:10px;border:1px solid rgba(255,255,255,.28);padding:10px 15px;cursor:pointer;font-weight:650;font-size:11px;transition:transform .17s,background .17s;}
+.home-hero-actions button:hover{transform:translateY(-2px)}.home-hero-actions .home-hero-primary{background:#e4ebd4;color:#244638;border-color:transparent}.home-hero-actions .home-hero-secondary{background:rgba(255,255,255,.10);color:#f7f8f0}
+.home-hero-actions .icon{height:16px;width:16px;}
+.home-hero-art{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;pointer-events:none;}
+.home-art-script{font:400 clamp(46px,5.9vw,93px)/1 var(--font-pinyon);color:#e5d5ad;transform:rotate(-8deg);z-index:2;white-space:nowrap;}
+.home-art-line{z-index:2;font:400 18px/1 var(--font-patrick);letter-spacing:2.1px;color:#e9e4ce;transform:translateY(10px);}
+.home-art-orbit{position:absolute;width:225px;aspect-ratio:1;border:1px solid rgba(230,226,195,.25);border-radius:50%;transform:rotate(-13deg);box-shadow:0 0 0 24px rgba(236,226,191,.03),0 0 0 55px rgba(236,226,191,.025);}
+.home-art-orbit:after{content:'✧';position:absolute;top:12px;left:3px;font:38px Georgia,serif;color:#dddfbb;}
+.home-state-legend{display:flex;align-items:center;flex-wrap:wrap;gap:12px 23px;padding:0 5px;margin:3px 0 23px;color:var(--sub);font:400 13px/1.5 var(--font-patrick);}
+.home-state-legend>span{display:inline-flex;align-items:center;gap:7px;}
+.home-section-header{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 17px;}
+.home-section-kicker{font:700 10px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:1.55px;color:var(--accent-dark);}
+.home-section-header h2{font:300 clamp(22px,2.15vw,29px)/1.48 var(--font-playwrite);color:var(--text);margin:5px 0 6px;letter-spacing:-.6px;}
+.home-section-header p{font:400 14px/1.5 var(--font-patrick);color:var(--sub);margin:0;}
+.home-count{flex-shrink:0;border-bottom:1px solid var(--line);padding-bottom:5px;color:var(--sub);font:400 14px var(--font-patrick);letter-spacing:.08em;}
+.poetry-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:stretch;}
+.poetry-card{position:relative;isolation:isolate;min-width:0;min-height:184px;display:flex;flex-direction:column;padding:17px 20px 14px;text-align:left;color:#243b35;border:1px solid rgba(79,100,89,.17);border-radius:18px;background-color:#f2f2e9;background-size:cover;background-position:center;overflow:hidden;cursor:pointer;transition:transform .19s ease, box-shadow .19s ease,border-color .19s ease;box-shadow:0 5px 16px rgba(33,54,43,.045);}
+.poetry-card:before{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.48) 0%,rgba(255,255,255,.30) 52%,transparent 100%);}
+.poetry-card:hover{transform:translateY(-4px);box-shadow:0 18px 32px rgba(36,57,44,.13);border-color:rgba(53,92,67,.43);}
+.poetry-card:focus-visible{outline:3px solid #5c816a;outline-offset:3px;}
+.poetry-card[data-art="0"]{background-image:url('../images/poem-cards/card-01.svg');}
+.poetry-card[data-art="1"]{background-image:url('../images/poem-cards/card-02.svg');}
+.poetry-card[data-art="2"]{background-image:url('../images/poem-cards/card-03.svg');}
+.poetry-card[data-art="3"]{background-image:url('../images/poem-cards/card-04.svg');}
+.poetry-card[data-art="4"]{background-image:url('../images/poem-cards/card-05.svg');}
+.poetry-card[data-art="5"]{background-image:url('../images/poem-cards/card-06.svg');}
+.poetry-card[data-art="6"]{background-image:url('../images/poem-cards/card-07.svg');}
+.poetry-card[data-art="7"]{background-image:url('../images/poem-cards/card-08.svg');}
+.poetry-card[data-art="8"]{background-image:url('../images/poem-cards/card-09.svg');}
+.poetry-card[data-art="9"]{background-image:url('../images/poem-cards/card-10.svg');}
+.poetry-card-head{display:flex;align-items:center;gap:6px;min-height:16px;position:relative;z-index:2;}
+.poetry-mark{font:400 17px/1 Georgia,serif;letter-spacing:0;color:#445e52;opacity:.75;}.poetry-mark span{font-size:10px;vertical-align:top;}
+.poetry-card-rank{font:700 11px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#557266;letter-spacing:1px;padding:0 7px;}
+.poetry-card-head>.poem-status-dot{margin-left:auto;}
+.poem-status-dot{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:16px;height:16px;border-radius:50%;vertical-align:middle;}
+.poem-status-dot-core{display:block;width:9px;height:9px;border-radius:50%;background:#cfaf6f;box-shadow:0 0 0 3px rgba(207,175,111,.20);}
+.poem-status-dot.state-available .poem-status-dot-core{background:#4a8972;box-shadow:0 0 0 3px rgba(74,137,114,.16);}
+.poem-status-dot.state-pending .poem-status-dot-core{background:#d1a55e;box-shadow:0 0 0 3px rgba(209,165,94,.21);}
+.poem-status-dot.state-lost .poem-status-dot-core{background:#bf7265;box-shadow:0 0 0 3px rgba(191,114,101,.19);}
+.poetry-card-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;flex:1;padding:13px 0 12px;max-width:89%;}
+.poetry-card-title{font:350 clamp(16px,1.22vw,20px)/1.53 var(--font-playwrite);color:#213a31;letter-spacing:-.2px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:anywhere;text-shadow:0 1px 0 rgba(255,255,255,.16);}
+.poetry-card-date{display:block;font:400 14px/1.4 var(--font-patrick);color:#61796e;margin-top:7px;letter-spacing:.35px;}
+.poetry-card-footer{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:22px;border-top:1px solid rgba(75,105,87,.18);padding-top:8px;}
+.poetry-card-collection{display:inline-flex;align-items:center;gap:5px;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#456454;font:400 12px/1.35 var(--font-patrick);}
+.poetry-card-collection .icon{width:13px;height:13px;flex-shrink:0;}
+.poetry-card-flourish{font:12px Georgia,serif;letter-spacing:3px;color:rgba(79,107,90,.36)}
+.poetry-card-views{display:inline-flex;align-items:center;gap:5px;font:600 10px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#4d6b60;}
+.poetry-card-views .icon{width:13px;height:13px;}
+.home-poems-section+.home-poems-section{margin-top:38px;padding-top:24px;border-top:1px solid var(--line);}
+.home-next{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:24px 2px 4px;margin-top:29px;border-top:1px solid var(--line);}
+.home-next span{font:400 20px var(--font-pinyon);color:var(--accent-dark)}
+.home-next button{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;font:700 11px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--accent-dark);cursor:pointer;}
+.home-next .icon{width:16px;height:16px;}
+.library-view .work-grid,.ranking-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;}
+.book-detail-view .collection-poems{margin:21px 0;}
+.library-status-legend{margin:10px 0 17px;}
+.side-meta>.poem-status-dot{width:12px;height:12px;margin-left:3px;}
+.side-meta>.poem-status-dot .poem-status-dot-core{width:7px;height:7px;box-shadow:0 0 0 2px rgba(209,165,94,.18)}
+.work-grid .poetry-card{width:100%;}
+.library-view .library-title{font-family:var(--font-playwrite);font-size:clamp(26px,2.8vw,39px);line-height:1.46;letter-spacing:-.7px;}
+.books-view .library-title,.book-detail-view .book-detail-copy h1{font-family:var(--font-playwrite);}
+.book-detail-view .book-toc-header h2{font-family:var(--font-playwrite);}
+body[data-theme='dark'] .poetry-card,body[data-theme='dark'] .poetry-card .poetry-card-title{color:#213a31;}
+body[data-theme='dark'] .home-hero{box-shadow:0 14px 42px rgba(0,0,0,.22)}
+@media(max-width:1000px){.home-hero{grid-template-columns:1fr 160px;min-height:230px}.home-hero h1{font-size:30px}.home-art-script{font-size:59px}.home-art-orbit{width:160px}.poetry-card{min-height:185px;padding:15px 15px 13px}.poetry-card-title{font-size:16px}.home-section-header h2{font-size:23px}}
+@media(max-width:640px){.home-inner{padding:24px 16px 60px}.home-hero{grid-template-columns:1fr;min-height:0;padding:27px 23px;margin-top:17px;border-radius:17px}.home-hero h1{font-size:27px}.home-hero p{font-size:15px}.home-hero-art{display:none}.home-section-header h2{font-size:21px}.home-section-header p{font-size:13px}.home-section-header{margin-top:24px}.home-state-legend{gap:9px 14px;font-size:12px}.poetry-card-grid,.library-view .work-grid,.ranking-grid{grid-template-columns:1fr;gap:10px}.poetry-card{min-height:169px;padding:15px 18px 12px}.poetry-card-title{font-size:17px}.home-poems-section+.home-poems-section{margin-top:30px}.home-next{align-items:flex-start;flex-direction:column}.home-count{font-size:12px}.library-view .library-title{font-size:27px}}
+@media(prefers-reduced-motion:reduce){.poetry-card,.home-hero-actions button{transition:none}.poetry-card:hover,.home-hero-actions button:hover{transform:none}}
