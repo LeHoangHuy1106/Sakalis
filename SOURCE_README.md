@@ -10,3 +10,11 @@
 
 ## Sakalis v2.7
 Xem README_V2_7_HAI_COT_TTS_BIEN_TAP.txt.
+
+
+## V2.8 – Fix khung thơ chỉ hiện hai dòng
+
+- **Reader:** Toàn bài thơ được hiển thị liên tục, cuộn toàn trang thay vì cuộn mini trong khung thơ.
+- **Desktop 2026:** Giữ hai cột thơ/văn xuôi, cùng theo chiều dài tự nhiên.
+- **Mobile:** Giữ hai tab; chuyển tab trở lại đầu trang đọc.
+- **Data/API/TTS:** Không sửa cấu trúc Sheets hay Apps Script; thơ gốc nguyên trạng.

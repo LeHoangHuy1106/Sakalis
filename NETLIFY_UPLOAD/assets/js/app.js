@@ -28,7 +28,7 @@
     const entry=companionProse(poem);
     if(!entry)return '';
     const paragraphs=String(entry.prose||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
-    return `<article class="paper-sheet prose-sheet reading-panel" id="proseSection" aria-labelledby="proseHeading">
+    return `<article class="reader-flow-sheet prose-sheet" id="proseSection" aria-labelledby="proseHeading">
       <div class="paper-head"><span>SAKALIS · VĂN XUÔI</span><span class="paper-head-right">${escapeHTML(yearOf(poem))}</span></div>
       <header class="prose-heading">
         <div class="prose-kicker">TỪ THƠ SANG VĂN XUÔI</div>
@@ -36,7 +36,7 @@
         <div class="prose-type">(Văn xuôi chuyển thể)</div>
         <button class="reader-listen-btn" type="button" data-action="voice-prose" aria-label="Đọc văn xuôi chuyển thể bằng giọng nói">${icon('volume','sm')} <span>Nghe văn xuôi</span></button>
       </header>
-      <div class="prose-paragraphs" id="proseBody" tabindex="0" aria-label="Nội dung văn xuôi chuyển thể">${paragraphs.map(x=>`<p>${escapeHTML(x)}</p>`).join('')}</div>
+      <div class="reader-flow-prose-body" id="proseBody" aria-label="Nội dung văn xuôi chuyển thể">${paragraphs.map(x=>`<p>${escapeHTML(x)}</p>`).join('')}</div>
       <div class="paper-footer"><span>SAKALIS EDITION</span><span>✦</span></div>
     </article>`;
   }
@@ -448,15 +448,15 @@
     const hasProse=!!companionProse(p);
     if(!hasProse)S.readerPane='poem';
     const pTitle=escapeHTML(p.title);
-    $('#mainContent').innerHTML=`<section class="reader-stage ${hasProse?'reader-has-prose':'reader-poem-only'}" aria-label="Phòng đọc Sakalis">
+    $('#mainContent').innerHTML=`<section class="reader-stage reader-flow-stage ${hasProse?'reader-has-prose':'reader-poem-only'}" aria-label="Phòng đọc Sakalis">
       <div class="reader-toolbar"><div class="reader-breadcrumb">${icon('book','sm')}${p.collection?`<button class="breadcrumb-book" type="button" data-book="${escapeHTML(normalize(p.collection))}" title="Mở tập thơ">${escapeHTML(p.collection)}</button>`:`<span>${escapeHTML(bookLabel(p))}</span>`}<span> / </span><strong>${pTitle}</strong></div>
       <div class="reader-tools"><button type="button" class="cloud-edit-current" data-action="edit-current" title="Sửa nội dung trong phòng sáng tác">${icon('feather','sm')}<span>Biên tập</span></button><button type="button" class="icon-btn reader-save-btn ${S.bookmarks.has(S.currentId)?'selected':''}" id="readerBookmark" data-action="bookmark" aria-label="Lưu bài thơ" aria-pressed="${S.bookmarks.has(S.currentId)}" title="Lưu bài thơ">${icon(S.bookmarks.has(S.currentId)?'heart-fill':'heart','sm')}</button><button type="button" class="icon-btn" data-action="share" title="Sao chép liên kết bài" aria-label="Sao chép liên kết">${icon('link','sm')}</button></div></div>
       ${hasProse?`<div class="reader-panel-switch" role="tablist" aria-label="Chọn bản để đọc"><button type="button" role="tab" aria-selected="${S.readerPane==='poem'}" data-action="show-poem" class="${S.readerPane==='poem'?'active':''}">Thơ gốc</button><button type="button" role="tab" aria-selected="${S.readerPane==='prose'}" data-action="show-prose" class="${S.readerPane==='prose'?'active':''}">Văn xuôi</button></div>`:''}
-      <div class="reader-paper-wrap paired-reader ${hasProse?'is-paired':''}" data-active-pane="${S.readerPane}">
-        <article class="paper-sheet poem-sheet reading-panel" id="paperSheet" aria-label="Bài thơ ${pTitle}">
+      <div class="reader-paper-wrap paired-reader reader-flow-columns ${hasProse?'is-paired':''}" data-active-pane="${S.readerPane}">
+        <article class="reader-flow-sheet poem-sheet" id="paperSheet" aria-label="Bài thơ ${pTitle}">
           <div class="paper-head"><span>SAKALIS <span class="dot"></span> THƠ & KÝ ỨC</span><span class="paper-head-right">${escapeHTML(yearOf(p))}</span></div>
           <header class="poem-heading"><div class="poem-context">${escapeHTML(p.collection||'Tác phẩm độc lập')}</div><h1>${pTitle}</h1><div class="poem-composed">${escapeHTML(dateText(p.started_at))}${p.ended_at?' — '+escapeHTML(dateText(p.ended_at)):''}</div><div class="poem-view-count">${icon('eye','sm')} ${formatN(viewCount(p))} lượt xem trên thiết bị</div><button type="button" class="reader-listen-btn" data-action="voice-poem" aria-label="Đọc bài thơ gốc bằng giọng nói">${icon('volume','sm')} <span>Nghe bài thơ</span></button><div class="ornament"><span>✦</span></div></header>
-          <div class="poem-lines" id="poemLines" tabindex="0" aria-label="Nội dung bài thơ gốc"></div>
+          <section class="reader-flow-poem-body" id="poemLines" aria-label="Nội dung bài thơ gốc"></section>
           <div class="paper-footer"><span>SAKALIS EDITION</span><span id="paperPageNumber">HẾT BÀI · ✦</span></div>
         </article>
         ${renderProseCompanion(p)}
@@ -471,12 +471,12 @@
     const d=document.createElement('div');d.className=token===''?'stanza-space':'verse-line';
     if(token!=='')d.textContent=token;return d;
   }
-  // Each panel scrolls independently; never squeeze the prose under the verse.
+  // One continuous reader scroll: verses and prose are never clipped.
   function paginate(p,keepPosition=false){
-    const page=$('#paperSheet'),body=$('#poemLines');
-    if(!page||!body||S.view!=='read'||getPoem()?.id!==p.id)return;
-    const oldPoem=body.scrollTop,oldProse=$('#proseBody')?.scrollTop||0;
-    page.classList.add('scroll-mode');page.classList.remove('compact');
+    const page=$('#paperSheet'),body=$('#poemLines'),stage=$('.reader-stage');
+    if(!page||!body||!stage||S.view!=='read'||getPoem()?.id!==p.id)return;
+    const oldScroll=stage.scrollTop;
+    page.classList.remove('scroll-mode','compact');
     S.pages=[];S.page=0;
     if(!hasText(p)){
       body.innerHTML=`<div class="empty-manuscript"><div class="empty-symbol">${icon(isLost(p)?'file':'info','xl')}</div><h2>${isLost(p)?'Một bản thảo đã thất lạc':'Nội dung đang được đối chiếu'}</h2><p>${isLost(p)?'Bài thơ này đã được xác nhận hoàn thành, nhưng bản viết tay hiện không còn lưu giữ. Tên bài và thời điểm sáng tác vẫn được bảo tồn.':'Bài thơ có ghi nhận bản lưu, nhưng nội dung chưa được trích xuất đủ chắc chắn để hiển thị. Không dùng văn bản của bài khác thay thế.'}</p>${p.source_file?`<div class="source-detail">Nguồn đối chiếu: ${escapeHTML(p.source_file)}</div>`:''}</div>`;
@@ -487,11 +487,9 @@
     }
     requestAnimationFrame(()=>{
       if(S.view!=='read'||getPoem()?.id!==p.id)return;
-      const last=S.positions[p.id]||{};
-      const poemMax=Math.max(0,body.scrollHeight-body.clientHeight);
-      const prose=$('#proseBody'),proseMax=prose?Math.max(0,prose.scrollHeight-prose.clientHeight):0;
-      body.scrollTop=keepPosition?oldPoem:(Number(last.poemRatio??last.scrollRatio)||0)*poemMax;
-      if(prose)prose.scrollTop=keepPosition?oldProse:(Number(last.proseRatio)||0)*proseMax;
+      // When opening an article always display the beginning; old versions
+      // stored a scroll ratio from the clipped inner textarea-like box.
+      stage.scrollTop=keepPosition?oldScroll:0;
       updateReadProgress();
     });
   }
@@ -504,21 +502,23 @@
       const active=btn.dataset.action==='show-'+kind;
       btn.classList.toggle('active',active);btn.setAttribute('aria-selected',String(active));
     });
+    // On phones the two texts are tabs, both starting at the top of the paper.
+    if(window.matchMedia('(max-width:980px)').matches){
+      const stage=$('.reader-stage');if(stage)stage.scrollTop=0;
+    }
     updateReadProgress();
   }
   function updateReadProgress(){
     if(S.view!=='read')return;
-    const kind=S.readerPane==='prose'&&$('#proseBody')?'prose':'poem';
-    const target=kind==='prose'?$('#proseBody'):$('#poemLines');if(!target)return;
-    const total=Math.max(0,target.scrollHeight-target.clientHeight);
-    const percent=total?Math.round(target.scrollTop/total*100):100;
+    const stage=$('.reader-stage');if(!stage)return;
+    const total=Math.max(0,stage.scrollHeight-stage.clientHeight);
+    const percent=total?Math.round(stage.scrollTop/total*100):100;
     const bar=$('#readerProgressBar'),label=$('#pageIndicator'),meter=$('#readerProgress');
     if(bar)bar.style.width=percent+'%';
-    if(label)label.textContent=(kind==='prose'?'VĂN XUÔI':'BÀI THƠ')+' · '+percent+'%';
+    if(label)label.textContent='TRANG ĐỌC · '+percent+'%';
     if(meter)meter.setAttribute('aria-valuenow',String(percent));
     const p=getPoem();if(p){
-      const poem=$('#poemLines'),prose=$('#proseBody');
-      S.positions[p.id]={poemRatio:poem&&poem.scrollHeight>poem.clientHeight?poem.scrollTop/(poem.scrollHeight-poem.clientHeight):0,proseRatio:prose&&prose.scrollHeight>prose.clientHeight?prose.scrollTop/(prose.scrollHeight-prose.clientHeight):0};
+      S.positions[p.id]={...(S.positions[p.id]||{}),pageRatio:total?stage.scrollTop/total:0};
       safeSet('positions',S.positions);
     }
   }
@@ -1090,7 +1090,7 @@
     document.addEventListener('click',e=>{if(S.settingsOpen&&!e.target.closest('#settings')&&!e.target.closest('[data-action="settings"]')){S.settingsOpen=false;settingsUI();}},true);
     // Native vertical scrolling; horizontal swipes no longer turn pages.
     let readingFrame=false;
-    document.addEventListener('scroll',e=>{if(S.view!=='read'||!['poemLines','proseBody'].includes(e.target?.id)||readingFrame)return;S.readerPane=e.target.id==='proseBody'?'prose':'poem';readingFrame=true;requestAnimationFrame(()=>{readingFrame=false;updateReadProgress();});},true);
+    document.addEventListener('scroll',e=>{if(S.view!=='read'||!e.target?.classList?.contains('reader-stage')||readingFrame)return;readingFrame=true;requestAnimationFrame(()=>{readingFrame=false;updateReadProgress();});},true);
     window.addEventListener('resize',()=>{if(S.view==='read')paginateSoon();});
     window.addEventListener('popstate',()=>{const q=new URLSearchParams(location.search);const id=q.get('poem')||q.get('id');const view=q.get('view');if(id&&S.byId.has(Number(id)))openPoem(Number(id),{push:false,countView:false});else if(view){if(view==='collection')S.collection=normalize(q.get('collection')||'all');if(view==='library')S.yearFilter=q.get('year')||'all';setView(view,{push:false});}else setView('home',{push:false});});
   }
@@ -1113,7 +1113,7 @@
       S.basePoems=data.poems.map(p=>({...p,id:Number(p.id),title:tidy(p.title)||`Bài thơ #${p.id}`,content:typeof p.content==='string'?p.content:null}));
       // A missing companion JSON may never prevent the poetry library from opening.
       try{
-        const response=await fetch(new URL('assets/data/van-xuoi-2026.json?v=2.7.0',document.baseURI),{cache:'no-cache'});
+        const response=await fetch(new URL('assets/data/van-xuoi-2026.json?v=2.9.0',document.baseURI),{cache:'no-cache'});
         if(response.ok){
           const companion=await response.json();
           if(companion && String(companion.year)==='2026' && companion.entries){

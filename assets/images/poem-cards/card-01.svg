@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-label="Hoạ tiết thơ Sakalis số 1">
-  <defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8f2e6"/><stop offset="1" stop-color="#dbe8dc"/></linearGradient>
-  <radialGradient id="shine" cx="82%" cy="18%" r="71%"><stop stop-color="#ffffff" stop-opacity=".63"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>
-  <rect width="680" height="380" rx="24" fill="url(#paper)"/><rect width="680" height="380" rx="24" fill="url(#shine)"/>
-  <g><path d="M433 365 C458 276 505 235 641 115" fill="none" stroke="#52756b" stroke-width="2" opacity=".42"/><g fill="#52756b" opacity=".25"><ellipse cx="478" cy="287" rx="14" ry="31" transform="rotate(-38 478 287)"/><ellipse cx="506" cy="247" rx="12" ry="29" transform="rotate(43 506 247)"/><ellipse cx="535" cy="223" rx="12" ry="34" transform="rotate(-37 535 223)"/><ellipse cx="564" cy="181" rx="11" ry="27" transform="rotate(46 564 181)"/><ellipse cx="600" cy="164" rx="10" ry="25" transform="rotate(-35 600 164)"/></g><circle cx="569" cy="95" r="72" fill="#52756b" opacity=".10"/></g><path d="M28 330H318" stroke="#52756b" stroke-opacity=".15" stroke-width="1"/><circle cx="632" cy="329" r="2.5" fill="#52756b" opacity=".19"/>
-</svg>
