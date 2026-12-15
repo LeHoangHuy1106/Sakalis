@@ -1,0 +1,2 @@
+SAKALIS READER v3.0.0
+Longform reading: no textarea, no nested poem/prose scrollbars.
