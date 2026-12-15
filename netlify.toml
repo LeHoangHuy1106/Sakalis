@@ -1,3 +1,0 @@
-[build]
-  publish = "NETLIFY_UPLOAD"
-  command = ""

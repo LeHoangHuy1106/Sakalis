@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-label="Hoạ tiết thơ Sakalis số 9">
-  <defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#faefe5"/><stop offset="1" stop-color="#e9d7bd"/></linearGradient>
-  <radialGradient id="shine" cx="82%" cy="18%" r="71%"><stop stop-color="#ffffff" stop-opacity=".63"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>
-  <rect width="680" height="380" rx="24" fill="url(#paper)"/><rect width="680" height="380" rx="24" fill="url(#shine)"/>
-  <g><g fill="#b98868" opacity=".25"><path d="M527 73Q587 94 575 148Q546 163 513 119Q505 97 527 73Z"/><path d="M577 196Q609 180 635 210Q644 254 602 253Q570 244 577 196Z"/><path d="M451 250Q488 245 504 280Q502 325 466 317Q436 291 451 250Z"/></g><g stroke="#b98868" fill="none" stroke-width="2" opacity=".25"><path d="M521 110L548 149M603 224L631 262M478 275L503 330"/><path d="M380 85Q495 141 662 93"/></g></g><path d="M28 330H318" stroke="#b98868" stroke-opacity=".15" stroke-width="1"/><circle cx="632" cy="329" r="2.5" fill="#b98868" opacity=".19"/>
-</svg>

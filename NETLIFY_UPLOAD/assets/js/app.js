@@ -28,16 +28,16 @@
     const entry=companionProse(poem);
     if(!entry)return '';
     const paragraphs=String(entry.prose||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
-    return `<article class="reader-flow-sheet prose-sheet" id="proseSection" aria-labelledby="proseHeading">
-      <div class="paper-head"><span>SAKALIS · VĂN XUÔI</span><span class="paper-head-right">${escapeHTML(yearOf(poem))}</span></div>
-      <header class="prose-heading">
-        <div class="prose-kicker">TỪ THƠ SANG VĂN XUÔI</div>
-        <h2 class="prose-title" id="proseHeading">${escapeHTML(poem.title)}</h2>
-        <div class="prose-type">(Văn xuôi chuyển thể)</div>
+    return `<article class="sakalis-longform-article sakalis-longform-prose" id="proseSection" aria-labelledby="proseHeading">
+      <div class="sakalis-longform-overline"><span>SAKALIS · VĂN XUÔI</span><span>${escapeHTML(yearOf(poem))}</span></div>
+      <header class="sakalis-longform-heading prose-heading">
+        <span class="sakalis-longform-kicker">TỪ THƠ SANG VĂN XUÔI</span>
+        <h2 class="sakalis-longform-title prose-title" id="proseHeading">${escapeHTML(poem.title)}</h2>
+        <span class="sakalis-longform-subtitle">(Văn xuôi chuyển thể)</span>
         <button class="reader-listen-btn" type="button" data-action="voice-prose" aria-label="Đọc văn xuôi chuyển thể bằng giọng nói">${icon('volume','sm')} <span>Nghe văn xuôi</span></button>
       </header>
-      <div class="reader-flow-prose-body" id="proseBody" aria-label="Nội dung văn xuôi chuyển thể">${paragraphs.map(x=>`<p>${escapeHTML(x)}</p>`).join('')}</div>
-      <div class="paper-footer"><span>SAKALIS EDITION</span><span>✦</span></div>
+      <div class="sakalis-longform-prose-body" id="proseBody" aria-label="Nội dung văn xuôi chuyển thể">${paragraphs.map(x=>`<p>${escapeHTML(x)}</p>`).join('')}</div>
+      <div class="sakalis-longform-end" aria-hidden="true">✦</div>
     </article>`;
   }
   const S = {
@@ -433,6 +433,8 @@
   }
   function renderView(){
     topbar();
+    const scrollRoot=$('#mainContent');
+    if(scrollRoot)scrollRoot.classList.toggle('sakalis-longform-scroll',S.view==='read');
     if(S.view==='read')renderReader();
     else if(S.view==='studio')renderStudio();
     else if(S.view==='home')renderHome();
@@ -448,23 +450,26 @@
     const hasProse=!!companionProse(p);
     if(!hasProse)S.readerPane='poem';
     const pTitle=escapeHTML(p.title);
-    $('#mainContent').innerHTML=`<section class="reader-stage reader-flow-stage ${hasProse?'reader-has-prose':'reader-poem-only'}" aria-label="Phòng đọc Sakalis">
-      <div class="reader-toolbar"><div class="reader-breadcrumb">${icon('book','sm')}${p.collection?`<button class="breadcrumb-book" type="button" data-book="${escapeHTML(normalize(p.collection))}" title="Mở tập thơ">${escapeHTML(p.collection)}</button>`:`<span>${escapeHTML(bookLabel(p))}</span>`}<span> / </span><strong>${pTitle}</strong></div>
-      <div class="reader-tools"><button type="button" class="cloud-edit-current" data-action="edit-current" title="Sửa nội dung trong phòng sáng tác">${icon('feather','sm')}<span>Biên tập</span></button><button type="button" class="icon-btn reader-save-btn ${S.bookmarks.has(S.currentId)?'selected':''}" id="readerBookmark" data-action="bookmark" aria-label="Lưu bài thơ" aria-pressed="${S.bookmarks.has(S.currentId)}" title="Lưu bài thơ">${icon(S.bookmarks.has(S.currentId)?'heart-fill':'heart','sm')}</button><button type="button" class="icon-btn" data-action="share" title="Sao chép liên kết bài" aria-label="Sao chép liên kết">${icon('link','sm')}</button></div></div>
-      ${hasProse?`<div class="reader-panel-switch" role="tablist" aria-label="Chọn bản để đọc"><button type="button" role="tab" aria-selected="${S.readerPane==='poem'}" data-action="show-poem" class="${S.readerPane==='poem'?'active':''}">Thơ gốc</button><button type="button" role="tab" aria-selected="${S.readerPane==='prose'}" data-action="show-prose" class="${S.readerPane==='prose'?'active':''}">Văn xuôi</button></div>`:''}
-      <div class="reader-paper-wrap paired-reader reader-flow-columns ${hasProse?'is-paired':''}" data-active-pane="${S.readerPane}">
-        <article class="reader-flow-sheet poem-sheet" id="paperSheet" aria-label="Bài thơ ${pTitle}">
-          <div class="paper-head"><span>SAKALIS <span class="dot"></span> THƠ & KÝ ỨC</span><span class="paper-head-right">${escapeHTML(yearOf(p))}</span></div>
-          <header class="poem-heading"><div class="poem-context">${escapeHTML(p.collection||'Tác phẩm độc lập')}</div><h1>${pTitle}</h1><div class="poem-composed">${escapeHTML(dateText(p.started_at))}${p.ended_at?' — '+escapeHTML(dateText(p.ended_at)):''}</div><div class="poem-view-count">${icon('eye','sm')} ${formatN(viewCount(p))} lượt xem trên thiết bị</div><button type="button" class="reader-listen-btn" data-action="voice-poem" aria-label="Đọc bài thơ gốc bằng giọng nói">${icon('volume','sm')} <span>Nghe bài thơ</span></button><div class="ornament"><span>✦</span></div></header>
-          <section class="reader-flow-poem-body" id="poemLines" aria-label="Nội dung bài thơ gốc"></section>
-          <div class="paper-footer"><span>SAKALIS EDITION</span><span id="paperPageNumber">HẾT BÀI · ✦</span></div>
+    const container=$('#mainContent');
+    container.classList.add('sakalis-longform-scroll');
+    container.innerHTML=`<section class="sakalis-longform-reader ${hasProse?'reader-has-prose':'reader-poem-only'}" aria-label="Phòng đọc Sakalis">
+      <div class="reader-toolbar sakalis-longform-toolbar"><div class="reader-breadcrumb">${icon('book','sm')}${p.collection?`<button class="breadcrumb-book" type="button" data-book="${escapeHTML(normalize(p.collection))}" title="Mở tập thơ">${escapeHTML(p.collection)}</button>`:`<span>${escapeHTML(bookLabel(p))}</span>`}<span> / </span><strong>${pTitle}</strong></div>
+      <div class="sakalis-longform-toolbar-actions"><span class="sakalis-longform-mark">ĐỌC LIỀN MẠCH · v3.0</span><div class="reader-tools"><button type="button" class="cloud-edit-current" data-action="edit-current" title="Sửa nội dung trong phòng sáng tác">${icon('feather','sm')}<span>Biên tập</span></button><button type="button" class="icon-btn reader-save-btn ${S.bookmarks.has(S.currentId)?'selected':''}" id="readerBookmark" data-action="bookmark" aria-label="Lưu bài thơ" aria-pressed="${S.bookmarks.has(S.currentId)}" title="Lưu bài thơ">${icon(S.bookmarks.has(S.currentId)?'heart-fill':'heart','sm')}</button><button type="button" class="icon-btn" data-action="share" title="Sao chép liên kết bài" aria-label="Sao chép liên kết">${icon('link','sm')}</button></div></div></div>
+      ${hasProse?`<div class="reader-panel-switch sakalis-longform-switch" role="tablist" aria-label="Chọn bản để đọc"><button type="button" role="tab" aria-selected="${S.readerPane==='poem'}" data-action="show-poem" class="${S.readerPane==='poem'?'active':''}">Thơ gốc</button><button type="button" role="tab" aria-selected="${S.readerPane==='prose'}" data-action="show-prose" class="${S.readerPane==='prose'?'active':''}">Văn xuôi</button></div>`:''}
+      <div class="sakalis-longform-columns ${hasProse?'has-prose':''}" data-active-pane="${S.readerPane}">
+        <article class="sakalis-longform-article sakalis-longform-poem" id="paperSheet" aria-label="Bài thơ ${pTitle}">
+          <div class="sakalis-longform-overline"><span>SAKALIS · THƠ & KÝ ỨC</span><span>${escapeHTML(yearOf(p))}</span></div>
+          <header class="sakalis-longform-heading poem-heading"><div class="poem-context">${escapeHTML(p.collection||'Tác phẩm độc lập')}</div><h1 class="sakalis-longform-title">${pTitle}</h1><div class="poem-composed">${escapeHTML(dateText(p.started_at))}${p.ended_at?' — '+escapeHTML(dateText(p.ended_at)):''}</div><div class="poem-view-count">${icon('eye','sm')} ${formatN(viewCount(p))} lượt xem trên thiết bị</div><button type="button" class="reader-listen-btn" data-action="voice-poem" aria-label="Đọc bài thơ gốc bằng giọng nói">${icon('volume','sm')} <span>Nghe bài thơ</span></button><div class="ornament"><span>✦</span></div></header>
+          <div class="sakalis-longform-poem-body" id="poemLines" aria-label="Nội dung bài thơ gốc"></div>
+          <div class="sakalis-longform-end" aria-hidden="true">✦</div>
         </article>
         ${renderProseCompanion(p)}
       </div>
-      <footer class="reader-bottom"><div class="page-side"><button type="button" class="nav-button" data-action="prev" title="Đọc bài thơ trước">${icon('chev-left')}<span>Bài trước</span></button></div>
-      <div class="reader-bottom-center"><div class="reader-progress" id="readerProgress" role="progressbar" aria-label="Tiến độ đọc của cột đang chọn" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="readerProgressBar" style="width:0%"></span></div><div class="page-indicator" id="pageIndicator">Cuộn để đọc</div></div>
+      <footer class="reader-bottom sakalis-longform-footer"><div class="page-side"><button type="button" class="nav-button" data-action="prev" title="Đọc bài thơ trước">${icon('chev-left')}<span>Bài trước</span></button></div>
+      <div class="reader-bottom-center"><div class="reader-progress" id="readerProgress" role="progressbar" aria-label="Tiến độ cuộn trang đọc" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="readerProgressBar" style="width:0%"></span></div><div class="page-indicator" id="pageIndicator">Cuộn xuống để đọc</div></div>
       <div class="page-side"><button type="button" class="nav-button" data-action="next" title="Đọc bài thơ kế tiếp"><span>Bài tiếp</span>${icon('chev-right')}</button></div></footer>
     </section>`;
+    container.scrollTop=0;
     requestAnimationFrame(()=>paginate(p));
   }
   function tokenNode(token){
@@ -473,7 +478,7 @@
   }
   // One continuous reader scroll: verses and prose are never clipped.
   function paginate(p,keepPosition=false){
-    const page=$('#paperSheet'),body=$('#poemLines'),stage=$('.reader-stage');
+    const page=$('#paperSheet'),body=$('#poemLines'),stage=$('#mainContent');
     if(!page||!body||!stage||S.view!=='read'||getPoem()?.id!==p.id)return;
     const oldScroll=stage.scrollTop;
     page.classList.remove('scroll-mode','compact');
@@ -497,20 +502,20 @@
     if(!['poem','prose'].includes(kind))return;
     if(kind==='prose'&&!$('#proseBody'))return;
     S.readerPane=kind;
-    const wrap=$('.paired-reader');if(wrap)wrap.dataset.activePane=kind;
+    const wrap=$('.sakalis-longform-columns');if(wrap)wrap.dataset.activePane=kind;
     $$('.reader-panel-switch [role="tab"]').forEach(btn=>{
       const active=btn.dataset.action==='show-'+kind;
       btn.classList.toggle('active',active);btn.setAttribute('aria-selected',String(active));
     });
     // On phones the two texts are tabs, both starting at the top of the paper.
     if(window.matchMedia('(max-width:980px)').matches){
-      const stage=$('.reader-stage');if(stage)stage.scrollTop=0;
+      const stage=$('#mainContent');if(stage)stage.scrollTop=0;
     }
     updateReadProgress();
   }
   function updateReadProgress(){
     if(S.view!=='read')return;
-    const stage=$('.reader-stage');if(!stage)return;
+    const stage=$('#mainContent');if(!stage)return;
     const total=Math.max(0,stage.scrollHeight-stage.clientHeight);
     const percent=total?Math.round(stage.scrollTop/total*100):100;
     const bar=$('#readerProgressBar'),label=$('#pageIndicator'),meter=$('#readerProgress');
@@ -1090,7 +1095,7 @@
     document.addEventListener('click',e=>{if(S.settingsOpen&&!e.target.closest('#settings')&&!e.target.closest('[data-action="settings"]')){S.settingsOpen=false;settingsUI();}},true);
     // Native vertical scrolling; horizontal swipes no longer turn pages.
     let readingFrame=false;
-    document.addEventListener('scroll',e=>{if(S.view!=='read'||!e.target?.classList?.contains('reader-stage')||readingFrame)return;readingFrame=true;requestAnimationFrame(()=>{readingFrame=false;updateReadProgress();});},true);
+    document.addEventListener('scroll',e=>{if(S.view!=='read'||e.target?.id!=='mainContent'||readingFrame)return;readingFrame=true;requestAnimationFrame(()=>{readingFrame=false;updateReadProgress();});},true);
     window.addEventListener('resize',()=>{if(S.view==='read')paginateSoon();});
     window.addEventListener('popstate',()=>{const q=new URLSearchParams(location.search);const id=q.get('poem')||q.get('id');const view=q.get('view');if(id&&S.byId.has(Number(id)))openPoem(Number(id),{push:false,countView:false});else if(view){if(view==='collection')S.collection=normalize(q.get('collection')||'all');if(view==='library')S.yearFilter=q.get('year')||'all';setView(view,{push:false});}else setView('home',{push:false});});
   }

@@ -1,4 +1,4 @@
-/* Sakalis Poetry Studio - Google Sheets v2.1.
+/* Sakalis Poetry Studio - Netlify v3.2.0; prose optional.
    Drafts remain local until explicitly saved; server-side Apps Script checks each write.
    Legacy localStorage keys are preserved to protect unsynced drafts from older versions. */
 const $ = q => document.querySelector(q);
@@ -344,19 +344,41 @@ async function submitPoem(e){
  if(!navigator.onLine){saveLocalDraft();status('Không có Internet. Nháp còn trên thiết bị.','error');return;}
  if(selectedId===null&&!$('#endedAt').value)setPoemDate('endedAt',nowLocal());
  const form=editorFields();if(!form.title){status('Hãy đặt tên bài thơ.','error');return;}
- if(form.title.length>150||form.content.length>150000||form.prose.length>48000||!clean(form.content)){status('Thiếu nội dung hoặc vượt giới hạn.','error');return;}
+ if(!clean(form.content)){status('Hãy nhập nội dung bài thơ. Văn xuôi không bắt buộc.','error');return;}
+ if(form.title.length>150||form.content.length>150000||form.prose.length>48000){status('Dữ liệu vượt giới hạn cho phép.','error');return;}
  const original=selectedId!==null?catalog.find(p=>p.id===selectedId):null;
+ // Văn xuôi hoàn toàn tùy chọn, kể cả khi một bài thơ có bản văn xuôi
+ // được gợi ý từ dữ liệu tĩnh. Chỉ đồng bộ Q khi tác giả thêm/sửa/xóa văn xuôi.
+ // Đặc biệt: bấm Lưu mà không sửa văn xuôi KHÔNG được yêu cầu máy chủ
+ // xác nhận cột prose, vì Apps Script cũ chỉ hỗ trợ 16 cột A-P.
+ const initialProse=original?editorProse(original):'';
+ const hasProseChange=selectedId===null?Boolean(clean(form.prose)):form.prose!==initialProse;
  const patch={...form,source_id:original?.source_id??null,source_file:original?.source_file??null,source_paragraph:original?.source_paragraph??null,note:original?.note??null,content_status:original?.content_status??null,source_range:original?.source_range??null};
+ if(!hasProseChange)delete patch.prose; // No prose => independent poetry save.
  if(selectedId!==null)patch.id=selectedId;
  const priorDraftKey=currentDraftKey();busy=true;$('#publishButton').disabled=true;
  status('Đang ghi vào Google Sheets, chưa được rời trang...');
  try{const result=await sheets.post({action:'save',token:currentUser.token,create:selectedId===null,poem:patch});
-   const saved=result.poem,id=Number(saved.id);
-   if(typeof saved.prose!=='string' || saved.prose!==form.prose)throw Error('Máy chủ chưa lưu văn xuôi. Hãy triển khai Code.gs v2.7 trước rồi thử lưu lại.');
+   const saved=result?.poem,id=Number(saved?.id);
+   if(!Number.isSafeInteger(id)||id<1)throw Error('Google Sheets chưa xác nhận ID của bài thơ. Hãy kiểm tra trang tính trước khi lưu lại.');
+   // Máy chủ đã xác nhận LƯU THƠ. Không coi việc thiếu trường prose là lỗi
+   // lưu thơ, vì có thể máy chủ vẫn dùng phiên bản API cũ.
+   const proseSaved=!hasProseChange||(typeof saved.prose==='string' && saved.prose===form.prose);
    remote=remote.filter(p=>Number(p.id)!==id).concat([saved]);updateCatalog();
-   // Chỉ xóa nháp SAU KHI máy chủ trả bản ghi đã đọc kiểm chứng.
-   removeLocal(priorDraftKey);selectPoem(id,{skipFlush:true});
-   status('Đã lưu bài #'+id+' vào Google Sheets và kiểm chứng thành công.','success');
+   if(proseSaved){
+     // Chỉ bỏ nháp khi toàn bộ phần được người dùng yêu cầu lưu đều đã được xác nhận.
+     removeLocal(priorDraftKey);selectPoem(id,{skipFlush:true});
+     status('Đã lưu bài #'+id+' vào Google Sheets thành công.','success');
+   }else{
+     // Giữ bản văn xuôi chưa đồng bộ gắn với ID bài VỪA LƯU.
+     // Không để người dùng nhấn lưu lại thành một bài mới trùng nội dung.
+     const newDraftKey=legacyPrefix+id;
+     const retained=putLocal(newDraftKey,{...form,existingId:id,savedAt:new Date().toISOString()});
+     if(retained && priorDraftKey!==newDraftKey)removeLocal(priorDraftKey);
+     selectPoem(id,{skipFlush:true});
+     const notice='Bài thơ #'+id+' đã lưu. Phần văn xuôi chưa được máy chủ xác nhận; '+(retained?'đã giữ trong bản nháp để đồng bộ sau.':'hãy sao lưu phần văn xuôi trước khi rời trang.');
+     status(notice,'warning');showToast(notice,'error');
+   }
  }catch(err){saveLocalDraft();if(!expiredWhileEditing(err))status('Chưa xác nhận lưu dữ liệu: '+errorText(err),'error');}
  finally{busy=false;$('#publishButton').disabled=false;}
 }
@@ -564,3 +586,5 @@ async function setup(){
 
 }
 setup();
+
+console.info('[Sakalis] Phòng sáng tác v3.2.0 - thơ lưu độc lập, văn xuôi tùy chọn.');
