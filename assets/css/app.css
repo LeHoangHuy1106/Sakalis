@@ -878,3 +878,101 @@ body.focus-mode .app-shell {grid-template-columns:0 minmax(0,1fr) 0;}
     padding-bottom:18px;
   }
 }
+
+
+/* SAKALIS v2.9 - READER DOM REDESIGN, NOT A CSS BAND-AID.
+   The poem is now a normal flowing section; NO textarea, fixed-height content
+   pane or nested scrollbar. The ONLY scrollbar is on the reader stage.
+   Legacy .paper-sheet/.poem-lines scroll styles cannot target these elements. */
+.reader-stage.reader-flow-stage{
+  display:block!important; flex:1 1 auto; width:100%; height:auto!important;
+  min-height:0; min-width:0; overflow-x:hidden!important; overflow-y:auto!important;
+  scrollbar-width:thin; overscroll-behavior-y:contain; scroll-behavior:auto;
+  padding:clamp(13px,2vw,24px) clamp(10px,2vw,27px) 55px;
+}
+.reader-flow-stage .reader-paper-wrap.reader-flow-columns{
+  display:flex; flex:none; position:static; align-items:flex-start; justify-content:center;
+  width:100%; max-width:860px; min-width:0; height:auto!important; max-height:none!important;
+  min-height:0; overflow:visible!important; margin:0 auto; gap:clamp(13px,1.35vw,24px);
+}
+.reader-flow-stage .reader-paper-wrap.reader-flow-columns.is-paired{
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto;
+  max-width:1360px; align-items:start;
+}
+.reader-flow-stage .reader-flow-columns>.reader-flow-sheet{
+  box-sizing:border-box; display:block!important; position:relative;
+  flex:none!important; width:100%; min-width:0; height:auto!important; min-height:0!important;
+  max-width:none; max-height:none!important; overflow:visible!important;
+  margin:0; padding:clamp(23px,2.35vw,37px) clamp(23px,3vw,53px) 36px;
+  color:var(--paper-ink); background:var(--paper);
+  border:1px solid rgba(138,142,118,.18); border-radius:10px;
+  box-shadow:0 10px 32px rgba(15,38,28,.10);
+}
+.reader-flow-stage .reader-flow-sheet::before{
+  content:''; pointer-events:none; position:absolute; inset:0; border-radius:inherit;
+  background-image:url('../images/eink-grain.png'); background-size:230px;
+  mix-blend-mode:multiply; opacity:.065;
+}
+.reader-flow-stage .reader-flow-sheet>*{position:relative; z-index:1;}
+.reader-flow-stage .reader-flow-sheet .paper-head{
+  display:flex; width:100%; align-items:center; justify-content:space-between;
+}
+.reader-flow-stage .reader-flow-sheet .poem-heading{
+  display:block; padding:25px 0 30px; margin:0; text-align:center;
+}
+.reader-flow-stage .reader-flow-sheet .poem-heading h1{
+  font-size:clamp(27px,2.5vw,40px); line-height:1.42;
+}
+.reader-flow-stage .reader-flow-poem-body{
+  display:block!important; position:static; box-sizing:border-box;
+  flex:none!important; width:100%; height:auto!important; min-height:0!important;
+  max-height:none!important; overflow:visible!important; scrollbar-width:none;
+  margin:0; padding:0 0 14px; text-align:left;
+  color:var(--paper-ink); font-family:var(--reading-face);
+  font-size:var(--reading-size); font-weight:400; line-height:var(--reading-line);
+  white-space:normal; overflow-wrap:break-word; word-break:normal;
+}
+.reader-flow-stage .reader-flow-poem-body>.verse-line{
+  display:block; min-height:1em; white-space:pre-wrap; overflow-wrap:break-word;
+  word-break:normal; margin:0; padding:0;
+}
+.reader-flow-stage .reader-flow-poem-body>.stanza-space{
+  display:block; height:1em; margin:0; padding:0;
+}
+.reader-flow-stage .reader-flow-prose-body{
+  display:block!important; position:static; box-sizing:border-box;
+  flex:none!important; width:100%; height:auto!important; min-height:0!important;
+  max-height:none!important; overflow:visible!important;
+  margin:0; padding:24px 0 14px;
+  color:var(--paper-ink); font:400 clamp(16px,1.2vw,18px)/1.95 Georgia,'Times New Roman',serif;
+}
+.reader-flow-stage .reader-flow-prose-body p{
+  margin:0 0 21px; text-align:justify; text-indent:1.35em;
+  overflow-wrap:break-word;
+}
+.reader-flow-stage .reader-flow-sheet .paper-footer{
+  display:flex; width:100%; height:auto; min-height:36px; align-items:flex-end;
+  justify-content:space-between; margin:12px 0 0; padding:13px 0 0;
+  border-top:1px solid rgba(133,139,113,.18);
+}
+.reader-flow-stage .reader-bottom{max-width:100%; margin:25px auto 0; padding-bottom:8px;}
+@media(max-width:980px){
+  .reader-flow-stage.reader-has-prose .reader-paper-wrap.reader-flow-columns.is-paired{
+    display:block!important; max-width:780px;
+  }
+  .reader-flow-stage.reader-has-prose .reader-flow-columns>.reader-flow-sheet{
+    display:none!important;
+  }
+  .reader-flow-stage.reader-has-prose .reader-flow-columns[data-active-pane='poem']>.poem-sheet,
+  .reader-flow-stage.reader-has-prose .reader-flow-columns[data-active-pane='prose']>.prose-sheet{
+    display:block!important;
+  }
+  .reader-flow-stage .reader-flow-columns:not(.is-paired){max-width:780px;}
+}
+@media(max-width:560px){
+  .reader-stage.reader-flow-stage{padding:9px 9px calc(28px + env(safe-area-inset-bottom,0px));}
+  .reader-flow-stage .reader-flow-columns>.reader-flow-sheet{padding:19px 20px 27px; border-radius:7px;}
+  .reader-flow-stage .reader-flow-sheet .poem-heading{padding:20px 0 26px;}
+  .reader-flow-stage .reader-flow-sheet .poem-heading h1{font-size:clamp(25px,6vw,32px);}
+  .reader-flow-stage .reader-flow-prose-body{font-size:16px;line-height:1.88;}
+}
