@@ -1,5 +1,5 @@
 /* SAKALIS Reader — self-contained web app. Data source: ./assets/data/sakalis.json.
-   No Google Sheets, third-party runtime, external API, analytics or account required. */
+   Offline baseline included. Google Sheets read-only public API edits via Firebase Authentication. */
 (() => {
   'use strict';
   const $ = (s, root=document) => root.querySelector(s);
@@ -27,7 +27,9 @@
     lineHeight:Math.min(2.4,Math.max(1.45,safeInt(safeGet('lineHeight'),1.90))),
     face:safeGet('face')||'serif',
     draft:safeGet('draft')||{title:'',body:''},
-    musicPlaying:false, musicVolume:Math.min(1,Math.max(0,safeInt(safeGet('musicVolume'),0.38)))
+    musicPlaying:false, musicVolume:Math.min(1,Math.max(0,safeInt(safeGet('musicVolume'),0.38))),
+    auditYear:'2018',auditStatus:'missing',auditSearch:'',auditLimit:30,
+    auditCloudStatus:'Chưa xác minh đồng bộ Google Sheets · xem số liệu từ JSON và bản lưu trên thiết bị'
   };
   // Voice list: all poems with preserved text, chronological oldest -> newest.
   // Native Android uses TextToSpeech, web browsers use speechSynthesis as a fallback.
@@ -36,10 +38,75 @@
     volume:(()=>{const v=safeGet('voiceVolume');return Math.max(0,Math.min(1,(v===null||!Number.isFinite(Number(v)))?1:Number(v)));})(),
     autoNext:safeGet('voiceAutoNext')!==false,
     mode:null,poll:null,awaiting:false,seenSpeaking:false,chunkStarted:0,readySince:0,
-    utterance:null,token:0,musicWasPlaying:false};
+    utterance:null,token:0,musicWasPlaying:false,webTimer:null,
+    webVoiceKey:(()=>{const saved=safeGet('webVoiceKey');return typeof saved==='string'?saved:'';})()};
   const nativeSpeech=()=>{try{return window.SakalisTTS&&typeof window.SakalisTTS.ttsSpeak==='function'?window.SakalisTTS:null;}catch{return null;}};
   const browserSpeech=()=>typeof window.speechSynthesis!=='undefined'&&typeof window.SpeechSynthesisUtterance!=='undefined';
   const voiceSupported=()=>!!nativeSpeech()||browserSpeech();
+  // A browser's `utter.lang = "vi-VN"` is only a hint. It does not guarantee
+  // a Vietnamese TTS voice. Never let an English/system-default voice read Vietnamese.
+  const webVoiceId=voice=>String(voice.voiceURI||voice.name||'')+'|'+String(voice.lang||'');
+  function availableVietnameseVoices(){
+    if(!browserSpeech())return [];
+    // Some Windows engines expose Microsoft An by name with an empty lang field.
+    // Still never select an unverified English/default voice.
+    try{return (speechSynthesis.getVoices()||[]).filter(v=>
+      /^vi(?:-|$)/i.test(String(v.lang||'').trim().replace(/_/g,'-')) ||
+      /(?:\bVietnamese\b|Tiếng Việt|Microsoft An\b)/i.test(String(v.name||''))
+    );}
+    catch{return [];}
+  }
+  function selectedVietnameseVoice(){
+    const voices=availableVietnameseVoices();
+    return voices.find(v=>webVoiceId(v)===V.webVoiceKey)
+      ||voices.find(v=>/google.*(?:tiếng việt|vietnamese)|(?:tiếng việt|vietnamese).*google/i.test(v.name))
+      ||voices.find(v=>v.default)
+      ||voices[0]||null;
+  }
+  function refreshVietnameseVoicePicker(){
+    const select=$('#webVoicePicker'),help=$('#webVoiceHelp');
+    if(!select)return;
+    const voices=availableVietnameseVoices();
+    select.disabled=!voices.length;
+    select.innerHTML=voices.length
+      ?voices.map(v=>`<option value="${escapeHTML(webVoiceId(v))}">${escapeHTML(v.name)} (${escapeHTML(v.lang)})</option>`).join('')
+      :'<option value="">Chưa tìm thấy giọng tiếng Việt</option>';
+    const current=selectedVietnameseVoice();
+    if(current)select.value=webVoiceId(current);
+    if(help)help.textContent=voices.length
+      ?'Đã nhận '+voices.length+' giọng đọc tiếng Việt. Mày có thể chọn giọng rồi bấm nghe.'
+      :'Windows/Chrome chưa cung cấp giọng đọc tiếng Việt cho website. Xem hướng dẫn ngay bên dưới để cài giọng Việt.';
+    const guide=$('#webVoiceGuide');if(guide)guide.hidden=!!voices.length;
+  }
+  function browserVoicesChanged(){
+    refreshVietnameseVoicePicker();
+    if(V.active&&V.mode==='web'&&V.awaiting&&!V.paused&&selectedVietnameseVoice()){
+      if(V.webTimer){clearTimeout(V.webTimer);V.webTimer=null;}
+      V.awaiting=false;voiceReadChunk();
+    }
+  }
+  function initBrowserVoices(){
+    if(!browserSpeech())return;
+    try{
+      // Voice enumeration is asynchronous in Chrome/Edge and some Android browsers.
+      speechSynthesis.getVoices();
+      if(typeof speechSynthesis.addEventListener==='function')speechSynthesis.addEventListener('voiceschanged',browserVoicesChanged);
+      else speechSynthesis.onvoiceschanged=browserVoicesChanged;
+    }catch(e){console.warn('No browser voice list',e);}
+  }
+  function waitForVietnameseVoice(){
+    V.awaiting=true;voiceUpdate();
+    if(V.webTimer)return;
+    V.webTimer=setTimeout(()=>{
+      V.webTimer=null;
+      if(!V.active||V.mode!=='web'||V.paused)return;
+      if(selectedVietnameseVoice()){V.awaiting=false;voiceReadChunk();return;}
+      voiceStop(false);
+      // Explain missing OS voice in the settings panel, without covering the poem with a toast.
+      S.settingsOpen=true;settingsUI();
+    },3500);
+  }
+
   const ICONS=`
   <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
   <symbol id="s-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11H3V10Z"/><path d="M9 21v-8h6v8"/></symbol>
@@ -125,9 +192,42 @@
     document.body.dataset.theme=S.theme;
     document.documentElement.style.setProperty('--reading-size',S.fontSize+'px');
     document.documentElement.style.setProperty('--reading-line',S.lineHeight);
-    document.documentElement.style.setProperty('--reading-face',S.face==='sans'?'-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif':'Georgia,"Noto Serif","Times New Roman",serif');
+    document.documentElement.style.setProperty('--reading-face',S.face==='sans'?'-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif':'"Times New Roman",Cambria,"Noto Serif",Georgia,serif');
   };
   const getPoem=()=>S.byId.get(Number(S.currentId));
+  // Google Sheets is authoritative for new/edited/deleted poems.
+  // The bundled catalogue is a read-only fallback if remote access fails.
+  function applyCloudPoems(changes,persist=true){
+    if(!Array.isArray(changes))return;
+    const byId=new Map((S.basePoems||[]).map(p=>[p.id,p]));
+    for(const patch of changes){
+      if(!patch||!Number.isSafeInteger(Number(patch.id))||Number(patch.id)<1)continue;
+      const id=Number(patch.id);
+      // Soft-deleted poems must not reappear from the bundled offline JSON.
+      if(patch.deletedAt){byId.delete(id);continue;}
+      const orig=byId.get(id)||{id,source_id:null,source_file:null,source_paragraph:null,note:''};
+      if(typeof patch.title!=='string'||!patch.title.trim())continue;
+      const result={...orig,...patch,id,title:patch.title.trim(),content:typeof patch.content==='string'?patch.content:null};
+      byId.set(id,result);
+    }
+    S.poems=[...byId.values()];S.byId=byId;
+    S.sorted=[...S.poems].sort((a,b)=>(a.started_at||'').localeCompare(b.started_at||'')||a.id-b.id);
+    if(S.view==='read' && S.currentId!==null && !S.byId.has(Number(S.currentId))){S.currentId=S.sorted.find(hasText)?.id||S.sorted[0]?.id||null;S.view='books';history.replaceState(null,'',location.pathname+'?view=books');}
+    sortGroups();
+    if(persist)safeSet('cloudPoems',changes);
+    if($('#shell')){renderSidebarControls();renderSideList();renderView();}
+  }
+  window.addEventListener('sakalis:cloud:poems',e=>applyCloudPoems(e.detail?.poems));
+  window.addEventListener('sakalis:cloud:status',e=>{
+    const d=e.detail||{};
+    S.auditCloudStatus=d.status==='server'
+      ?'Đã đồng bộ Google Sheets trong phiên này'
+      :d.status==='cache'?'Đang lấy cập nhật từ Google Sheets · hiện hiển thị bản lưu gần nhất'
+      :d.status==='error'?'Không đọc được Google Sheets · dữ liệu có thể chưa cập nhật'
+      :'Khách đọc miễn phí · dùng dữ liệu công khai từ Google Sheets';
+    const label=$('#auditCloudStatus');if(label)label.textContent=S.auditCloudStatus;
+  });
+
   function sortGroups(){
     const map=new Map();
     for(const p of S.poems){const label=p.collection; if(!label)continue;const key=normalize(label);if(!map.has(key))map.set(key,{key,name:label,count:0,poems:[]});const g=map.get(key);g.count++;g.poems.push(p); if(label.length<g.name.length)g.name=label;}
@@ -161,7 +261,7 @@
           <button type="button" class="rail-link" data-view="books" title="Tủ sách · Các tập thơ" aria-label="Tủ sách các tập thơ">${icon('library','lg')}</button>
           <button type="button" class="rail-link" data-view="library" title="Tất cả bài thơ" aria-label="Danh sách bài thơ">${icon('list','lg')}</button>
           <button type="button" class="rail-link" data-view="ranking" title="Bảng xếp hạng lượt xem" aria-label="Xếp hạng bài thơ theo lượt xem">${icon('trophy','lg')}</button>
-          <button type="button" class="rail-link" data-view="stats" title="Thống kê theo năm bắt đầu sáng tác" aria-label="Thống kê từng năm">${icon('chart','lg')}</button>
+          <button type="button" class="rail-link" data-view="stats" title="Thống kê và báo cáo đối soát thơ" aria-label="Thống kê và báo cáo">${icon('chart','lg')}</button>
           <button type="button" class="rail-link" data-view="read" title="Phòng đọc" aria-label="Phòng đọc">${icon('book','lg')}</button>
           <button type="button" class="rail-link" data-view="saved" title="Tác phẩm đã lưu" aria-label="Tác phẩm đã lưu">${icon('heart','lg')}</button>
           <button type="button" class="rail-link" data-view="history" title="Đã đọc gần đây" aria-label="Đã đọc gần đây">${icon('history','lg')}</button>
@@ -171,7 +271,7 @@
         <div class="rail-bottom"><button class="rail-link" type="button" data-action="settings" title="Cài đặt đọc">${icon('sliders','lg')}</button></div>
       </nav>
       <aside class="sidebar" id="sidebar" aria-label="Danh mục thơ">
-        <div class="side-brand"><div class="wordmark">sakalis<small>✦</small></div><p>Một khoảng lặng, dành cho thơ.</p><div class="version-mark" title="Thống kê theo năm, trang dọc cuộn, nhạc nền">READER v1.6.0 · ĐÃ CẬP NHẬT</div></div>
+        <div class="side-brand"><div class="wordmark">sakalis<small>✦</small></div><p>Một khoảng lặng, dành cho thơ.</p><div class="version-mark" title="Thống kê theo năm, trang dọc cuộn, nhạc nền">READER v2.2 · GOOGLE SHEETS</div></div>
         <div class="side-search-wrap"><label class="side-search">${icon('search','sm')}<input id="sideSearch" type="search" placeholder="Tìm bài thơ, câu thơ..." aria-label="Tìm bài thơ hoặc nội dung thơ" autocomplete="off"/><span class="shortcut">⌘ K</span></label></div>
         <div class="side-filters" id="sideFilters"></div>
         <div class="side-group-row"><label for="sideCollection">TỦ SÁCH</label><select class="side-select" id="sideCollection" aria-label="Lọc theo tập thơ"></select></div>
@@ -186,11 +286,10 @@
           <span class="mobile-top-brand">sakalis</span>
           <span class="topbar-section" id="topSection">PHÒNG ĐỌC</span><span class="topbar-slash">/</span><span class="topbar-detail" id="topDetail">Chậm lại một chút, và đọc</span>
         </div><div class="top-actions">
-          <span class="build-pill" title="SAKALIS Reader phiên bản 1.6.0">v1.6.0</span><span class="top-hint">${formatN(S.poems.length)} tác phẩm</span>
+          <span class="build-pill" title="SAKALIS Reader phiên bản 2.2">v2.2</span><span class="top-hint">${formatN(S.poems.length)} tác phẩm</span>
           <button class="icon-btn top-books" type="button" data-view="books" title="Tủ sách" aria-label="Mở tủ sách">${icon('library')}</button>
           <button class="icon-btn top-ranking" data-view="ranking" type="button" title="Bảng xếp hạng lượt xem" aria-label="Bảng xếp hạng">${icon('trophy')}</button>
-          <button class="icon-btn top-stats" type="button" data-view="stats" title="Thống kê năm sáng tác" aria-label="Xem thống kê theo năm">${icon('chart')}</button>
-          <button type="button" class="icon-btn voice-top-btn" data-action="voice-all" title="Nghe toàn bộ danh sách thơ" aria-label="Nghe toàn bộ danh sách thơ">${icon('volume')}</button>
+          <button class="icon-btn top-stats" type="button" data-view="stats" title="Thống kê và báo cáo nội dung" aria-label="Thống kê và báo cáo">${icon('chart')}</button>
           <button class="icon-btn music-toggle" id="musicToggle" data-action="music" type="button" title="Bật nhạc nền" aria-label="Bật nhạc nền" aria-pressed="false">${icon('music-off')}</button>
           <button class="icon-btn" type="button" data-action="focus" title="Chế độ tập trung" aria-label="Chế độ tập trung">${icon('maximize')}</button>
           <button class="icon-btn top-bookmark" id="topBookmark" type="button" data-action="bookmark" title="Lưu bài thơ" aria-label="Lưu bài thơ">${icon('heart')}</button>
@@ -208,7 +307,7 @@
       <button type="button" data-view="history" class="mobile-tab" data-tab="history">${icon('history')}<span>G&#7847;n &#273;&#226;y</span></button>
     </nav><section class="voice-player" id="voicePlayer" aria-label="Trình đọc thơ bằng giọng nói" hidden>
       <div class="voice-primary"><div class="voice-player-icon">${icon('volume')}</div><div class="voice-info"><span id="voiceCount">Đọc thơ bằng giọng Việt</span><strong id="voiceTitle">Chưa bắt đầu</strong></div><div class="voice-rate"><button type="button" data-action="voice-slower" title="Đọc chậm hơn" aria-label="Đọc chậm hơn">−</button><span id="voiceRateValue">0.85×</span><button type="button" data-action="voice-faster" title="Đọc nhanh hơn" aria-label="Đọc nhanh hơn">+</button></div></div>
-      <div class="voice-controls"><button type="button" data-action="settings" title="Âm lượng và tốc độ đọc" aria-label="Cài đặt âm thanh">${icon('sliders')}</button><button type="button" data-action="voice-prev" aria-label="Đọc bài trước">${icon('skip-prev')}</button><button type="button" class="voice-main" id="voicePause" data-action="voice-pause" aria-label="Tạm dừng hoặc đọc tiếp">${icon('pause')}</button><button type="button" data-action="voice-next" aria-label="Đọc bài tiếp">${icon('skip-next')}</button><button type="button" data-action="voice-stop" aria-label="Dừng đọc toàn bộ">${icon('stop')}</button></div>
+      <div class="voice-controls"><button type="button" data-action="settings" title="Âm lượng và tốc độ đọc" aria-label="Cài đặt âm thanh">${icon('sliders')}</button><button type="button" data-action="voice-prev" aria-label="Đọc bài trước">${icon('skip-prev')}</button><button type="button" class="voice-main" id="voicePause" data-action="voice-pause" aria-label="Tạm dừng hoặc đọc tiếp">${icon('pause')}</button><button type="button" data-action="voice-next" aria-label="Đọc bài tiếp">${icon('skip-next')}</button><button type="button" data-action="voice-stop" aria-label="Dừng đọc">${icon('stop')}</button></div>
     </section><audio id="backgroundAudio" src="./assets/audio/sakalis-background.mp3" loop preload="none" aria-label="Nhạc nền thư viện"></audio><button type="button" class="shade" data-action="sidebar" aria-label="Đóng mục lục"></button><div class="settings-popover" id="settings" hidden></div><div class="toast" id="toast" role="status" aria-live="polite"></div>`;
     $('#sideCollection').innerHTML=`<option value="all">Tất cả tập thơ</option><option value="${normalize('Chưa xếp tập')}">Chưa xếp tập</option>`+S.groups.map(g=>`<option value="${escapeHTML(normalize(g.name))}">${escapeHTML(g.name)} (${g.count})</option>`).join('');
     $('#sideTotal').textContent=formatN(S.poems.length)+' bài hoàn thành';
@@ -274,10 +373,10 @@
     renderSideList();renderView();if(push)updateURL(true);
   }
   function topbar(){
-    const titles={read:'PHÒNG ĐỌC',books:'TỦ SÁCH',ranking:'XẾP HẠNG LƯỢT XEM',stats:'NĂM THÁNG SÁNG TÁC',collection:'MỤC LỤC TẬP THƠ',library:'DANH SÁCH THƠ',saved:'ĐÃ LƯU',history:'GẦN ĐÂY',studio:'PHÒNG VIẾT'};
+    const titles={read:'PHÒNG ĐỌC',books:'TỦ SÁCH',ranking:'XẾP HẠNG LƯỢT XEM',stats:'THỐNG KÊ & BÁO CÁO',collection:'MỤC LỤC TẬP THƠ',library:'DANH SÁCH THƠ',saved:'ĐÃ LƯU',history:'GẦN ĐÂY',studio:'PHÒNG VIẾT'};
     $('#topSection').textContent=titles[S.view]||'SAKALIS';
     document.title=(S.view==='read'&&getPoem()?getPoem().title+' · SAKALIS':'SAKALIS · '+(titles[S.view]||'Phòng đọc thơ'));
-    $('#topDetail').textContent=S.view==='read'?(getPoem()?.title||'Đọc thơ'):S.view==='books'?'Những tập thơ được đóng thành sách':S.view==='ranking'?'Những bài thơ được mở nhiều trên thiết bị này':S.view==='stats'?'Thống kê theo năm bắt đầu sáng tác':S.view==='collection'?(S.groups.find(g=>g.key===S.collection)?.name||'Mục lục'):S.view==='library'?'Những bài thơ được giữ lại':S.view==='saved'?'Những bài thơ yêu thích':S.view==='history'?'Dấu trang đã đi qua':'Một trang giấy mới';
+    $('#topDetail').textContent=S.view==='read'?(getPoem()?.title||'Đọc thơ'):S.view==='books'?'Những tập thơ được đóng thành sách':S.view==='ranking'?'Những bài thơ được mở nhiều trên thiết bị này':S.view==='stats'?'Thống kê năm sáng tác và báo cáo đối soát':S.view==='collection'?(S.groups.find(g=>g.key===S.collection)?.name||'Mục lục'):S.view==='library'?'Những bài thơ được giữ lại':S.view==='saved'?'Những bài thơ yêu thích':S.view==='history'?'Dấu trang đã đi qua':'Một trang giấy mới';
     $$('.rail-link[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===S.view));
     $$('.mobile-tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===S.view));
     const back=$('.nav-back');if(back)back.disabled=S.view==='books'&&!S.navStack.length&&!S.sidebarOpen&&!S.settingsOpen;
@@ -298,7 +397,7 @@
     const p=getPoem();if(!p)return;
     $('#mainContent').innerHTML=`<section class="reader-stage" aria-label="Trang đọc thơ">
       <div class="reader-toolbar"><div class="reader-breadcrumb">${icon('book','sm')}${p.collection?`<button class="breadcrumb-book" type="button" data-book="${escapeHTML(normalize(p.collection))}" title="Mở tập thơ">${escapeHTML(p.collection)}</button>`:`<span>${escapeHTML(bookLabel(p))}</span>`}<span> / </span><strong>${escapeHTML(p.title)}</strong></div>
-      <div class="reader-tools"><button type="button" class="voice-reader-btn" data-action="voice-from-current" title="Nghe từ bài thơ này">${icon('volume','sm')}<span>Nghe từ bài này</span></button><span class="reading-chip"><span class="status-dot"></span>TRANG GIẤY DỌC · CUỘN ĐỂ ĐỌC</span><button type="button" class="icon-btn reader-save-btn ${S.bookmarks.has(S.currentId)?'selected':''}" id="readerBookmark" data-action="bookmark" aria-label="L&#432;u b&#224;i th&#417;" aria-pressed="${S.bookmarks.has(S.currentId)}" title="L&#432;u b&#224;i th&#417;">${icon(S.bookmarks.has(S.currentId)?'heart-fill':'heart','sm')}</button><button type="button" class="icon-btn" data-action="share" title="Sao chép liên kết bài" aria-label="Sao chép liên kết">${icon('link','sm')}</button></div></div>
+      <div class="reader-tools"><button type="button" class="cloud-edit-current" data-action="edit-current" title="Sửa bài thơ trong Google Sheets">${icon('feather','sm')}<span>Sửa thơ</span></button><button type="button" class="voice-reader-btn" data-action="voice-from-current" title="Nghe từ bài thơ này">${icon('volume','sm')}<span>Nghe từ bài này</span></button><span class="reading-chip"><span class="status-dot"></span>TRANG GIẤY DỌC · CUỘN ĐỂ ĐỌC</span><button type="button" class="icon-btn reader-save-btn ${S.bookmarks.has(S.currentId)?'selected':''}" id="readerBookmark" data-action="bookmark" aria-label="L&#432;u b&#224;i th&#417;" aria-pressed="${S.bookmarks.has(S.currentId)}" title="L&#432;u b&#224;i th&#417;">${icon(S.bookmarks.has(S.currentId)?'heart-fill':'heart','sm')}</button><button type="button" class="icon-btn" data-action="share" title="Sao chép liên kết bài" aria-label="Sao chép liên kết">${icon('link','sm')}</button></div></div>
       <div class="reader-paper-wrap"><article class="paper-sheet" id="paperSheet" aria-label="${escapeHTML(p.title)}">
         <div class="paper-head"><span>SAKALIS <span class="dot"></span> THƠ & KÝ ỨC</span><span class="paper-head-right">${escapeHTML(yearOf(p))}</span></div>
         <header class="poem-heading"><div class="poem-context">${escapeHTML(p.collection||'Tác phẩm độc lập')}</div><h1>${escapeHTML(p.title)}</h1><div class="poem-composed">${escapeHTML(dateText(p.started_at))}${p.ended_at?' — '+escapeHTML(dateText(p.ended_at)):''}</div><div class="poem-view-count">${icon('eye','sm')} ${formatN(viewCount(p))} lượt xem trên thiết bị</div><div class="ornament"><span>✦</span></div></header>
@@ -415,7 +514,6 @@
       <div class="library-overline"><span class="rule"></span><span>THE SAKALIS BOOKCASE · TỦ SÁCH THƠ</span></div>
       <div class="books-heading"><div><span class="books-eyebrow">MỖI TẬP THƠ, MỘT CUỐN SÁCH</span><h1 class="library-title">Tủ sách của những mùa nhớ.</h1><p class="library-desc">Chọn một quyển sách để mở mục lục. Mỗi trang trong sách là một bài thơ đã hoàn thành.</p></div>
       <div class="books-summary"><strong>${formatN(S.groups.length)}</strong><span>quyển thơ<br>đã định tên tập</span></div></div>
-      <div class="voice-list-banner"><span>${icon('volume')} NGHE THƠ THÀNH TIẾNG</span><strong>Nghe liên tục cả danh sách thơ</strong><p>${V.autoNext?'Đọc lần lượt 1.786 bài có nội dung; tự bỏ qua bài thất lạc.':'Tự động đọc bài kế tiếp đang tắt; mở Cài đặt âm thanh để bật nghe liên tục.'} Trên web, giọng Việt phụ thuộc vào bộ đọc của trình duyệt và hệ điều hành.</p><button type="button" data-action="voice-all">${icon('play','sm')} Bắt đầu nghe tất cả</button></div>
       ${homeDiscoveries()}
       <div class="bookcase-toolbar"><label class="bookcase-search">${icon('search','sm')}<input type="search" id="bookSearch" value="${escapeHTML(S.bookQuery)}" placeholder="Tìm tên tập thơ..." aria-label="Tìm tên tập thơ" autocomplete="off" /></label>
       <select id="bookSort" class="select-wide" aria-label="Sắp xếp các tập thơ"><option value="popular">Nhiều bài nhất</option><option value="name">Theo tên tập</option><option value="oldest">Theo năm đầu</option></select></div>
@@ -469,7 +567,6 @@
        <div class="bookcase-grid bookcase-preview">${cards.map(bookCard).join('')}</div>`:''}
        ${!saved&&!hist?`<button class="stats-teaser" type="button" data-view="stats"><span>${icon('chart','sm')} THỐNG KÊ SÁNG TÁC</span><strong>Thơ qua từng năm tháng</strong><small>${escapeHTML((yearRecords().years[0]?.year||'—')+' — '+(yearRecords().years.at(-1)?.year||'—'))} · Xem số bài theo năm bắt đầu sáng tác ${icon('arrow','sm')}</small></button>`:''}
        <div class="section-head" id="worksTitle"><div><h2>${saved?'Bài thơ yêu thích':hist?'Đã mở gần đây':S.collection!=='all'?'Trong tập thơ':'Tất cả tác phẩm'}</h2><div class="section-sub" id="libraryCount">${formatN(count)} tác phẩm</div></div></div>
-       <div class="voice-inline-action"><button type="button" data-action="voice-all">${icon('volume','sm')} Nghe toàn bộ danh sách từ đầu (bỏ qua bài mất nội dung)</button></div>
       <div class="catalogue-controls"><label class="search-wide">${icon('search','sm')}<input id="librarySearch" type="search" value="${escapeHTML(S.search)}" placeholder="Tìm bài thơ, tập thơ, một câu thơ..." aria-label="Tìm trong thư viện"/></label>
          <select class="select-wide year-select" id="libraryYear" aria-label="Lọc theo năm bắt đầu"><option value="all">Tất cả năm</option>${yearRecords().years.map(y=>`<option value="${y.year}">${y.year} (${y.count})</option>`).join('')}${yearRecords().unknown?'<option value="unknown">Chưa rõ năm</option>':''}</select>
          <select class="select-wide" id="librarySort" aria-label="Sắp xếp"><option value="latest">Mới nhất</option><option value="oldest">Cũ nhất</option><option value="title">Theo tên</option></select>
@@ -493,9 +590,74 @@
     for(const p of S.poems){const y=compositionYear(p);if(!y){unknown++;continue;}
       if(!map.has(y))map.set(y,{year:y,count:0,readable:0,lost:0,unverified:0});
       const row=map.get(y);row.count++;
-      if(isLost(p))row.lost++;else if(hasText(p))row.readable++;else row.unverified++;
+      if(hasText(p))row.readable++;else if(isLost(p))row.lost++;else row.unverified++;
     }
     return {years:[...map.values()].sort((a,b)=>a.year.localeCompare(b.year)),unknown};
+  }
+  function auditSummary(){
+    return window.SakalisAudit.aggregate(S.poems,S.basePoems||[]);
+  }
+  function auditParams(){return {year:S.auditYear,status:S.auditStatus,search:S.auditSearch};}
+  function auditFiltered(){return window.SakalisAudit.filterRows(auditSummary().rows,auditParams());}
+  function auditStatusBadge(r){
+    const key=r.report_status;
+    return `<span class="audit-badge audit-${escapeHTML(key)}">${escapeHTML(window.SakalisAudit.labels[key]||key)}</span>`;
+  }
+  function auditRowsHTML(rows){
+    const items=rows.slice(0,S.auditLimit);
+    if(!items.length)return '<div class="audit-empty">Không có bài phù hợp với bộ lọc. Thử chọn năm khác hoặc đổi tình trạng.</div>';
+    return items.map(r=>`<div class="audit-poem-row">
+      <span class="audit-poem-number">#${r.id}</span>
+      <div class="audit-poem-main"><strong>${escapeHTML(r.title||'Chưa đặt tên')}</strong><small>${escapeHTML(dateText(r.started_at))}${r.source_file?' · '+escapeHTML(r.source_file):''}</small></div>
+      <div class="audit-poem-status">${auditStatusBadge(r)}</div>
+      <a class="audit-poem-edit" href="./admin.html?edit=${encodeURIComponent(String(r.id))}" title="Mở bài này trong Phòng sáng tác">Biên tập →</a>
+    </div>`).join('');
+  }
+  function updateAuditRows(){
+    const rows=auditFiltered();
+    const root=$('#auditResults');if(!root)return;
+    root.innerHTML=auditRowsHTML(rows);
+    const count=$('#auditResultCount');if(count)count.textContent=`${formatN(rows.length)} bài phù hợp · Hiển thị ${formatN(Math.min(rows.length,S.auditLimit))}`;
+    const more=$('#auditMore');if(more)more.hidden=rows.length<=S.auditLimit;
+    const status=$('#auditFilterInfo');if(status)status.textContent=(S.auditStatus==='missing'?'Đây là các bài chưa có văn bản trong dữ liệu hiện tại; không phải danh sách xác nhận thất lạc.':'Kết quả phản ánh dữ liệu đã tải trên trình duyệt này.');
+  }
+  function downloadAudit(kind){
+    const audit=auditSummary(),rows=window.SakalisAudit.filterRows(audit.rows,auditParams());
+    const tag=S.auditYear==='all'?'tat-ca-nam':S.auditYear;
+    const filename='SAKALIS_BAO_CAO_DOI_SOAT_'+tag+'_'+new Date().toISOString().slice(0,10)+'.'+(kind==='csv'?'csv':'json');
+    const content=kind==='csv'?window.SakalisAudit.toCsv(rows):window.SakalisAudit.toJson(rows,auditParams(),audit.counts,S.auditCloudStatus);
+    const blob=new Blob([content],{type:kind==='csv'?'text/csv;charset=utf-8':'application/json;charset=utf-8'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    toast('Đã xuất '+formatN(rows.length)+' bài trong báo cáo '+kind.toUpperCase());
+  }
+  function renderAuditPanel(){
+    const {counts,rows}=auditSummary();
+    const years=[...new Set(rows.map(r=>r.year))].sort();
+    const opts=years.map(y=>`<option value="${escapeHTML(y)}" ${S.auditYear===y?'selected':''}>${y==='unknown'?'Chưa rõ năm':y}</option>`).join('');
+    const recovered2018=counts.year2018Restored;
+    return `<section class="audit-report" id="auditReport" aria-label="Báo cáo đối soát nội dung thơ">
+      <div class="audit-overline">ĐỐI CHIẾU BẢN THẢO · CÓ THỂ TẢI BÁO CÁO</div>
+      <div class="audit-report-head"><div><h2>Báo cáo nội dung tác phẩm</h2>
+        <p>Kiểm tra bài nào <strong>chưa có văn bản</strong>, bài nào <strong>đã bổ sung</strong> so với JSON gốc. Đặc biệt dành cho những bài năm 2018 cần đối chiếu lại với Word/TXT.</p>
+      </div><div class="audit-export-actions"><button type="button" data-audit-action="json">↓ JSON</button><button type="button" data-audit-action="csv">↓ CSV</button></div></div>
+      <div class="audit-sync" id="auditCloudStatus" role="status">${escapeHTML(S.auditCloudStatus)}</div>
+      <div class="audit-summary-grid">
+        <div><span>CÓ NỘI DUNG</span><strong>${formatN(counts.available)}</strong><small>trên ${formatN(counts.total)} bài hiện tại</small></div>
+        <div><span>CHƯA CÓ NỘI DUNG</span><strong>${formatN(counts.missing)}</strong><small>cần tiếp tục đối chiếu</small></div>
+        <div><span>CÒN BẢN LƯU, CHƯA TRÍCH</span><strong>${formatN(counts.needsExtraction)}</strong><small>ưu tiên tìm trong Word/TXT</small></div>
+        <div class="audit-summary-highlight"><span>NĂM 2018 CẦN RÀ</span><strong>${formatN(counts.year2018Missing)}</strong><small>${formatN(recovered2018)} bài 2018 đã bổ sung nội dung so với JSON gốc</small></div>
+      </div>
+      <div class="audit-callout"><strong>Phân biệt quan trọng:</strong> “Mất bản viết tay” là nhãn trong <em>danh mục cũ</em>, không chứng minh bài thơ đã thất lạc. Mục này chỉ xác nhận <strong>có hay chưa có nội dung trong dữ liệu web</strong>. Các bài mày vừa nhập trên Firebase chỉ phản ánh ở đây sau khi trình duyệt đồng bộ thành công.</div>
+      <div class="audit-quick"><button type="button" data-audit-action="quick-2018">2018 · Chưa có nội dung</button><button type="button" data-audit-action="quick-source">Có bản lưu, chưa trích</button><button type="button" data-audit-action="quick-recovered">Đã bổ sung từ Firebase</button><button type="button" data-audit-action="quick-all">Toàn bộ</button></div>
+      <div class="audit-filters"><label>Năm <select id="auditYear"><option value="all" ${S.auditYear==='all'?'selected':''}>Tất cả năm</option>${opts}</select></label>
+        <label>Tình trạng <select id="auditStatus"><option value="missing" ${S.auditStatus==='missing'?'selected':''}>Chưa có nội dung</option><option value="needs-extraction" ${S.auditStatus==='needs-extraction'?'selected':''}>Có bản lưu, chưa trích</option><option value="needs-verification" ${S.auditStatus==='needs-verification'?'selected':''}>Nhãn cũ ghi mất — cần kiểm tra</option><option value="restored" ${S.auditStatus==='restored'?'selected':''}>Đã bổ sung nội dung</option><option value="available" ${S.auditStatus==='available'?'selected':''}>Có nội dung</option><option value="all" ${S.auditStatus==='all'?'selected':''}>Tất cả</option></select></label>
+        <label class="audit-search">Tìm theo STT / tên bài <input id="auditSearch" type="search" value="${escapeHTML(S.auditSearch)}" placeholder="Tên bài, mã, file nguồn…" autocomplete="off"></label></div>
+      <div class="audit-table-head"><span id="auditResultCount"></span><span>Bấm “Biên tập” để mở đúng bài thơ</span></div>
+      <div class="audit-list" id="auditResults"></div>
+      <button type="button" class="audit-more" id="auditMore" data-audit-action="more" hidden>Xem thêm 30 bài ↓</button>
+      <p class="audit-filter-info" id="auditFilterInfo"></p>
+      <div class="audit-report-foot">Báo cáo xuất JSON/CSV <strong>không chứa toàn văn thơ</strong> và <strong>không ghi gì vào Firebase</strong>. Dùng file này để tiếp tục đối chiếu nguồn Word/TXT, rồi cập nhật riêng các bài đã xác minh.</div>
+    </section>`;
   }
   function renderStats(){
     const {years,unknown}=yearRecords();const peak=Math.max(1,...years.map(r=>r.count));
@@ -507,7 +669,7 @@
       const missingWidth=(row.unverified/peak*100).toFixed(3);
       return `<button type="button" class="year-stat-row" data-year="${escapeHTML(row.year)}" aria-label="Xem ${row.count} bài thơ bắt đầu sáng tác năm ${row.year}">
         <span class="year-stat-label">${row.year}</span>
-        <span class="year-stat-bar" role="img" aria-label="${row.readable} có nội dung, ${row.lost} thất lạc, ${row.unverified} chờ trích xuất">
+        <span class="year-stat-bar" role="img" aria-label="${row.readable} có nội dung, ${row.lost} nhãn mất trong danh mục cũ, ${row.unverified} chờ trích xuất">
           <span class="year-segment year-available" style="width:${availableWidth}%"></span><span class="year-segment year-lost" style="width:${lostWidth}%"></span><span class="year-segment year-unverified" style="width:${missingWidth}%"></span>
         </span><span class="year-stat-value">${formatN(row.count)}</span>${icon('chev-right','sm')}
       </button>`;
@@ -520,15 +682,17 @@
         <div class="stats-card"><span>GIAI ĐOẠN</span><strong>${first}–${last}</strong><small>Theo ngày bắt đầu</small></div>
         <div class="stats-card"><span>NĂM NHIỀU NHẤT</span><strong>${lead.year}</strong><small>${formatN(lead.count)} bài thơ</small></div>
       </div>
-      <div class="stats-panel"><div class="stats-panel-heading"><div><span class="stats-eyebrow">THỐNG KÊ THEO NĂM</span><h2>Mỗi năm, một phần ký ức</h2></div><div class="stats-legend"><span><i class="year-available"></i>Có nội dung</span><span><i class="year-lost"></i>Mất bản viết tay</span><span><i class="year-unverified"></i>Chưa trích chắc chắn</span></div></div>
+      ${renderAuditPanel()}
+      <div class="stats-panel"><div class="stats-panel-heading"><div><span class="stats-eyebrow">THỐNG KÊ THEO NĂM</span><h2>Mỗi năm, một phần ký ức</h2></div><div class="stats-legend"><span><i class="year-available"></i>Có nội dung</span><span><i class="year-lost"></i>Chưa có nội dung (danh mục cũ ghi mất)</span><span><i class="year-unverified"></i>Chưa trích nội dung</span></div></div>
         <div class="year-stats">${yearList}</div>
         ${unknown?`<button class="unknown-year" type="button" data-year="unknown">${unknown} bài chưa có ngày bắt đầu sáng tác · Xem danh sách</button>`:''}
-      </div><p class="stats-footnote">Nguồn: <code>assets/data/sakalis.json</code> · Chỉ tính các tác phẩm hoàn thành, giữ cả bài đã thất lạc bản gốc.</p>
+      </div><p class="stats-footnote">Nguồn: <code>assets/data/sakalis.json</code> và bản đồng bộ Google Sheets (khi có đăng nhập). Biểu đồ tính theo năm bắt đầu sáng tác; nhãn trong danh mục cũ cần kiểm chứng độc lập với nội dung.</p>
     </div></section>`;
+    updateAuditRows();
   }
   function renderStudio(){
-    $('#mainContent').innerHTML=`<section class="studio-view"><div class="studio-container"><div class="studio-head"><div><span class="eyebrow">SAKALIS STUDIO · VIẾT CHO RIÊNG MÌNH</span><h1>Một trang giấy mới.</h1><p>Tự động lưu trên trình duyệt này. Không gửi bài viết lên máy chủ.</p></div><div class="studio-actions"><button class="studio-btn" type="button" data-action="draft-clear">${icon('x','sm')}Xóa nháp</button><button class="studio-btn primary" type="button" data-action="draft-export">${icon('download','sm')}Xuất .txt</button></div></div>
-    <div class="draft-paper"><input id="draftTitle" type="text" placeholder="Tên bài thơ..." value="${escapeHTML(S.draft.title)}" maxlength="150" aria-label="Tên bài thơ"/><textarea id="draftBody" placeholder="Một dòng thơ bắt đầu từ đây..." aria-label="Nội dung bản nháp"></textarea></div><p class="draft-note">Bản nháp chỉ lưu cục bộ trên thiết bị · Không liên kết Google Sheets hoặc dịch vụ bên ngoài</p></div></section>`;
+    $('#mainContent').innerHTML=`<section class="studio-view"><div class="studio-container"><div class="studio-head"><div><span class="eyebrow">SAKALIS STUDIO · VIẾT CHO RIÊNG MÌNH</span><h1>Một trang giấy mới.</h1><p>Viết nháp offline hoặc xác thực quản trị để sửa và đồng bộ bài thơ.</p><p><a class="studio-cloud-link" href="./admin.html">${icon('feather','sm')} Mở trình quản lý & đồng bộ Google Sheets</a></p></div><div class="studio-actions"><button class="studio-btn" type="button" data-action="draft-clear">${icon('x','sm')}Xóa nháp</button><button class="studio-btn primary" type="button" data-action="draft-export">${icon('download','sm')}Xuất .txt</button></div></div>
+    <div class="draft-paper"><input id="draftTitle" type="text" placeholder="Tên bài thơ..." value="${escapeHTML(S.draft.title)}" maxlength="150" aria-label="Tên bài thơ"/><textarea id="draftBody" placeholder="Một dòng thơ bắt đầu từ đây..." aria-label="Nội dung bản nháp"></textarea></div><p class="draft-note">Bản nháp ở khung này chỉ lưu cục bộ. Mở “Quản lý & đồng bộ Google Sheets” để lưu tác phẩm lên đám mây.</p></div></section>`;
     $('#draftBody').value=S.draft.body;
   }
   function draftSave(){S.draft={title:$('#draftTitle')?.value||'',body:$('#draftBody')?.value||''};safeSet('draft',S.draft);}
@@ -561,43 +725,34 @@
     $('#voicePause').setAttribute('aria-label',V.paused?'Đọc tiếp':'Tạm dừng');
     $('#voiceRateValue').textContent=V.rate.toFixed(2)+'×';
   }
-  function voiceMusicPause(){
-    const a=$('#backgroundAudio');V.musicWasPlaying=!!a&&!a.paused;
-    if(V.musicWasPlaying)a.pause();
-  }
-  function voiceMusicRestore(){
-    if(!V.musicWasPlaying)return;V.musicWasPlaying=false;
-    const a=$('#backgroundAudio');if(a)a.play().catch(()=>{});
-  }
+  // Music and speech are independent. The listener controls music on/off and level.
   function voiceRelease(){
     V.token++;
     if(V.poll){clearInterval(V.poll);V.poll=null;}
+    if(V.webTimer){clearTimeout(V.webTimer);V.webTimer=null;}
     if(V.mode==='android')try{nativeSpeech()?.ttsStop();}catch{}
     if(V.mode==='web')try{speechSynthesis.cancel();}catch{}
     V.utterance=null;
   }
   function voiceStop(showMessage=true){
     if(!V.active)return;
-    voiceRelease();V.active=false;V.paused=false;V.awaiting=false;voiceUpdate();voiceMusicRestore();
+    voiceRelease();V.active=false;V.paused=false;V.awaiting=false;voiceUpdate();
     if(showMessage)toast('Đã dừng đọc thơ.');
   }
-  function voiceStart(which){
+  function voiceStart(){
     if(!voiceSupported()){toast('Trình duyệt chưa hỗ trợ đọc thành tiếng. Hãy thử Chrome hoặc Edge và cài giọng tiếng Việt trên thiết bị.');return;}
     const items=voiceItems();if(!items.length){toast('Chưa có nội dung thơ để phát.');return;}
-    let start=0;
-    if(which==='current'){
-      const id=getPoem()?.id;
-      start=items.findIndex(p=>p.id===id);
-      if(start<0){
-        const currentAt=S.sorted.findIndex(p=>p.id===id);
-        start=items.findIndex(p=>S.sorted.findIndex(x=>x.id===p.id)>currentAt);
-        if(start<0)start=0;
-        toast('Bài đang mở không có nội dung, chuyển sang bài có chữ tiếp theo.');
-      }
+    const id=getPoem()?.id;
+    let start=items.findIndex(p=>p.id===id);
+    if(start<0){
+      const currentAt=S.sorted.findIndex(p=>p.id===id);
+      start=items.findIndex(p=>S.sorted.findIndex(x=>x.id===p.id)>currentAt);
+      if(start<0)start=0;
+      toast('Bài đang mở không có nội dung, chuyển sang bài có chữ tiếp theo.');
     }
     voiceStop(false);V.queue=items.map(p=>p.id);V.index=start;V.active=true;V.paused=false;
     V.mode=nativeSpeech()?'android':'web';V.chunks=[];V.chunk=0;V.awaiting=true;V.readySince=Date.now();
-    voiceMusicPause();voiceLoadTrack();voiceUpdate();
+    voiceLoadTrack();voiceUpdate();
     if(V.mode==='android')V.poll=setInterval(voiceTick,240);
   }
   function voiceLoadTrack(){
@@ -628,11 +783,13 @@
     }else{
       try{
         if(!browserSpeech())throw Error('Speech API unavailable');
+        const vi=selectedVietnameseVoice();
+        if(!vi){waitForVietnameseVoice();return;}
+        if(V.webTimer){clearTimeout(V.webTimer);V.webTimer=null;}
+        // Set the actual vi/vi-VN voice. `lang` alone can fall back to English.
         speechSynthesis.cancel();
-        const utter=new SpeechSynthesisUtterance(chunk);utter.lang='vi-VN';utter.rate=V.rate;utter.volume=V.volume;
-        const candidates=speechSynthesis.getVoices?.()||[];
-        const vi=candidates.find(v=>v.lang?.toLowerCase()==='vi-vn')||candidates.find(v=>v.lang?.toLowerCase().startsWith('vi'));
-        if(vi)utter.voice=vi;
+        const utter=new SpeechSynthesisUtterance(chunk);
+        utter.lang='vi-VN';utter.voice=vi;utter.rate=V.rate;utter.volume=V.volume;
         utter.onend=()=>{if(token===V.token&&V.active&&!V.paused)voiceFinishChunk();};
         utter.onerror=ev=>{if(token!==V.token)return;voiceStop(false);toast('Giọng đọc bị gián đoạn: '+(ev.error||'không rõ nguyên nhân'));};
         V.utterance=utter;V.awaiting=false;speechSynthesis.speak(utter);voiceUpdate();
@@ -703,16 +860,29 @@
       <div class="audio-settings-panel" aria-label="Cài đặt âm thanh và voice"><div class="audio-head">${icon('volume','sm')} <strong>Âm thanh & Giọng đọc thơ</strong></div>
       <label for="voiceVolume" class="audio-setting-label">Âm lượng Voice <strong id="voiceVolumeText">${Math.round(V.volume*100)}%</strong></label><input id="voiceVolume" class="settings-slider" type="range" min="0" max="1" step="0.05" value="${V.volume}" aria-label="Âm lượng giọng đọc">
       <label for="voiceRate" class="audio-setting-label">Tốc độ đọc <strong id="voiceRateText">${V.rate.toFixed(2)}×</strong></label><input id="voiceRate" class="settings-slider" type="range" min="0.6" max="1.5" step="0.05" value="${V.rate}" aria-label="Tốc độ đọc thơ">
+      <div class="web-voice-select" ${nativeSpeech()?'hidden':''}>
+        <label for="webVoicePicker" class="audio-setting-label">Giọng đọc tiếng Việt</label>
+        <select id="webVoicePicker" class="voice-choice" aria-label="Chọn giọng tiếng Việt"></select>
+        <p id="webVoiceHelp" class="voice-setting-help" role="status" aria-live="polite"></p>
+        <div id="webVoiceGuide" class="voice-install-guide" hidden>
+          <strong>Máy Windows: cài giọng Tiếng Việt (An)</strong>
+          <ol><li>Vào <b>Windows Settings → Time & language → Speech</b>.</li><li>Chọn <b>Manage voices → Add voices → Vietnamese (Tiếng Việt)</b> và cài.</li><li>Đóng hẳn Chrome rồi mở lại trang, bấm <b>Tìm lại giọng tiếng Việt</b>.</li></ol>
+          <p>Không thấy giọng trong Chrome? Thử Microsoft Edge hoặc dùng Voice trong APK Android. Website không thể tự cài giọng nói của hệ điều hành.</p>
+          <a href="https://support.microsoft.com/vi-vn/accessibility/windows/narrator/appendix-a-supported-languages-and-voices" target="_blank" rel="noopener noreferrer">Hướng dẫn chính thức từ Microsoft ↗</a>
+        </div>
+        <button class="voice-refresh" type="button" data-action="voice-refresh">${icon('volume','sm')} Tìm lại giọng tiếng Việt</button>
+      </div>
       <label for="musicVolume" class="audio-setting-label">Âm lượng nhạc nền <strong id="musicVolumeText">${Math.round(S.musicVolume*100)}%</strong></label><input id="musicVolume" class="settings-slider" type="range" min="0" max="1" step="0.01" value="${S.musicVolume}" aria-label="Âm lượng nhạc nền">
       <label class="audio-check"><input id="voiceAutoNext" type="checkbox" ${V.autoNext?'checked':''}><span><strong>Tự động đọc bài tiếp theo</strong><small>${V.autoNext?'Đang bật: nghe hết bài sẽ chuyển sang bài kế tiếp.':'Đang tắt: nghe hết bài hiện tại thì dừng.'}</small></span></label>
-      <div class="audio-actions"><button type="button" class="music-setting-toggle" data-action="music">${icon(S.musicPlaying?'music':'music-off','sm')} ${S.musicPlaying?'Tạm dừng nhạc':'Phát nhạc nền'}</button><button type="button" data-action="voice-all">${icon('play','sm')} Nghe toàn bộ</button></div>
-      <p class="audio-hint">Voice 100% là mức tối đa của bộ đọc. Nếu vẫn nhỏ, tăng âm lượng <strong>Media</strong> trên điện thoại. Nhạc nền sẽ tạm dừng khi Voice phát để dễ nghe thơ.</p></div>
+      <div class="audio-actions"><button type="button" class="music-setting-toggle" data-action="music">${icon(S.musicPlaying?'music':'music-off','sm')} ${S.musicPlaying?'Tạm dừng nhạc':'Phát nhạc nền'}</button><button type="button" data-action="youtube-playlist">▶ Playlist YouTube</button></div>
+      <p class="audio-hint">Voice 100% là mức tối đa của bộ đọc. Nếu vẫn nhỏ, tăng âm lượng <strong>Media</strong> trên điện thoại. Nhạc nền và Voice có thể phát cùng nhau. Dùng nút nhạc để bật/tắt độc lập và điều chỉnh âm lượng phù hợp.</p></div>
       <span class="settings-label">Màu trang giấy</span><div class="theme-swatches"><button type="button" class="theme-swatch ${S.theme==='paper'?'active':''}" data-theme="paper"><span class="swatch" style="background:#fffdf6"></span>Giấy trắng</button><button type="button" class="theme-swatch ${S.theme==='sepia'?'active':''}" data-theme="sepia"><span class="swatch" style="background:#f8ecd4"></span>Giấy ngà</button><button type="button" class="theme-swatch ${S.theme==='dark'?'active':''}" data-theme="dark"><span class="swatch" style="background:#26352f"></span>Ban đêm</button></div>
       <span class="settings-label">Cỡ chữ đọc</span><div class="size-controls"><button data-action="font-down" type="button" title="Giảm cỡ chữ">A−</button><span class="size-current" id="fontSizeText">${S.fontSize}px</span><button type="button" data-action="font-up" title="Tăng cỡ chữ">A+</button></div>
       <span class="settings-label">Giãn dòng · <span id="lineValue">${S.lineHeight.toFixed(2)}</span></span><input id="lineRange" class="settings-slider" type="range" min="1.45" max="2.4" step="0.05" value="${S.lineHeight}">
       <span class="settings-label">Kiểu chữ</span><div class="segmented"><button type="button" class="${S.face==='serif'?'active':''}" data-face="serif">Chữ sách</button><button type="button" class="${S.face==='sans'?'active':''}" data-face="sans">Hiện đại</button></div>
       <span class="settings-label">Kiểu đọc</span><div class="reader-setting-hint">Một tờ giấy dọc, đọc liền mạch bằng cách cuộn trang. Không tách trang trái/phải.</div>
       <p class="settings-note"><strong>Phím tắt:</strong> ↑ ↓ cuộn để đọc · ← → chuyển bài thơ · Ctrl/⌘ K để tìm · Esc để đóng.</p>`;
+    refreshVietnameseVoicePicker();
   }
   function initMusic(){
     const audio=$('#backgroundAudio');if(!audio)return;
@@ -720,6 +890,7 @@
     audio.addEventListener('play',()=>{S.musicPlaying=true;updateMusicUI();});
     audio.addEventListener('pause',()=>{S.musicPlaying=false;updateMusicUI();});
     audio.addEventListener('error',()=>{S.musicPlaying=false;updateMusicUI();toast('Không tải được file nhạc nền.');});
+    window.addEventListener('sakalis:youtube-selected',()=>{if(!audio.paused)audio.pause();});
     updateMusicUI();
   }
   function updateMusicUI(){
@@ -734,7 +905,7 @@
   async function toggleMusic(){
     const audio=$('#backgroundAudio');if(!audio)return;
     if(!audio.paused){audio.pause();return;}
-    try{audio.volume=S.musicVolume;await audio.play();}
+    try{window.SakalisYouTube?.stop();audio.volume=S.musicVolume;await audio.play();}
     catch(e){S.musicPlaying=false;updateMusicUI();toast('Chạm nút phát để bật nhạc, hoặc kiểm tra âm thanh thiết bị.');}
   }
   let toastTimer=0;
@@ -747,6 +918,17 @@
   function startListener(){
     document.addEventListener('click',e=>{
       const btn=e.target.closest('button,a[data-view]');if(!btn){if(S.settingsOpen&&!e.target.closest('#settings')&&!e.target.closest('.settings-popover')){S.settingsOpen=false;settingsUI();}return;}
+      if(btn.matches('[data-audit-action]')){
+        e.preventDefault();const action=btn.dataset.auditAction;
+        if(action==='json'||action==='csv'){downloadAudit(action);return;}
+        if(action==='more'){S.auditLimit+=30;updateAuditRows();return;}
+        S.auditSearch='';S.auditLimit=30;
+        if(action==='quick-2018'){S.auditYear='2018';S.auditStatus='missing';}
+        else if(action==='quick-source'){S.auditYear='all';S.auditStatus='needs-extraction';}
+        else if(action==='quick-recovered'){S.auditYear='all';S.auditStatus='restored';}
+        else if(action==='quick-all'){S.auditYear='all';S.auditStatus='all';}
+        if(S.view==='stats')renderStats();return;
+      }
       if(btn.matches('[data-view]')){e.preventDefault();setView(btn.dataset.view);return;}
       if(btn.matches('[data-poem]')){e.preventDefault();openPoem(btn.dataset.poem);return;}
       if(btn.matches('[data-book]')){rememberNav();S.collection=btn.dataset.book;S.filter='all';S.view='collection';S.libraryLimit=16;renderSidebarControls();renderSideList();renderView();updateURL(true);return;}
@@ -764,8 +946,9 @@
         case 'sidebar':toggleSidebar();break;
         case 'settings':toggleSettings();break;
         case 'music':toggleMusic();break;
-        case 'voice-all':voiceStart('all');break;
-        case 'voice-from-current':voiceStart('current');break;
+        case 'youtube-playlist':window.SakalisYouTube?.open();break;
+        case 'voice-from-current':voiceStart();break;
+        case 'voice-refresh':try{speechSynthesis.getVoices();}catch{}refreshVietnameseVoicePicker();if(availableVietnameseVoices().length)toast('Đã tìm thấy giọng tiếng Việt.');break;
         case 'voice-pause':voicePauseToggle();break;
         case 'voice-stop':voiceStop();break;
         case 'voice-next':voiceNextTrack(1);break;
@@ -787,6 +970,7 @@
         case 'show-unassigned':S.collection=normalize('Chưa xếp tập');S.filter='all';S.search='';S.libraryLimit=16;setView('library');break;
         case 'reset-filter':S.collection='all';S.yearFilter='all';S.filter='all';S.search='';S.libraryLimit=16;renderSidebarControls();renderSideList();renderView();break;
         case 'share':{const link=new URL(location.href);link.search='?poem='+S.currentId;navigator.clipboard?.writeText(link.href).then(()=>toast('Đã sao chép liên kết bài thơ.')).catch(()=>toast('Sao chép đường dẫn trên thanh địa chỉ.'));break;}
+        case 'edit-current':location.href='./admin.html?edit='+encodeURIComponent(String(S.currentId));break;
         case 'draft-export':exportDraft();break;
         case 'draft-clear':S.draft={title:'',body:''};safeSet('draft',S.draft);renderStudio();toast('Đã xóa bản nháp trên thiết bị.');break;
       }
@@ -799,12 +983,16 @@
       if(e.target.id==='voiceVolume'){V.volume=Number(e.target.value);safeSet('voiceVolume',V.volume);const label=$('#voiceVolumeText');if(label)label.textContent=Math.round(V.volume*100)+'%';}
       if(e.target.id==='voiceRate'){V.rate=Number(e.target.value);safeSet('voiceRate',V.rate);const label=$('#voiceRateText');if(label)label.textContent=V.rate.toFixed(2)+'×';voiceUpdate();}
       if(e.target.id==='musicVolume'){S.musicVolume=+e.target.value;const audio=$('#backgroundAudio');if(audio)audio.volume=S.musicVolume;safeSet('musicVolume',S.musicVolume);const label=$('#musicVolumeText');if(label)label.textContent=Math.round(S.musicVolume*100)+'%';}
+      if(e.target.id==='auditSearch'){S.auditSearch=e.target.value;S.auditLimit=30;updateAuditRows();}
       if(e.target.id==='draftTitle'||e.target.id==='draftBody'){draftSave();}
     });
     document.addEventListener('change',e=>{
       if(e.target.id==='voiceAutoNext'){V.autoNext=e.target.checked;safeSet('voiceAutoNext',V.autoNext);const small=e.target.closest('label')?.querySelector('small');if(small)small.textContent=V.autoNext?'Đang bật: nghe hết bài sẽ chuyển sang bài kế tiếp.':'Đang tắt: nghe hết bài hiện tại thì dừng.';}
+      if(e.target.id==='webVoicePicker'){V.webVoiceKey=e.target.value;safeSet('webVoiceKey',V.webVoiceKey);if(V.active&&V.mode==='web'&&!V.paused){try{speechSynthesis.cancel();}catch{}V.utterance=null;voiceReadChunk();}}
       if(e.target.id==='voiceRate'||e.target.id==='voiceVolume'){if(V.active&&!V.paused){try{if(V.mode==='android')nativeSpeech()?.ttsStop();else speechSynthesis.cancel();}catch{}voiceReadChunk();}}
       if(e.target.id==='sideCollection'){S.collection=e.target.value;S.sideLimit=55;renderSideList();if(['books','collection'].includes(S.view)){S.view='library';renderView();updateURL();}else if(S.view==='library')updateLibraryResults();}
+      if(e.target.id==='auditYear'){S.auditYear=e.target.value;S.auditLimit=30;updateAuditRows();}
+      if(e.target.id==='auditStatus'){S.auditStatus=e.target.value;S.auditLimit=30;updateAuditRows();}
       if(e.target.id==='librarySort'){S.sort=e.target.value;updateLibraryResults();renderSideList();}
       if(e.target.id==='libraryYear'){S.yearFilter=e.target.value;S.libraryLimit=16;updateLibraryResults();renderSideList();updateURL();}
       if(e.target.id==='bookSort'){S.bookSort=e.target.value;updateBooks();}
@@ -838,16 +1026,15 @@
     if(!S.currentId||!S.byId.has(Number(S.currentId)))S.currentId=S.sorted.find(hasText)?.id||S.sorted[0]?.id;
   }
   async function main(){
-    const base=location.href.split('?')[0];const url=new URL('./assets/data/sakalis.json',base);
+    const url=new URL('assets/data/sakalis.json',document.baseURI);
     try{
       const data=window.__SAKALIS_DATA||await (async()=>{const response=await fetch(url.href,{cache:'default'});if(!response.ok)throw Error('HTTP '+response.status);return response.json();})();if(!Array.isArray(data.poems)||!data.poems.length)throw Error('JSON không có danh mục thơ.');
-      S.poems=data.poems.map(p=>({...p,id:Number(p.id),title:tidy(p.title)||`Bài thơ #${p.id}`,content:typeof p.content==='string'?p.content:null}));
-      S.byId=new Map(S.poems.map(p=>[p.id,p]));S.sorted=[...S.poems].sort((a,b)=>(a.started_at||'').localeCompare(b.started_at||'')||a.id-b.id);
-      sortGroups();
+      S.basePoems=data.poems.map(p=>({...p,id:Number(p.id),title:tidy(p.title)||`Bài thơ #${p.id}`,content:typeof p.content==='string'?p.content:null}));
+      applyCloudPoems(safeGet('cloudPoems')||[],false);
       const last=safeGet('lastPoem');S.currentId=last&&S.byId.has(last)?last:null;route();
-      bootShell();startListener();settingsUI();
+      bootShell();startListener();initBrowserVoices();settingsUI();
       if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S.view==='read')paginateSoon();}).catch(()=>{});
-      if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+      /* Netlify v2.2: no service-worker registration to prevent stale HTML/CSS/JS caches. */
     }catch(error){
       console.error('SAKALIS failed to load',error);
       $('#app').className='boot-screen';$('#app').innerHTML=`<div class="boot-panel"><div class="boot-logo">S<span>✳</span></div><span class="boot-eyebrow">KHÔNG MỞ ĐƯỢC THƯ VIỆN</span><p class="boot-quote">Chưa tải được dữ liệu JSON.</p><p class="boot-caption">Hãy giải nén đầy đủ dự án và chạy <strong>RUN_WINDOWS.bat</strong> (Windows) hoặc <code>python3 -m http.server 5500</code> (Mac/Linux), sau đó mở <strong>localhost:5500</strong>.<br><br>${escapeHTML(error.message)}</p></div>`;

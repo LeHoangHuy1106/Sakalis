@@ -1,17 +1,25 @@
 <!doctype html>
 <html lang="vi">
 <head>
+  <base href="/">
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});}</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#21332f">
-  <meta name="description" content="SAKALIS — Một không gian bình yên để đọc thơ. Thư viện 2.604 tác phẩm, đọc như trên máy đọc sách, hoạt động bằng JSON nội bộ.">
-  <title>Sakalis Reader · Web v1.6.0</title>
+  <meta name="description" content="SAKALIS — Thư viện thơ, đọc miễn phí; cập nhật nội dung qua Google Sheets.">
+  <title>Sakalis Reader · Google Sheets v2.1</title>
   <link rel="icon" type="image/svg+xml" href="./assets/images/icon.svg">
   <link rel="icon" href="./favicon.ico">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./assets/css/app.css?v=web-1.6.0">
+  <link rel="stylesheet" href="./assets/css/app.css?v=sheets-netlify-2.2.0">
+  <link rel="stylesheet" href="./assets/css/youtube-playlist.css?v=sheets-netlify-2.2.0">
   <script defer src="./assets/data/sakalis-embedded.js"></script>
-  <script defer src="./assets/js/app.js?v=web-1.6.0"></script>
+  <script defer src="./assets/js/youtube-playlist.js?v=sheets-netlify-2.2.0"></script>
+  <script defer src="./assets/js/audit-report.js?v=sheets-netlify-2.2.0"></script>
+  <script defer src="./assets/js/app.js?v=sheets-netlify-2.2.0"></script>
+  <script src="./sheets-config.js?v=sheets-netlify-2.2.0"></script>
+  <script src="./assets/js/sheets-client.js?v=sheets-netlify-2.2.0"></script>
+  <script type="module" src="./assets/js/cloud-reader.js?v=sheets-netlify-2.2.0"></script>
 </head>
 <body data-theme="paper">
   <div id="app" class="boot-screen" aria-live="polite">

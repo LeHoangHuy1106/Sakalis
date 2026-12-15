@@ -5,10 +5,10 @@
   "description": "Danh mục chỉ gồm các bài được xác nhận HOÀN THÀNH. Các bài mất bản viết tay vẫn có trong danh mục với content=null. Nội dung chỉ trích xuất khi đối chiếu được nguồn Word/TXT với nhan đề; những bản nguồn chưa tách được chắc chắn vẫn có content=null và content_status để tránh chép nhầm. Một mục tiêu đề lỗi (`) trong bản tổng kết gốc đã được loại theo quy tắc bỏ placeholder.",
   "summary": {
     "completed": 2604,
-    "available": 1820,
-    "lost_original": 784,
-    "with_text": 1786,
-    "available_text_unverified": 34
+    "available": 1898,
+    "lost_original": 706,
+    "with_text": 1868,
+    "available_text_unverified": 30
   },
   "poems": [
     {
@@ -22049,11 +22049,18 @@
       "collection": null,
       "started_at": "2018-01-07T18:46",
       "ended_at": "2018-01-07T19:10",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "khi tất cả đã qua, người đã buồn\nkhi tất cả đã xa, tôi cũng buồn\nphương trời ấy, có phải đang mưa\nngười có đang, u sầu nơi im lặng\nphương trời ấy, có phải người buồn\nkhi đã tuông rơi, cả dòng lệ chảy\nphương trời ấy, người có hứa với tôi\nđừng buồn nữa, tất cả đã trôi xa\nnơi vốn dĩ, vĩ tàn quá khứ\nnơi vốn dĩ, chất chứa đầy đau thương\nngười có biết, nỗi đau thương nào\nlà quá khứ của người mà thôi\nlà cả một thời kí ức của người mà thôi.\ndêm có lẽ nỗi buồn riêng lẽ, của người thôi\nphương trời ấy, có phải đang mưa rất nhiều\nphương trời ấy, có phải người đang cô đơn rất nhiều\ncó chi còn, kí ức những ngày đau\ncớ chi phải nhớ, nỗi buồn những ngày đau\nnơi phương trời lạc lối và cô đơn\nnơi cả cuộc đời, thầm lặng tiếng của mưa\ntiếng của mưa, cô đơn lẽ sầu một lối.\nnơi chẳng còn ai, qua bước đi xa\nnơi chẳng còn đi nơi mòn quá khứ\nnơi mà người, mà tôi, hai ta im lặng\nđã im lặng thật rồi, người nỡ không?\nnơi vạn ngàn cay đắng ấy, người nỡ không?",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "PHƯƠNG TRỜI ẤY ĐANG MƯA",
+        "source_start": "2018-01-07T18:46",
+        "source_end": "2018-01-07T19:10"
+      }
     },
     {
       "id": 1560,
@@ -22062,11 +22069,18 @@
       "collection": "người đến sau",
       "started_at": "2018-01-08T21:02",
       "ended_at": "2018-01-08T21:13",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "ở cả buồn, và cả nỗi cô đơn\nkhi mà người, đi để tôi buồn\nkhi tôi chỉ là người đến sau,\ntrong cuộc đời người lần im lặng\nmang nặng buồn và cả những điều dĩ vãng.\nỞ đâu cho kẻ đến sau một nỗi buồn\nngười chẳng thể được một lần đến bên tôi.\nVà niềm hi vọng ấy, chỉ là điều nhỏ thôi\nNgười chẳng biết đến những điều nhỏ nhoi ấy\nĐang tồn tại ở đâu trong lòng của tôi.\nĐiều mà tất cả im lặng với tôi, một nỗi buồn.\nĐến bao giờ, cho tôi xin hỏi đến bao giờ\nNhững lời nói có thể trôi qua\nCũng vì xa đi với những kí ức buồn\nKí ức buồn, tôi là người đến sau\nNên lạc lối, bị người bỏ rơi.\nKí ức buồn, tôi là người đang buồn\nNgười có biết, hiểu được lòng tôi, được cho tôi.\nở đâu, cho kẻ đến sau?\n\nKhi tôi buồn, khi tôi khóc, khi cô đơn\nTôi vẫn là con người trong góc tối\nKhi Khi tôi chờ, khi tôi nhớ khi tôi níu vướng người\nNgười trước tôi, vui hơn tất cả\nĐiều lặng im trong lòng của tôi\nĐã vĩ vãng muôn điều sâu lắng\nĐiều lặng im, trong kí ức của tôi\nĐã vướng nhiều cay đắng thật rồi\nNếu người đến tôi, người hãy hiểu cho tôi\nNỗi lòng của người đến sau thật buồn\nThật cay đắng và thật đáng thương\nNếu người cần tôi, xin hãy bên tôi\nNỗi buồn bất hạnh cả khoảng đợi chờ\nCô đơn cả những nỗi đợi chờ thật ai\nThật sự vì ai?\nNếu người biết, quá khứ ai mong xa vời nữa\nTôi đã từng buồn từng đau hơn thế\nQuá khứ là những niềm đau kí ức\nNên kẻ đến sau, khóc vì đã thế\nBước vào cuộc đời của người từ đâu?",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "Ở ĐÂU CHO KẺ ĐẾN SAU ?",
+        "source_start": "2017-01-08T21:02",
+        "source_end": "2018-01-08T21:13"
+      }
     },
     {
       "id": 1561,
@@ -22075,11 +22089,18 @@
       "collection": null,
       "started_at": "2018-01-09T13:47",
       "ended_at": "2018-01-09T14:05",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Nỗi buồn nào hơn nỗi buồn đợi chờ nhau\nMột người đã đi, sao còn mong đợi\nKí ức đã phai vẫn là chưa lời nói\nLời đã chưa nói ra, mà lòng người xa lạ.\nLời nói đã chưa nói ra, mà lòng người, xa lạ\nCũng chỉ vì ai, mang nặng nỗi đợi chờ.\nPhương cao nơi ánh nắng nhạt nhòa khi xưa\nCũng đã phai buồn dần nơi sa ngã\nPhương cao nơi, ánh nắng nhạt nhòe khi xưa\nCũng để ai, nơi đau buồn thấu thuần quá khứ\nQuá khứ đi, để lại một nỗi cô đơn cỗi lòng\nNgười vừa đi, vừa buồn thật đáng thương\nNgười vừa đi vừa buồn thật đắng cay\nCũng đã vì ai, mà nên như vậy\nCũng đã vì buồn và khóc thế thôi\nĐã vì thế thôi, mà vẫn mà tiếc nuốt\nPhương cao nơi ánh nắng nhạt nhòa\nLạnh thân này, cô đơn vẫn thế\nPhương cao nơi đau đớn tủi lòng\nKhóc vì ai,mà đợi chờ đã ai.\nPhương cao đã vì nỗi nhớ đã xa\nĐã vì nỗi nhớ đã qua, đừng đợi nữa\nĐã quá buồn cay khổ thân ai.ư\nVì nỗi đợi chờ, đau đớn phận thân ai\nNắng có những giọt mưa buồn thấm đẫm.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "PHƯƠNG CAO NƠI ÁNH NẮNG NHẠT NHÒA",
+        "source_start": "2017-01-09T13:47",
+        "source_end": "2018-01-09T14:05"
+      }
     },
     {
       "id": 1562,
@@ -22088,11 +22109,18 @@
       "collection": null,
       "started_at": "2018-01-09T21:08",
       "ended_at": "2018-01-09T21:32",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Có những điều thì tôi sẽ lặng im\nKhông muốn nói đến những gì đã cũ\nKhi tất cả đã là dĩ vãng thời gian.\nQuá khứ của tôi đã buồn vui thế nào\nAi đã đi qua cuộc đời quá khứ ấy\nNhững buồn vui, đã dần đi đâu\nKí ức đã dần đi xa với nỗi đợi chờ\nKhi mà cô đơn của người im lặng.\nNgười im lặng với kí ức thời gian.\nQuá khứ của tôi, đi đâu về đâu?\nKhóc vì ai đã buồn sầu bao lâu\nKí ức của tôi, đi đâu về đâu?\nTa đã bao lâu mà đi xa nữa\nCuộc đời cô đơn, giữa lời im lặng\nCô đơn có tiếng đợi của ai lâu rồi.\nMà tiếng cô đơn thật là cô đơn và hiu quạnh.\nThật buồn và cả nỗi cô đơn.\nQuá khứ của tôi, đợi chờ cả nỗi cô đơn\nBuồn vì ai, đợi chờ ai cả nỗi cô đơn\nNgười và tôi, đã đến khi nào\nSống với lối mòn thầm lối mưa rơi kí ức\nMưa rơi cả những nỗi buồn của tôi.\nVà cả khoảng kí ức cả người đợi chờ",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "QUÁ KHỨ CỦA TÔI",
+        "source_start": "2018-01-09T21:08",
+        "source_end": "2018-01-09T21:32"
+      }
     },
     {
       "id": 1563,
@@ -22101,11 +22129,18 @@
       "collection": "điều không thể",
       "started_at": "2018-01-11T21:11",
       "ended_at": "2018-01-11T21:51",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Tôi nhớ khoảng thời gian cô độc trước đây\nĐiều giày vồ vào cỗi lòng đau khổ\nAi đã từng bước đến lối đi xa\nCũng đã qua, những nỗi buồn xa lạ\nTôi vẫn nhớ những gì đã nói ra\nGiờ mà đây đâu còn là sự thật\nBởi tất cả, vô vọng cả rồi.\nMà cô đơn cũng vì thế mà từ bỏ hết rồi.\nNhững gì đã từng nói ra, lại hóa ra đau lòng.\nTôi vẫn nhớ những điều đã từng xảy ra trước kia\nNhớ lại mà sao, tê tái cả cỗi lòng xao động.\nNhững gì đã từng xảy ra với tôi\nNhư giấc mơ, của cuộc đời im lặng\nTất cả đâu còn, là quá khứ nữa đâu\nTất cả hóa thành những nỗi đau sâu tận lòng\nTận lòng, tôi khóc, điều từng xảy ra\nKhông thể còn giữ được lời hứa, lời đã nói ra\nHóa ra đau lòng, hơn tất cả.\nNhững lời đã từng nói ra, người nhớ không\nLời hứa của tất cả hóa ra xa vời\nNhững lời đã từng nói ra, người nhớ không?\nNỗi đau từ lòng tôi, đã đâu vào quên lãng\nĐã đâu còn xa lạ, hơn tất cả buồn từ đâu?\nĐiều không thể, cũng đã từ đâu\nNếu như quá khứ đã từng vì nhau\nThì cuộc đời, im lặng cũng đau phải là đau\nCũng đâu phải là sao mà lòng còn run động\nMà lòng còn khóc, khóc vì ai.\nTôi vẫn không quên, lời đã nói ra\nNhững lời sẽ không thể bao giờ xảy ra.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Word title is NHỮNG GÌ ĐÃ TỪNG NÓI RA; catalogue abbreviates title",
+        "source_title": "đê\t“ba năm trôi qua, cậu hiểu gì về tớ?” \" NG NHỮNG GÌ ĐÃ TỪNG NÓI RA “ Tập điều không thể “",
+        "source_start": "2018-01-11T21:11",
+        "source_end": "2018-01-11T21:51"
+      }
     },
     {
       "id": 1564,
@@ -22114,11 +22149,18 @@
       "collection": "hương biển xa",
       "started_at": "2018-01-11T21:53",
       "ended_at": "2018-01-11T22:04",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Nơi cô đơn nhất cũng là nơi bình yên\nCho cỗi tâm hồn được nghỉ yên\nSao bao nhiêu, chuyện phiền muộn cuộc đời\nThế lặng im, cho niềm hi vọng, cuộc đời\nVới những bao lời, nói ra với gió biển\nThổi đến nơi cho lòng bớt buồn lại.\nKhi ai một mình, khi đã khóc\nKhi ai cô đơn cũng khi ai đợi chờ\nVì mà tất cả quá đớn đau.\nNơi bình yên chốn với nơi lao xao\nCỗi lòng yên cho tĩnh lặng vương sầu\nKhông gian đâu còn là nơi biển rộng\nCỗi lòng còn, mang dấu nặng của nỗi đau.\nNơi gió biển, còn màng hơi hở của nỗi đau\nNơi xa khi, là nơi ta tự do\nNơi mà cơn gió, có thổi bay xa\nNơi xa kia, chắc không có phiện buồn\nĐể một lòng người thanh thản với bản thân\nCả cuộc đời, lắng động cỗi lòng, của bản thân\nNgọn gió biển, nơi xa vời vợi\nGửi lời ai, vào đau khổ bay xa\nNgọn gió biển, nơi ta đi đâu\nChốn nào không phải gọi buồn cô đơn.\nNơi cô đơn, cũng là nơi bình yên nhất\nNơi chỉ mình ta, cho thối đời xa lạ\nNơi chỉ mình ta, để lòng người trôi xa\nVới những nỗi buồn và những điều đã từng như thế\nĐã là như thế, đã cùng như thế.\nNgọn gió biển, nơi đã thật bao la\nĐã đi đâu, cũng vì xa những điều im lặng\nTrong không gian, cỗi lòng nào im lặng\nAi lắng động, kí ức thật mong manh\nLời gió thổi, im lăng cỗi lòng\nTôi đã đi đâu, trong cuộc đời này , lâu thế?",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "CƠN GIÓ BIỂN",
+        "source_start": "2018-01-11T21:53",
+        "source_end": "2018-01-11T22:04"
+      }
     },
     {
       "id": 1565,
@@ -22127,11 +22169,18 @@
       "collection": null,
       "started_at": "2018-01-12T22:44",
       "ended_at": "2018-01-12T22:48",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Điều im lặng của sự tồn tại của tôi\nNgười thấy không, nỗi buồn trong tôi\nĐã im dấu một điều gì đã xa lãng\nCả một cuộc đời, quá khứ của tôi.\n\nChỉ thế thôi, mà để tôi đã buồn\nCả thế nên, còn điều gì,. Im lặng\nĐiều im lặng, của cả cuộc đời\nĐến từ đâu mà khóc từ đây?\n\nĐiều im lặng, ai mang tôi xa\nKhóc cho tôi bao niềm buồn, niềm khổ\nKí ức mong manh như cơn gió\nBuồn ai, mang nỗi kí ức xa vời\n\nKí ức bỏ tôi, để lại tôi buồn\nNíu kéo thân ai, còn gì mong nữa\nChỉ thế thôi và chỉ thế thôi\nBuồn trong tôi, nỗi buồn sâu đậm\n\nĐã vì chờ, đã rồi vì ai\nĐã khóc vì đau, đã lại còn đau khổ\nĐã mong ai đến điều im lặng\nĐã mong điều im lặng đâu riêng tôi.\n\nKí ức của gió thổi mưa bay\nKí ức của tôi sâu tận lòng\nNíu kéo thời gian, điều bạc mệnh\nCô độc vì ai đã mà đi.\n\nCon đường thời gian là tất cả\nChỉ thế thôi, cho điều im lặng\nCuộc đời sầu và nỗi cô đơn lặng sầu\nMột người đến với nỗi cô đơn thật lâu.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "CHỈ THẾ THÔI",
+        "source_start": "2017-01-12T22:44",
+        "source_end": "2018-01-12T22:48"
+      }
     },
     {
       "id": 1566,
@@ -22140,11 +22189,18 @@
       "collection": null,
       "started_at": "2018-01-12T23:34",
       "ended_at": "2018-01-12T23:41",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Bước đi với nước mắt của mình\nĐợi chờ ai, mong rằng níu lại\nĐiều đổi thay tất cả tại cỗi lòng\nNếu khi xa nhau không còn nỗi nhớ\nThì xin xa nhau không để lại hình bóng của nhau.\nTại lòng thay đổi từ nước mắt mà ra\nNhững điều lặng im, khóc vì buồn\nKí ức đã tuông rơi từng giọt nước mắt.\nTại lòng thay đổi, từ quá khứ mà ra\nNhững mãng cuộc đời đau đớn khi xưa\nĐã tan chảy cả những điều đau khổ\nĐâu có phải của riêng chính bản thân.\nTại lòng từ đâu mà khóc từ đây\nTại lòng từ đây, mà rời bỏ cuộc đời\nIm lắng một nỗi dai dẳng thế gian\nIm lắng một cuộc đời sa lặng.\nNếu khi muốn chỉ quá khứ của nhau\nThì thôi, tôi xin người, quên tôi đi\nTại lòng thay đổi nhớ mãi làm chi\nChỉ sẽ là vương vấn mà thôi\nTại lòng thay đổi, nhớ mãi làm chi\nChỉ sẽ làm ta đau khổ mãi mà thôi\nKhi quá khứ chẳng thể để thực tại vui hơn\nVà nu cười chỉ là điều ngượng ngùng xa lạ\nCả những điều, xa lạ vì ai.\nCả những giọt nước mắt, khóc từ ai.\nKhóc từ những mãng đời in dấu cuộc đời.\nTại lòng thay đổi cũng vì bản thân\nĐã rơi những giọt nước mắt,nặng tình.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Word title TẠI LÒNG ĐỔI THAY; catalogue TẠI LÒNG THAY ĐỔI",
+        "source_title": "TẠI LÒNG ĐỔI THAY",
+        "source_start": "2018-01-12T23:34",
+        "source_end": "2018-01-12T23:41"
+      }
     },
     {
       "id": 1567,
@@ -22153,11 +22209,18 @@
       "collection": "điều không thể",
       "started_at": "2018-01-13T22:40",
       "ended_at": "2018-01-13T22:46",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Giữa cuộc đời tôi đã quá lặng im\nGiữa màn đêm, tôi trong màn sự đơn đọc\nSao người không nói, với họ,tôi là của người\nGiữa sự đớn đau cỗi lòng gì nào còn lời hứa.\nMột người đâu phải riêng tôi bởi người ơi\nBước dến đâu, còn là quá khứ nữa\nĐã vì chờ, vì đau khổ mà ra\nĐã đâu còn, vì nước mắt tuông tan\nNgười đã để điều im lặng quá đủ rồi\nTôi đã mang nhiều, đã từ đâu số phận\nMột người đâu phải tôi là của người.\nĐã từ mang giây phút sẽ đau hơn, đã hiểu\nNgười không bao giờ, vì tôi đúng không\nĐã vì ai, đã vì sao vì tôi như thế.\nTôi không còn biết, tôi đã từ đâu\nTôi khóc từ đâu, đau như thế nào.\nĐã từ bỏ mà đã mà buồn đã mà đau\nĐã từ bỏ mà đã từ buồn mà đã từ đa\nĐâu còn lời nào, cho lời ai hiểu nữa.\nMột người đâu phải là tôi, đúng không người\nMột người mà người cần, đâu phải là tôi, đứng người\nGiữa muôn lối đường kia, tôi đi theo người\nCũng đâu bao giờ, thay đổi được điều gì\nKí ức đâu thay thế được điều gì đã xảy ra\nChỉ đủ buồn, buồn vì tôi thôi, đúng không người\nTôi đau cũng vì những lúc buồn vì người\nĐã cô đơn, đã từ bỏ mà đi với cuộc đời im lặng.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Word title MỘT NGƯỜI ĐÂU PHẢI TÔI; catalogue MỘT NGƯỜI KHÔNG PHẢI TÔI",
+        "source_title": "MỘT NGƯỜI ĐÂU PHẢI TÔI “ Tập điều không thể”",
+        "source_start": "2018-01-13T22:40",
+        "source_end": "2018-01-13T22:46"
+      }
     },
     {
       "id": 1568,
@@ -22166,11 +22229,18 @@
       "collection": null,
       "started_at": "2018-01-13T22:53",
       "ended_at": "2018-01-13T23:01",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Người im lặng, bước đi môt bước\nRồi im lặng, quay lại nhìn tôi\nNgười im lặng mà cuối đầu nhìn xuống\nCó phải người đang buồn lắm phải không?\nSao để bản thân cô đơn như thế?\nAi vô tình để người buồn như thế\nCó biết đang cào xé cỗi lòng tôi.\nBâo giờ người muốn đi đến nơi đâu?\nCó biệt sẽ sao, cỗi lòng vô tận\nNơi xa vời kia, có người bỏ rơi\nĐường sau lối cũ, cũng vì bỏ rơi.\nNgười và tôi, tôi bên người lúc này được không?\nNếu như quá khứ cũng vậy tốt biết bao\nNgười và tôi, tôi và người đi tiếp được không?\nNgười muốn đi đâu, nơi mà người không buồn phải không\nHãy bên tôi, ngay lúc này người hỡi\nNếu sau này, người có sẽ vui hơn\nRồi rời tôi, tôi cũng vui mà chấp nhận.\nNgười và tôi, tôi bên người lúc này được không?\nĐừng quá im lặng với nỗi đau của người\nVì sự im lặng ấy cũng làm tôi đau\nKhi mà tôi đã cần người rất nhiều.\nNgười cùng tôi, sẽ đi đến chân trời kia, được không”\nNơi mà chốn đó không có nỗi buồn nào\nNơi mà chốn đó, chỉ có tôi và người\nVà hai ta sẽ bên nhau được không\nTôi hứa sẽ không làm người buồn đâu\nNgười sẽ cùng tôi đi đến nơi đó không?",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Source end [23:05] differs from catalogue [23:01]",
+        "source_title": "see-specified-source-paragraph",
+        "source_start": "see-source",
+        "source_end": "see-source"
+      }
     },
     {
       "id": 1569,
@@ -22181,9 +22251,16 @@
       "ended_at": "2018-01-14T14:15",
       "storage": "còn bản lưu",
       "source_file": "sakalis vol 1.docx",
-      "source_paragraph": 4309,
-      "content": null,
-      "content_status": "SOURCE_CẦN_KIỂM_TRA"
+      "source_paragraph": 32810,
+      "content": "Ai cũng thế, cũng làm tôi buồn\nNào bước đi tới, cũng rồi lại buồn.\nAi cũng vô tâm, như rằng quên tôi\nĐâu hiểu lòng tôi, cô đơn đớn đau\nTôi đã làm tất cả, để cậu vì tôi\nTôi đã có thể lãng quên cuộc đời xưa\nCũng chỉ vì một điều thôi.tất cả.\nVì sao? Vì sao? Vì người không bao giờ hiểu\nVì sao người bao giờ hiểu cho tôi\nSự thật nào, cay đắng lòng tôi\nChỉ là vì tôi, chỉ là kẻ đến phía sau thôi\nĐâu có thể, nói thêm được điều gì\nĐâu có thể, quên lãng được điều gì\nĐâu có thể bắt buộc điều không thể\nĐã nơi nào, cô đơn  cho tôi.\nDâu là kẻ, đến sau mất rồi.\nĐâu còn giọt nước mắt nào dành cho tôi\nNơi nào tôi cũng đến mất rồi\nKhi một ai cũng bỏ tôi đi, lại bỏ mất rồi\nTôi cũng chi là người phía sau thôi\nĐâu thể thể mãi, là vì sao tất cả\nĐau buồn ròi cũng chẳng thể làm sao\nKhi mà tôi đã yếu dần chính cỗi lòng mình\nĐâu còn biết, vì sao vì sao?",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "VÌ SAO VÌ SAO “Tập người đến sau”",
+        "source_start": "2018-01-14T14:05",
+        "source_end": "2018-01-14T14:15"
+      }
     },
     {
       "id": 1570,
@@ -22192,11 +22269,18 @@
       "collection": null,
       "started_at": "2018-01-15T19:50",
       "ended_at": "2018-01-15T21:58",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Đâu phải khi buồn, cũng rồi buồn đau\nĐâu phải khi nào, cũng dần lãng quên nhau\nKhi tại lòng phai nhạt cảm xúc\nHóa ra người cố chấp, sẽ còn lại là đau.\nBuồn rồi vui rồi cũng có lúc sẽ đau\\\nRồi cũng đến lúc phải nằm đây vì buồn\nSầu cay đắng, đắng tận lòng này\nĐâu còn ai, nói rồi im lặng\nĐâu còn ai, cẩm nhận nỗi buồn của bản thân\nBản thân cách biệt với thực tại\nVới các vui buồn của bên ngoài.\nVà sự tồn tại vui buồn của phải dành cho ta\nCho kẻ cô đơn, đợi chờ hết cô đơn\nBuồn rồi lại vui, rồi lại buồn\nKhoảng khắc buồn vui nào sao sa lẫn\nChỉ là một người để lại một mình\nCủa chính bản thân im lặng trong quá khứ\nCủa chính quá khứ im lặng và đi, và thế thôi.\nKhoảng buồn vui rồi cũng sẽ đến lúc đau\nKhoảng khắc đợi chờ, nào cũng vì đã chờ\nKhoảng khắc nhớ ai cũng là điều mong mỏi\nĐợi chờ đã quen, nay sao không đợi chờ.\nKhoảng khắc nhớ ai, nào còn mong đợi\nIm lặng vì ai, nói lại điều gì\nKí ức đã sa vãng vào quá khứ\nMột chữ đau thôi, cũng do chính bản thân mình.\nMột chữ buồn thôi cũng là do chính mình im lặng\nMột chữ vui thôi, sao mà mong mỏi nhiều đến thế\nMong mỏi nhiều đến thế, thế còn điều gì\nAi sẽ hiểu cho kẻ đã đang và vẫn còn cô đơn\nAi sẽ vì ai, im lặng một lần\nAi sẽ vì ai, níu vướng bản thân ta một lần\nKhóc thần những điều im lặng, lại buồn lại đau.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "BUỒN VUI CÓ NHỮNG LÚC ĐỚN ĐAU",
+        "source_start": "2018-01-15T19:50",
+        "source_end": "2018-01-15T21:58"
+      }
     },
     {
       "id": 1571,
@@ -22205,11 +22289,18 @@
       "collection": "hương biển xa",
       "started_at": "2018-01-15T22:01",
       "ended_at": "2018-01-15T22:22",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Huơng biển xa kia nào sao quen thuộc\nThoáng bóng xa kia, có phải bóng người\nLặng im mà khóc gió biển tiễn đưa\nNhững nỗi buồn tận lòng đến biển xa.\n\nNơi biển xa kia là nơi ta gặp nhau\nCũng là nơi kết thúc một cuộc đời trong im lặng\nNơi biển xa kia là nơi ta xa nhau\nCũng là lần cuối, tôi nói tôi yêu người\n\nNơi biển xa kia, là nơi tôi đang chờ\nMột cơn gió sẽ sửa ấm lòng tôi\nMột hi vọng đang tồn tại trong tôi\nHét thật lớn giữa thế gian biển rộng\n\nNhững buồn đau, tôi đang chứa trong lòng\nCũng lớn như biển rộng ngoài kia\nTháng năm đợi chờ tôi cũng vậy\ncũng bao la, mơ hồ như là biển\n\nnơi biển xa kia, là nơi tôi tiễn người\nđến một niềm tin, hi vọng vẫn vì người\ncùng với gió biển mang những điều tôi nói\ntôi yêu người, lần cuối thế thôi.\n\nnơi biển xa kia là nơi tôi vẫn đợi chờ lời ai nói\nlời của người hay lời của gió biển\nlời của cô đơn hay lời của lòng tôi\ncớ sao phải cứ sống như thế vậy?\n\ncớ sao phải cứ sống như thế vậy\nbao giờ hứa sẽ mãi mãi bên nhau\nmà vẫn đợi cho điều tồn tại sẽ thành thật\nđiều tồn tại, sẽ thành sự thật?\n\nnơi biển xa kia là nơi tôi đã khóc\nlà nơi tôi đã đớn đau vì người\nnơi biển xa kia là nơi tôi đã biết\nbiển cả bao la, người biết không đường quay trở về.\n\nnơi những điều của quá khứ trải qua\nnhững vết chân nào cơn sóng đã xóa mất\nnhững kỉ niệm nào biển cả đã cho ta\nvà đã lấy đi một người trong tim ta.\n\nBiển cả lấy đi người mà ta yêu thương\nGió biển gửi những lời yêu thương ra biển xa\nĐến con người đã đi ra biển xa\nĐể lại đây trong ta, ngàn nỗi nhớ.\n\nHương gió biển, nhạc nhòa, cô quạnh\nNgười cô đơn sống đến bao giờ\nNơi biển xa kia đến chốn nào\nSóng đời trôi dạt nào cô đơn.\n\nHương gió biển, im lặng và và nhớ thương\nMột hình bóng người của quá khứ\nĐã in vết chân cát biển xóa nhòa\nNhư in vết chân vào trái tim tan vở.\n\nĐiều tan vở, đã khóc và đã chờ. Thế thôi\nĐâu có vẫn phải là quá khứ\nNgười đã đi về với biển xa\nĐể lại đây gió biển nhạt nhòa.\n\nVà một người cô đơn với gió biển\nNgày ngày nhìn về nơi biển xa kia\nMà ngóng trong ai sẽ trở về\nNơi yêu thương, nào tiễn người về với biển xa",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Word gives creation date before time [22:01], both end at 15-1-2018 22:22",
+        "source_title": "see-specified-source-paragraph",
+        "source_start": "see-source",
+        "source_end": "see-source"
+      }
     },
     {
       "id": 1572,
@@ -22218,11 +22309,18 @@
       "collection": null,
       "started_at": "2018-01-17T22:04",
       "ended_at": "2018-01-17T22:09",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Lạc đi đâu, người nhớ chăng ai đi nữa\nCũng chẳng thể nào, im lặng mãi thế được\nTình vấn vương, cuộc tình tận sâu lòng\nCô đơn tận sâu cảm xúc hóa thời gian, của ngày chờ\nNgày tôi chờ, tôi nhớ điều lặng im\nNơi nỗi buồn, thoáng thoảng ngàn lặng im\nĐiều tôi cần, chỉ thế mà thôi\nĐiều mà đã làm tôi đau buồn, từng lúc.\nTình vấn vương ai không còn biết nhớ\nLòng nào còn vương đợi cỗi lòng\nNếu tất cả là tôi với chính lòng này\nThì thời gian, đâu sao cũng là vậy\nIm lặng cũng là điều, nỗi nhớ vời xa.\nNỗi nhớ của kí ức, và của tôi cả tôi và người\nAi mang hi vọng, đợi chờ đi đến nơi xa\nVì kí ức thời gian là quá khứ\nCũng là khi, quá khứ đợi chờ thật lâu\nQuá khứ vương vấn thật nhiều, cuộc tình vấn vương.\nKhi một nỗi buồn lại đến nơi đây\nVây dăng nỗi đắng cay khổ này\nĐã buồn rồi thế lại buồn thêm\nNỗi vấn vương, nào cũng vì người đã đi\nNhững điều lặng khắc ghi trong lòng\nLặng im, theo gió của cuộc đời tình bi\nCủa quá đời, đáng đơn cuộc đời tình.\nMột mối tình vấn vương nhiều đau khổ\nKhó nghĩ suy cho lần đi cuối cùng\nVà nhìn lại để nói lời duy nhất\nCần đến người, cũng chỉ thế thôi.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Word title TÌNH VẤN VƯƠNG; catalogue TÌNH VƯƠNG VẤN",
+        "source_title": "TÌNH VẤN VƯƠNG",
+        "source_start": "2018-01-17T22:04",
+        "source_end": "2018-01-17T22:09"
+      }
     },
     {
       "id": 1573,
@@ -22231,11 +22329,18 @@
       "collection": null,
       "started_at": "2018-01-17T22:34",
       "ended_at": "2018-01-17T22:39",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Đã từ đâu, mà rời bỏ nhau\nMột người trong, buồn trong nỗi buồn\nĐã từ lâu, đâu còn là của nhau\nTa đã đi, đến nơi nào rồi\nTa đã xa nhau, đã bao nhiêu rồi\nCó còn lời nào, để nói với nhau\nRằng hai ta đã là gì của nhau\nNhững điều cuối cùng đã giành cho nhau\nLà điều vô nghĩa cho người ra đi.\nNhững điều cuối còn đã bỏ qua đi\nLà điều duy nhất, hối tiếc đến bây giờ.\nTa đã từ đâu mà rời bỏ nhau\nNhững điều cuộc đời ta còn hối tiếc\nNhững điều đã từng nói với chính ai\nNói với chính lòng còn xa lạ\nNhững điều còn gì, ta đã bỏ nhau\nTìm đến nơi nào, im lắng lặng sâu\nĐã còn là gì, ta đã xa nhau\nVới những điều cuối cùng trong im lặng\nLắng động cả cảm xúc buồn, thế thôi\nĐã còn là gì, ta đã quên nhau\nNỗi đắng cay nào, đâu là vĩnh biệt\nChắc chỉ thế thôi, buồn là thế thôi\nNỗi buồn dài nào, cũng là dĩ vãng\nMong nhớ thời gian, chờ đợi mong chờ\nCay đắng từ đâu, xa vãng nơi chờ\nTìm đến nơi đâu, đâu còn là gì nữa.\nĐã từ đâu, mà ta rời bỏ nhau\nChắc đã lâu, không nhớ được lời gì.\nNay khi buồn, im lặng một lần thôi\nĐi rồi thôi, không nhìn nhau thêm nữa.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Word dates 18-1-2018 23:34-23:39; catalogue says 17-1-2018 22:34-22:39",
+        "source_title": "see-specified-source-paragraph",
+        "source_start": "see-source",
+        "source_end": "see-source"
+      }
     },
     {
       "id": 1574,
@@ -22244,11 +22349,18 @@
       "collection": null,
       "started_at": "2018-01-21T11:18",
       "ended_at": "2018-01-22T01:38",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Đã từ khi nào, đã bao lâu rồi\nNỗi cô đơn cũng là người bạn\nKhi nhìn nhau, cũng buồn vì nhau\nCũng cạnh không xa , bao lần cách biệt\nCũng biết rằng điều im lặng\nLà điều duy nhất ta có thể.\nKhi người nói lời cô đơn\nLòng tôi cũng thế buồn hơn\nKhi người nói, người đang một mình\nChảng có ai, theo lời im lặng\nCũng chẳng có ai, nói lời giã từ\nVì cô đơn, là thế nên thôi.\nKhi người nói, lời cô đơn\nTôi cũng mà đi, một mình tôi\nĐến từng giây từng điều im lặng\nĐể nhìn về điều im lặng hơn\nCũng cô đơn trong cỗi lòng\nKhi người nói, lòng người buồn\nCảm xúc tôi cũng là băng là lửa\nĐã nhìn rồi, có biết phải làm sao\nĐã vì thế, buồn lại buồn hơn\nCũng vì  thế, còn lại điều điều gì hơn\nLà một tiếng buồn trong đêm im lặng\nTrong khoảng khắc của đêm kéo dài.\nNgười nói lời cô đơn\nAi buồn hơn cho người nghe thấy\nNỗi buồn người khiến tôi buồn hơn\nIm lặng rồi, lại phải cô đơn\nIm lặng rồi, lại phải buồn hơn\nNgày mai nếu, không còn ai nói nữa\nLời cô đơn, có còn điều gì vui hơn\nThì trả lại đây, kí ức níu kéo buồn\nKhoảng khắc xóa nhòa vui, và tôi, im lặng\nVới những điều người đã im lặng\nLời buồn của người, lời cô đơn của người\nĐong đầy một kí ức của buồn\nĐong đầy một phần nước mắt cuộc đời\nGiữa thế buồn lặng im\nNgười nói lời cô đơn.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Source end 21-1-2018 11:38; catalogue says 22-1-2018 01:38",
+        "source_title": "see-specified-source-paragraph",
+        "source_start": "see-source",
+        "source_end": "see-source"
+      }
     },
     {
       "id": 1575,
@@ -22257,11 +22369,18 @@
       "collection": null,
       "started_at": "2018-01-21T16:20",
       "ended_at": "2018-01-21T16:27",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Một điều duy nhất nói đến nhau\nRằng ta có còn là của nhau\nMột điều buồn cộng với một điều vui\nMột điều im lặng với một lần sa ngã\nMột lần lướt qua, không nói gì,\nNếu bây giờ ta quay lại với nhau\nĐiều duy nhất có còn gì im lặng\nKhi đang chờ nhớ lại điều yên lặng\nGiã từ dĩ vảng, đã còn đâu?\nĐã đã từ lâu, không nhắc lại chuyện mình\nĐã vô tình, khơi dậy nỗi cô đơn\nKhi mà cơn mưa ấy, đã rơi\nNhững bước chân tuyệt tình giẫm bước\nĐã còn ai trong chờ lời phía trước\nMột nỗi cô đơn, đã từ lâu\nThế nên đâu còn, đâu còn  là gì\nThế nên phải xa đi tất cả\nNỗi buồn này, cả nỗi đắng cay này.\nGiã từ dĩ vãng hứa lời cô dđơn\nBuồn với lòng ai, mang nặng lời thế\nNơi niềm tin trao cho những lời nói\nCủa quá khứ im lặng yên bình\nThời gian trôi, im lặng yên bình\nMột khi đi xa đâu còn nỗi nhớ\nVậy nỗi nhớ, có còn muốn nhớ không\nMuốn nhớ không cho những điều dĩ vãng\nĐiều dĩ vãng của một lòng thay đổi.\nGiã từ dĩ vãng người đã trong chờ\nQuá khứ đi đâu, cũng là quá khứ\nGiã từ dĩ vãng ta đã xa rồi\nXa đi tất cả nỗi buồn đợi mong\nGiã từ dĩ vãng quá khứ đợi mong\nCả kí ức của tôi và quá khứ\nLời thề nguyện xa vời tất cả",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "g GIÃ TỪ DĨ VÃNG",
+        "source_start": "2018-01-21T16:20",
+        "source_end": "2018-01-21T16:27"
+      }
     },
     {
       "id": 1576,
@@ -22271,10 +22390,17 @@
       "started_at": "2018-01-22T23:33",
       "ended_at": "2018-01-22T23:38",
       "storage": "còn bản lưu",
-      "source_file": "Sakalis vol 4.docx",
-      "source_paragraph": 10264,
-      "content": null,
-      "content_status": "TRÙNG_NGUỒN_CẦN_KIỂM_TRA"
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Lặng thầm nhớ, nhớ đến một người\nĐang ở nơi đâu, tìm về chốn nào\nTim ơi tim, sao ngươi cứ đau mãi\nCứ nhớ hoài một người không nhớ ngươi\nTim ơi tim, sao ngươi cứ chờ mãi\nCứ chờ một người, không cần ngươi\nTương tư, nhìn về nơi lối cũ\nĐã thấy buồn, thấy nhớ nhung chuyện cũ\nChuyện đã buồn, giờ nhớ cũng thấy buồn.\nĐiều đã qua, xưa đó có còn nhớ không?\nCó còn nhớ không, những lời tương tư ấy\nĐã trong giây khắc, những điều vãng chung.\nTương tư những lời nói làm ai đau\nTrái tim tan vỡ một lần thêm sa ngã\nCớ gì đã ngỡ vẫn tiếp tục ngã thôi\nĐâu còn gì, trong cuộc đời im lặng\nĐâu còn gì cho quá khứ mênh mông\nMà lòng tôi, còn đây là nỗi nhớ\nVà lòng tôi, còn đây là rất nhiều điều, đang nhớ\nNỗi nhớ buồn, kí ức cũng buồn\nIm lặng cũng tuông cơn buồn sâu đậm\nKhi đã chờ xưa đó có nhớ nhau\nKhi đã buồn, xưa đó có nhớ không?\nNhớ không lời, của nỗi buồn quá khứ\nNhớ không lời, đã tương tư trong quá khứ\nLời tương tư, lời của nỗi buồn\nTrái tim đau hoài có bao giờ thấu hiểu.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "TƯƠNG TƯ",
+        "source_start": "2018-01-22T23:33",
+        "source_end": "2018-01-22T23:38"
+      }
     },
     {
       "id": 1577,
@@ -22283,11 +22409,18 @@
       "collection": "đợi chờ trăm năm",
       "started_at": "2018-01-23T21:37",
       "ended_at": "2018-01-24T21:36",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Chưa chắc rằng, lá kia có thể rơi\nLòng tôi có thể chờ, chờ đến khi rơi xuống\nAi mang buồn buồn những đêm cùng tôi\nĐếm một vì sao, mà thật sao lặng lẽ\nĐiều lặng lẽ trong khoảng khắc đợi nhau\nĐã quá lâu, cho cuộc đời ngắn ngủi\nĐã quá lâu, cho lòng tôi nhớ người\nLòng một nỗi buồn sâu tận lòng tôi\nLòng đã khắc ghi lời nói ngày xưa\nLời đã hóa ra nhạt nhòa giả dối.\nChưa biết chừng nỗi buồn sẽ không qua\nLòng người sẽ không tới đến ngày quay về\nMột mai đứng khóc tựa vào nỗi buồn\nĐâu đâu cũng là nỗi buồn dối lừa\nĐâu đâu muốn muốn đứng khóc cho tôi\nTôi đã bât cười, điều im lặng đấy\nTôi đã cô đơn, hơn bao nhiêu điều đó\nĐiều cần, buông bỏ, thôi bỏ qua chính sự lòng mình\nChưa chắc rằng, quá khứ sẽ dễ phai\nLòng sẽ dễn quên, một hình bóng đã chờ\nChưa chắc rằng những lời nói khi xưa\nĐã khắc ghi giờ là buông bỏ.\nQuá khứ của thời gian của tôi\nCủa tôi và của người im lặng\nĐôi ta bước tìm về nhau đâu còn là gì\nĐôi ta bước muốn tìm được nhau, đâu được nữa.\nCả trăm năm để tìm người về\nHay đợi chờ chiếc lá kia sẽ rụng\nCho cỗi đời im lăng một mình thật đáng thương\nIm lặng một nỗi đợi chờ đáng thương.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Word starts 23-1-2017 21:27; catalogue 23-1-2018 21:37; ends source 23-1-2018 21:36",
+        "source_title": "see-specified-source-paragraph",
+        "source_start": "see-source",
+        "source_end": "see-source"
+      }
     },
     {
       "id": 1578,
@@ -22296,11 +22429,18 @@
       "collection": null,
       "started_at": "2018-01-23T21:44",
       "ended_at": "2018-01-23T21:50",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Muốn đi đến niềm vui\nNhìn về điều quá khứ\nCũng bật cười quá khứ\nSống lại một cuộc đời.\n\nCho ai bước, đến cạnh bên tôi\nNói lời vùi tôi, vui hơn cả\nBên tôi cô đơn, tôi lặng ước\nĐiều trong mơ ước khóc mãi thôi\nĐiều đã từ đâu, níu kéo từ\nVương vấn hoài mong điều im lặng\nCho ai đó, nước mắt chảy vì tôi\nCho ai đó cảm thấu được lòng tôi\nCho ai đó sống cuộc đời của tôi\nCuộc đời buồn, trong ngàn nào lạc lối\nKhóc vì nào, cũng đâu muốn cô đơn\nKhóc ra sao cũng vì phải cô đơn\nĐiều cô đơn, ngàn điều lạc lối\nĐiều tâm tối, nói lời chia li, điều giả dối.\nCho ai đến bên cạnh tôi lúc này\nĐã cô đơn cho thân phận cô đơn\nNgười đã sống đã từng vui thế nào\nCó ra sao, để nhìn lần tạm biệt\nCó khi chờ, đã khóc và đã chờ\nCó khi đã từng hứa sẽ bên nhau\nCũng đã xa nhau, rất đau nỗi lòng.\nCho ai đó sống cuộc đời của tôi\nĐã biết tôi đã buồn thế nào\nTrong cô đơn, nỗi cô đơn quá dài\nCũng từ đâu mà từ bỏ từ đây\nĐã khóc rồi cũng đến lúc, từ bỏ từ đây\nNói lời yêu với nỗi chờ yêu thương.\nCho ai đến đến cạnh tôi một lần\nSống với những nỗi niềm tận trong tôi\nNhững nỗi cô đơn, những nỗi dớn đau lòng\nLòng có còn đợi chờ nữa hay không\nCó còn biết ai đã sống bao giờ\nCũng cô đơn, cho ai đến bao giờ\nChỉ một mình thôi cũng chỉ thế thôi\nCho ai đến bên cạnh tôi rất buồn\nSống  cuộc đời buồn bã của lòng tôi.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "CHO AI BƯỚC ĐẾN",
+        "source_start": "2018-01-23T21:44",
+        "source_end": "2018-01-23T21:50"
+      }
     },
     {
       "id": 1579,
@@ -22309,11 +22449,18 @@
       "collection": null,
       "started_at": "2018-01-23T21:59",
       "ended_at": "2018-01-23T22:05",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32810,
+      "content": "Trong trái tim tôi đã lặng im\nĐiều đã nói cũng từ đâu, lặng im\nCậu, có phải là người tôi đang tìm\nSau lòng hỏi ai, hỏi người có biết\nCảm xúc của tôi, im lặng biết chường nào\nNay cô đơn, sống trong lần lạc bước\nĐể nỗi buồn, tiễn bước chính ai.\nCậu, có biết sao không, chẳng bao giờ hiểu\nLòng tôi thế nào đã từng ra sao\nSống từng ra sao, sao cô đơn như thế\nCậu, sao không hiểu cho tôi\nNhững điều cậu làm có bao giờ vì tôi\nSống với những điều tôi gọi là im lặng\nCũng im lặng với chính lời nối của người\nNhững lời nói, đã bao giờ dành cho tôi.\nKí ức người biết tôi buồn thế nào mà\nKí ức người biết tôi đau thế nào mà\nSao thực tại người không làm tôi vui hơn\nĐiều tôi cần, người biết là gì không\nChẳng thể nói, thêm lời nào vui được\nKhi đã còn có ai để nói đến\nNhững niềm vui trong khứ từ lặng lẽ\nĐã mang chờ đến khoảng kí ức xa xôi.\nNgười có biết, có bao giờ hỏi tôi\nĐã khi nào từng là điều mong nhớ\nĐã bao giờ kí ức đã xa vời\nVới quá khứ điều đã đợi mong\nĐiều tôi còn nhớ đến quá khứ xưa\nĐã từ những cơn mưa mà lặng lẽ\nSao người không thể một lần sống vì tôi\nĐã cô đơn, đến những gì trong quá khứ.\nNgười không thể, sống một lần vì tôi\nĐể cảm xúc tôi, lặng im với lòng mình\nĐã khóc, đã buông bỏ, đã từ sao mà khóc\nĐã còn đâu mà nhớ, nhớ đến điều đã xa\nNhớ đến điều đã qua, điều đã đợi chờ\nĐiều đợi chờ có bao giờ cách xa\nĐã cách xa với quá khứ muộn chờ.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "LẶNG IM CẢM XÚC",
+        "source_start": "2018-01-23T21:59",
+        "source_end": "2018-01-23T22:05"
+      }
     },
     {
       "id": 1580,
@@ -22322,11 +22469,18 @@
       "collection": null,
       "started_at": "2018-01-24T23:22",
       "ended_at": "2018-01-24T23:56",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32811,
+      "content": "Nơi của nỗi buồn đã tồn tại từ đâu\nNơi tiếng cười đã cất vọng từ đâu\nChiếc lá rơi cũng nhiều niềm chất chứa\nLá rơi buồn, thức khoảng nỗi buồn sâu.\n\nBuồn chiếc lá rơi trên nền đất đỏ\nBầu trời xanh, nơi cất vọng vang trời\nLời than thở, lời của bỏ đã tỏ\nNgười đến từ đâu, nơi suối hẹn mưa đời.\n\nBuồn chiếc lá, rơi trên nỗi sầu\nCủa ai đã từ lâu đứng ngồi buồn\nMột nỗi buồn cất tiếng gió mưa bay,\nĐường xa đã, hóa gần lai muốn ở lại\n\nCùng với buồn hay cùng với ai\nCũng những đôi mưa, còn gì mà nhớ\nAi đã từng hứa với những điều hay\nChiếc lá rơi, cho lời người đi xuống.\n\nChiếc lá buồn với chính người cô độc\nNụ Cười cho rung động một cuộc đời\nGió có thổi chiếc lá rơi bay xa\nLòng có đau cho lòng nào yên tĩnh\n\nChiếc lá rơi cho lòng buồn yên tĩnh\nĐã vương sầu, cay đắng có nhớ lâu\nBuồn vì đêm có những đợt rét sầu\nKhông yên ngủ mà cứ dằn vặt mãi\n\nĐếm từng những chiếc lá rơi\nGiữa biển trời màu xanh vô tận\nThấy chính mình lạc lỗi giữa nỗi đâu\nĐâu còn ai, hỏi vì sao lặng lẽ.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "BUỒN CHIẾC LÁ RƠI",
+        "source_start": "2018-01-24T23:22",
+        "source_end": "2018-01-24T23:56"
+      }
     },
     {
       "id": 1581,
@@ -22335,11 +22489,18 @@
       "collection": null,
       "started_at": "2018-01-25T21:12",
       "ended_at": "2018-01-25T21:24",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32811,
+      "content": "Hạnh phúc, ta luôn bên nhau\nBình yên, trong từng lời nó\nBên nhau, vẫn là của nhau\nĐã hứa bên nhau, đã gọi là hạnh phúc.\nHạnh phúc, khi ta yêu thương\nNhững gì ta đang trân trọng\nNhìn về, điều ước mơ kia\nNhớ gì, nói gì, lời trong im lặng\nNhìn nhau trao cho nhau ngọn lửa\nấm lòng hơn, hi vọng và ước mong\nrằng một ngày, hương gió cuốn yêu thương\nmở bình yên trong từng lần dặm bước\nníu kéo chờ, khoảng thời gian dài ra\nhỏi mà ai, đã từng mang hạnh phúc\nđến bên bờ, kỉ niệm và yêu thương\nmột ngọn lửa, thắp sáng của yêu thương\nmột niềm tin, vẫn chờ đợi khi còn\nbên nhau bên những lần hứa hẹn\nvà cả những lần dỗi giận nhau\ncũng là lần chúng ta đang gần lại\nmột niềm tin, và cả hi vọng.\nmột lần chờ và cả niềm tin xưa\nđã đi tìm kí ức hóa chưa buồn\nđã khi còn, mưa gió kéo giông về.\nnơi yêu thương, là nơi ta hạnh phúc\nlời yêu thương, mang nhiều niềm kí ức\nđã khi chờ, đâu còn nhớ chờ nhau\nđã khi buồn nay còn lại vì nhau\nđã vì buồn nên phải cách xa nhau\ncó đáng không, cho cuộc đời đã bước\ncó vui không, cho cuộc đời phía trước\nmột lời than vãng, đã đậm sâu\nmột người đi đến cuối đường lâu\nmong nhớ điều ai, lần gặp gỡ\nxa vướng thời gian, tìm ai nỡ\nnhững niệm hạnh phúc yêu thương\ntrong trái tim, mang nhiều điều im lặng\nđiều im lặng nên hãy nói ra\nđể ta có thể hiểu nhau hơn\nđiều im lặng, ta nên nói với nhau\nđể không xa, nuốt tiết một cuộc đời\nmột hạnh phúc yêu thương\nmột nỗi niềm chất chứa với trái tim chờ\nkhi đã trong mong, và khi đã chờ đợi\ncũng là khi vương vấn rất nhiều.\nnếu vẫn còn buồn nhau nhau nữa\nthì lại cớ sao cứ mãi mà giận nhau\nnếu vẫn nhìn về đối phương lần nữa\nthì cớ sao, cứ nói lời xa nhau\nlời cách xa, xin lời buồn xin lời im lặng\nđã mang và chất chứa cả nỗi lòng.\nHạnh phúc yêu thương đến từ ta\nTừ hai trái tim không xa lạ\nTừ những nỗi buồn cũng mau qua\nLà lời hứa, là lời đã cần nhau\nLà hai con người đã xa nhưng vẫn thế\nTìm về lối mưa tuông mưa rơi\nTìm về nỗi nhớ xa rời thực tại\nThực tại mong chờ, hạnh phúc yêu thương.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "HẠNH PHÚC YÊU THƯƠNG",
+        "source_start": "2018-01-25T21:12",
+        "source_end": "2018-01-25T21:24"
+      }
     },
     {
       "id": 1582,
@@ -22348,11 +22509,18 @@
       "collection": null,
       "started_at": "2018-01-27T20:56",
       "ended_at": "2018-01-27T21:08",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32811,
+      "content": "Hoa có nhiều màu sắc\nNắng có nhiều ban mai\nNgày ta đã xa nhau\nCũng có nhiều nỗi nhớ\nGiận chính người sao không hãy nhận ra\nĐôi điều tình cảm ta giành cho người\nGiận chính ta sao không dám nói ra\nNhững điều yêu thương ta cho người\nNếu hôm nay là ngày cuối cùng để nói lời yêu thương\nThì liệu rằng ta có dám nói ra\nNhững lời yêu đã chứa tận sâu lòng\nĐến bên cánh cửa của sánh đời hi vọng\nNiềm tin chờ, với lối kí ức quá mong manh.\nNếu hôm nay là ngày cuối cùng để tồn tại\nThì những lời yêu thương đó có thể nói ra\nCó cỗi lòng thanh thản vui hơn.\nNếu hôm nay là ngày cuối cùng để nói tiếng yêu.\nKhi chính niềm tin ta đã đặt vào người\nThì ngày yêu thương cũng đổi đâu được lời nói ấy\nNếu quá khứ người đã cần đến ta\nThì dù sao cũng có nhiều kỉ niệm\nMột khỏang cuộc đời, để nhớ để yêu thương.\nNếu ngày mai là ngày cuối cùng để nói tiếng yêu\nThì hãy nói ra cho than thản cuộc đời.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Word title NẾU HÔM NAY LÀ NGÀY CUỐI CÙNG ĐỂ NÓI TIẾNG YÊU, rather than catalogue wording",
+        "source_title": "xin chúa hôm nay là ngày đánh dấu chính quyền thiêng thư. Đã 3 năm trôi qua. Bao thế hiện hiền nhân trôi qua, người đã đi, người đã đến. con xin lỗi chúa về cuộc đời hiên nhân của con. Những điều đã đến qua đỗi đau khổ.. Con xin chúa giúp hiền nhân và con. NẾU HÔM NAY LÀ NGÀY CUỐI CÙNG ĐỂ NÓI TIẾNG YÊU",
+        "source_start": "2018-01-27T20:56",
+        "source_end": "2018-01-27T21:08"
+      }
     },
     {
       "id": 1583,
@@ -22361,11 +22529,18 @@
       "collection": null,
       "started_at": "2018-01-29T21:11",
       "ended_at": "2018-01-29T21:28",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32811,
+      "content": "Bao giờ, người đi tìm về quá khứ\nSẽ không nơi nào, tìm lại chính bản thân.\nNỗi buồn của tôi, sống vì những điều tồn tại\nYên bình trong cỗi tâm hồn ít ỏi\nCủa lòng ai, níu kéo cuộc đời\nMột cách tay, trong lời vang khẩn\nĐã hóa ra, là nỗi buồn của bản thân.\nBao giờ, tôi sẽ nhìn lại được tôi\nMột con người trong nhiều đớn khổ\nNơi cô đơn chất chứa một cảnh đau lòng\nHóa ra là do, người nhìn nhiều về phía sau\nMột cuộc đời lặng im không lối thoát.\nĐã hóa ra sầu của một cuộc đời phía sau\nTĩnh lặng một màu cô đơn lẽ bước\nTheo chính nỗi buồn, của cuộc đời cô đơn.\nBao giờ cho tôi được nhìn lại tôi\nMột con người trong cuộc đời lạc bước\nĐã nói gì những lời của ngày xưa\nĐã nguyện hứa gì, những ước nguyện ngày xưa.\nBao giờ tìm lại kí ức ấy\nĐể tìm về hình bóng của của cuộc đời đã hứa\nMột hình bóng của cả nỗi cô đơn\nNỗi cô đơn đến từ những điều nhỏ bé.\nAi đã sẵn sàng tìm về cuộc đời\nNhững nỗi đau, kí ức của cuộc đời\nAi sẵn sàng đứng trước ngọn gió lạnh\nTìm cô đơn ai đã khóc một mình\nAi rơi nước mắt cho kẻ cô đơn một mình\nKẻ cô đơn, cũng biết buồn trong lòng giá lạnh.\nĐến bao giờ cho nỗi buồn sẽ qua\nĐêm rét lạnh, cô đơn trong cơn mưa\nNỗi buồn còn rất nhiều điều để nói\nNhưng có ai để nói ra nỗi buồn.\nNỗi cô đơn trong cái đêm buồn\nVà tự lòng chất vấn rất đáng thương.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "BAO GIỜ NHÌN ĐƯỢC NHAU",
+        "source_start": "2018-01-29T21:11",
+        "source_end": "2018-01-29T21:28"
+      }
     },
     {
       "id": 1584,
@@ -22374,11 +22549,18 @@
       "collection": null,
       "started_at": "2018-01-30T21:02",
       "ended_at": "2018-01-30T21:10",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32811,
+      "content": "Lặng lẽ nhìn về dám mây trôi\nYên lặng thu không, tiéng gió nào\nMang máng cảm xúc tiễn đưa đi\nNhững điều im lặng của gió đời.\nNhững sương khuất gió dưới hàng mi.\nAi cũng bỏ đi ,ai cũng buồn\nNếu giấc mơ kia nào tan biến mất\nThì còn đâu, cho một hận một đời\nĐã đi xa để người đã đi buồn\nMột nỗi buồn từ lúc muốn tiễn đưa.\nMột đám mây nhẹ lơi trôi theo gió\nÁnh ban bình, đêm khúc nhạc lẽ loi\nSự lẽ nhoi,điều hiu của cảnh chiều\nĐời ngắn ngủi, bước đi được bao xa\nTiếng vì vèo vang vọng bao xa\nGiữa sự lặng im của không gian, im lặng\nYên tĩnh giữa nỗi buồn dài đi.\nChắc còn ai, mang nỗi nhớ ban nhiều\nĐời ngắn ngủi, cứ hoài nhớ mà thôi\nĐời im lặng, cứ buồn thế mà trôi\nMột không gian, của khoảng nỗi đợi chờ\nĐã cô đơn, buồn thế nên rồi đi.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Word dates 31-1-2018; catalogue dates 30-1-2018",
+        "source_title": "ĐỜI NGẮN",
+        "source_start": "2018-01-31T21:02",
+        "source_end": "2018-01-31T21:10"
+      }
     },
     {
       "id": 1585,
@@ -22387,11 +22569,18 @@
       "collection": "hương biển xa",
       "started_at": "2018-01-31T21:15",
       "ended_at": "2018-01-31T21:27",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32811,
+      "content": "Cơn gió nào cũng lạnh thế sao\nGió biển nào sao còn đau hơn nữa\nNhững trái tim có lắng động nơi buồn\nTôi bước đi, cảm nhận buồn cùng gió biển\n.\nHương gió biển ngày khơi xa giá lạnh\nMột trái tim, người đã từ đâu\nNơi cách xa nhau, cũng một lần từ bỏ\nCách tay buông ra, từ bỏ một con người.\n\nMột con người đã bước cùng tôi, đi cùng tôi\nNgắm nơi biển xa kia, cùng với lời ước vọng\nNgửi mùi gió biển xa kia, cùng bao hi vọng\nĐó là kí ức, của tôi và người.\n\nNgười lúc nào, cũng nói ở bên tôi\nVậy mà người cũng bỏ rơi tôi nơi mà tôi duy nhất\nNgười lúc nào cũng nói không xa tôi\nVậy mà nay, nơi biển xa kia, một mình tôi lặng bước.\n\nMột mình tôi, lặng ước một điều buồn\nNơi đôi ta, chạm vào làng cát biển\nNơi những giọt nước mắt hòa vào cát biển\nĐể nỗi buồn, từ lúc đã chơi vơi.\n\nTìm về ai, trong gió biển cuộc đời\nKhóc cho ai,với bao những điều quá khứ\nĐiều tồn tại, với tôi và với người\nGió biển đã thổi đi, vào thiên đàng mãi mãi.\n\nNơi biển xa kia, là nơi tôi chờ người\nCó phải không, nơi mà tôi đã khóc\nHương gió biển xa, cay đắng vô cùng\nBuồn cho ai, cũng vì thế đau buồn.\n\nở nơi biển xa, người có nhớ đến tôi\nmột con người đã in chân cát biển\nphía sau người trong dòng sóng dạt trôi\nđể im lặng, tìm về dòng hoài niệm.\n\nnơi biển buồn cũng có tôi buồn\nnơi im lặng, cũng có trái tim tôi dữ đội\nnơi biển xa kia, nếu biết còn chờ đợi\nđã hóa ra, là người đã vô tâm\n\ntìm về một kí ức sầu vô tâm tận lòng\nnơi mà tôi đã khóc vì ai, khóc vì người\nnơi biển xa kia, là nơi tôi đã khóc\ncho một người, đã mất, đã bỏ tôi.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "HƯƠNG GIÓ BIỂN XA “ hương biển xa”",
+        "source_start": "2018-01-31T21:15",
+        "source_end": "2018-01-31T21:27"
+      }
     },
     {
       "id": 1586,
@@ -22400,11 +22589,18 @@
       "collection": null,
       "started_at": "2018-02-01T21:16",
       "ended_at": "2018-02-01T21:22",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32811,
+      "content": "Ai đã từ đâu, tìm về nhau\nAi đã còn đâu, mà đợi chờ nhau\nAi đã còn khi nằm chờ buồn đi\nRồi nỗi buồn, cũng thế đã buồn thêm\nLà điều vô nghĩa, chỉ thế mà buồn thêm\nMột điều không thể là tuyệt vọng\nNhưng vô nghĩa với cuộc đời phi nghĩa.\nNơi ta buồn cũng chẳng được vui\nChẳng tiếng hò reo, chẳng rằng gió thổi\nNơi đấy im lặng như cỗi lòng của ta\nNơi đấy vô nghĩa như cuộc đời của ta.\nĐã từ lâu, tìm về nơi ta sống\nĐã từ lâu, ta nhìn chân trời kia\nĐã ước mong, một điều rằng tồn tại\nTa với người, vói chính nỗi cô đơn\nĐã là một lúc gì cho hoài nhớ nhung lâu\nĐã từng lâu, như là điều vô nghĩa\nChẳng chút gì, để có thể nhớ nhung lâu.\nNơi ta gặp nhau là nơi ta xa nhau\nCũng là lúc, ta đã biết mình là ai\nNơi vô nghĩa cho lòng ta vô nghĩa\nNghĩ mà buồn, chỉ đã phải cô đơn\nGiữa thế đời vô nghĩa và cô đơn\nĐiều vô nghĩa vẫn hoài điều vô nghĩa.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "ĐIỀU VÔ NGHĨA",
+        "source_start": "2018-02-01T21:16",
+        "source_end": "2018-02-01T21:22"
+      }
     },
     {
       "id": 1587,
@@ -22413,11 +22609,18 @@
       "collection": null,
       "started_at": "2018-02-02T20:31",
       "ended_at": "2018-02-02T20:44",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32811,
+      "content": "này đây kí ức đã từng là thực tại\nnày đây tôi và cậu, thực tại này sẽ là quá khứ\ncảm giác lòng, ai đã nói ra\ncó thể giận nhau, một lần thêm lần nữa.\nvà ai vẫn chưa\nnói lời xin lỗi cho ai\nvà ta sẽ nợ nhau một món nợ vì nhau.\nthực tại rồi sẽ là quá khứ\nthực tại buồn ngày mai sẽ vui không?\ncảm giác lòng, cứ mang máng suy tư\ntừ những lúc vô tư nhìn nhau nữa\nthực tại lòng con nhìn nhau bao lần nữa\nđã biết cách xa rồi. thì sẽ cách xa nữa không?\ncảm giác lòng…\nnay sao im lặng, và lặng im đến thế\nnay có ai quên, hay còn từ còn biệt\nnay khi xa cách, sẽ còn cách bao lâu\ncho ngày mai, đến bao giờ gặp nhau\nnay khi còn\nvà mai khi xa nhau\nchẳng còn nhau theo lời nguyện đã hứa\nmai xa còn\nvà lẽ mai sau ai đi\nchẳng còn ai, khóc cuộc đời đã cũ\nnay khi chờ, đã cũ giữa nhân gian\nnợi món ân tình, lời xin lỗi thứ tha\nmang cơn lòng\ncảm xúc lắng đắng cay\ntan tấm thân buồn, còn là những điều đã quên.\nTừ lãng quên từ lúc đã còn buồn\nXa nhau đi, cũng là lúc quên nhau rồi\nLiệu sẽ xa nhau đi\nRồi quên nhau mãi mãi\nDù đã có một mối thời gian là của nhau.\nĐừng im lặng, cho dòng đời trôi lạc\nĐã vì nhau đâu lặng thế cơn buồn\nNày khi cơn buồn nào đâu muốn thế\nNếu sự lặng, sẵn sàn lặng im\nNào đâu quá khứ có rằng mãi mãi\nNếu nhớ nhau, đâu phải chỉ riêng chuyện buồn.\nNếu cứ thế, buồn cứ lãng trôi\nNgừng cứ thế, ai đau tấm lòng này\nCảm giác lòng\nCảm giác đắng cay sao\nMang nỗi buồn chờ dến ở sau\nNếu cứ lặng ai sẽ biết\nNỗi hờn căm, đều đã qua rồi\nĐều là vô nghĩa, người biết không?\nĐừng cứ lặng im, tim tôi đau\nKhi nhắc diều từng là quá khứ\nNgười cứ lặng im, sao không hiểu cho tôi\nĐiều lặng im, tôi rằng không biểt được\nĐã mang lời thề, hóa kiếp sống\nMột nỗi bang chuyên\nMột lời nói\nVà lời xin lỗi đã nói ra.\nCảm giác lòng, ai đã một lần biết\nKí ức một lần buồn hay nhiều lần buồn\nCảm giác lòng, chờ đợi đi ai\nTìm về ai, mang trái tim che đậy\nMột khoảng buồn\nMột khoảng kí ức của nỗi đợi chờ thế gian\nNỗi đợi chờ thế gian\nTrong cỗi lòng chờ.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "CẢM GIÁC LÒNG",
+        "source_start": "2018-02-02T20:31",
+        "source_end": "2018-02-02T20:44"
+      }
     },
     {
       "id": 1588,
@@ -22426,11 +22629,18 @@
       "collection": null,
       "started_at": "2018-02-02T22:45",
       "ended_at": "2018-02-03T20:53",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32811,
+      "content": "Người đừng im lặng như thế được không?\nMang nặng lòng tôi, sống chịu cảnh này\nKhi lòng lặng im, người biết tôi thế nào\nNgười đừng như thế, lặng im mãi được không\nTôi trong nỗi buồn, cứ thế mà lặng trôi\nTôi trong nỗi buồn chỉ thế mà thôi\nCũng đủ đớn đau lòng, cũng đủ đớn đau nỗi buồn\nNgười đừng như thế, được không?\nKhi mà tôi đã sống vì người\nKhi lòng tôi có thể đớn đau vì người\nKhi mà người, đã quan trọng với tôi\nVà điều lặng im, là góc của nỗi đau lòng.\nNgười có biết, nỗi đau trong lòng tôi\nLà vì sao đến từ nỗi lặng im\nKí ức còn lưu luyến tiếc chi thêm\nChỉ là những đêm sầu sâu đêm tĩnh lặng\nĐêm cô đơn hay đêm sống với sự lặng im, của người\nXin người, đừng nhứ thế mà lặng im\nXin lòng cứ cứ thế mà cứ thế\nXin rằng người hiểu cho tôi\nXin rằng lời xin lỗi đó, xóa được lòng tôi\nNỗi buồn đến từ những điều chia phai\nDĩ vãng đến từ điều trong quá khứ\nĐã là nỗi mong chờ của quá khứ.\nĐến từ những điều, giấc mơ ngã tan\nHay cả những điều, khiến nước mắt rơi chảy\nTrái tim đớn đau vì sự lặng im của người.\nKhi lòng người lặng im\nNgười có biết tôi đớn đau vì người\nXin người đừng lặng\nVà nhìn tôi bằng đôi mắt ấy\nSao xa nhau cách biệt nữa phương trời\nGiữa cuộc đời, lắng cảm xúc về sau.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Word end 2-2-2018 20:53; catalogue end 3-2-2018 20:53",
+        "source_title": "KHI LÒNG LẶNG IM",
+        "source_start": "2018-02-02T22:45",
+        "source_end": "2018-02-02T20:53"
+      }
     },
     {
       "id": 1589,
@@ -22439,11 +22649,18 @@
       "collection": null,
       "started_at": "2018-02-03T22:10",
       "ended_at": "2018-02-03T22:23",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32811,
+      "content": "Hỏi cuộc đời, ai cho tôi niềm vui\nLấy trả tôi quá khứ\nCái quá khứ tôi đã từng có niềm vui.\nNỗi buồn trong lòng, tôi như thế\nCó khi nào trong khoảng cứ lặng im\nVà từng nỗi đắng cay cứ lặng im\nAi cũng thế, trong bước đời tôi ngã\nNay tôi buồn, mai sẽ rằng riêng tôi.\nRằng sẽ đi, sẽ qua, không bên nữa\nNay tôi buồn, mai sẽ một mình thôi.\nNay cô đơn và mai rồi cũng thế\nNhững điều gì đã vừa trôi qua\nMột cuộc đời phút choáng đã trôi xa\nNay im lặng với lòng thầm vằng vặc\nNgốc ngếch rồi nay lại ngốc ngếch thêm\nTừ trong cỗi thâm tâm hằng im vết\nMột vết đau, cho tâm trí thêm buồn,\nTrong vết thương cho lẽ một nụ cười\nAi đã mất, trong chưa còn nhớ mặt\nĐã quên rồi, đi tìm về đâu ai.\nNay tôi buồn vì một người chẳng ai\nTìm phút cuối, cô đơn trong nỗi nhớ\nNay tôi chờ vì nỗi nhớ với ai\nHay nỗi đâu những gì đã trôi qua\nSao như giấc mơ, của cuộc đời, nhỏ ấy\nMột giấc mơ vừa mới thức dậy\nGiấc mơ buồn, ôi giấc buồn.\nNếu hôm nay và sau này mãi mãi\nGiấc mơ ấy sẽ chẳng gặp lại đâu\nLàm sau quên giấc mơ đã thấm lòng\nĐã thấm đau như một điều ý nghĩa\nMột điều đã từng như thế mà thôi\nĐâu thể mà mang nhiều lần tạm biệt\nMột lần vĩnh biệt, chắc vậy mà thôi.\nLàm sao tôi, tôi hoài biết mình buồn\nMột giấc mơ, cái thay đổi đời tôi\nGiờ nay trở lại sự lặng im trước đây\nMà sự lặng im còn lặng im hơn thế nữa\nVì tôi lại buồn vì điều vô nữa lần nữa sau\nAi cũng vô tâm, chẳng nhìn trái tim tôi đau\nAi cũng chẳng muốn biết trái tim tôi vì đâu\nVà tôi cũng chẳng thể nào có thể\nMột lời xin lỗi với cuộc đời mình\nChẳng cho ai thêm một lần nói lại,\nChẳng có thể đtôi trái tim quay trở lại\nNhững đêm sầu, sẽ trở lại những đêm sầu\nĐêm lặng im, rồi cũng sẽ quen thôi\nNếu hôm nay và mãi mãi cũng quen\nSẽ sớm dần, quen lại nỗi cô đơn\nVà chính bản thân sẽ tìm lại bản thân\nMột quá khứ trong mỗi lần té ngã\nNgã rồi đứng dậy để cô đơn\nMột bước tìm đi đâu lẽ bước\nNỗi sầu mang nặng đắng cay, một nỗi buồn.\nNếu hôm nay và mãi mãi cũng vậy\nChẳng chi buồn cho giấc mơ đã mất\nChẳng chi cần ai đã nói cần ai\nVì những lời giấc mơ đâu phải thật\nNay cô đơn, vì những thứ mơ mộng\nCũng sẽ mau sớm thoát cảnh đượm buồn\nNỗi sầu của tận lòng im lặng\nĐáy lòng mang nỗi cô đơn trở về.\nĐể cõi lòng trở lại với cô đơn\nHôm nay và ngày mai mãi mãi.\nMang nỗi buồn che lắng cuộc sống đi\nĐể bình yên cho cuộc đời đơn độc.\nMang nỗi buôn đi tới cuối đường đi\nĐể bản thân không phải vì ai nữa.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "NẾU HÔM NAY VÀ MÃI MÃI",
+        "source_start": "2018-02-03T22:10",
+        "source_end": "2018-02-03T22:23"
+      }
     },
     {
       "id": 1590,
@@ -22452,11 +22669,18 @@
       "collection": null,
       "started_at": "2018-02-03T22:52",
       "ended_at": "2018-02-03T23:07",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32811,
+      "content": "Để tất cả nỗi buồn đã trôi qua, để phía sau\nNhững bước đi sẽ nào thêm, những bước nặng lòng\nVà để một người nhanh vào trong quên lãng\nMà sao, dù quên lãng, cũng chẳng thể quên nỗi buồn\nNếu cuộc đời chỉ có thể buông tay.\nVà những lời đợi chờ nào, cũng có thể dễ quên\nThì đâu còn là nỗi buồn của người, một người từng quan trọng.\nCòn đâu những đêm ta thấy vui hơn bất chợt\nNay im lặng, từng phút giây lặng trôi\nKhông phải hôm nay thôi, chắc lẽ rằng mai nữa\nVà sẽ còn mai nữa, và mai mai sau nữa,\nChắc lẽ rằng không có ngày để đêm bớt yên lặng\nThật buồn, khi nỗi cô đơn của đêm, lại trở lại.\nVà lại là những phút giây, ta hỏi bản thân là ai\nĐêm đã từng quen nỗi cô đơn như thế rồi\nMà sau nay trở lại, lại lạ lẵm khá rồi\nChẳng thể nào để nỗi buồn một bên\nSống cuộc sống của đêm người lạc lối\nCho hôm nay, thêm một lần buồn nữa\nĐể ngày mai mong quên hết chuyện đời\nChuyện đã buồn, kéo dài đến tự sâu trong lòng.\nTrong cơn say, của lòng này quên lãng\nNhững điều mà đã từng trả qua\nLà giấc mơ hay là điều giả dối\nLà nước mắt của người đã đi sau\nLà đắng cay của ngàn vết thương đau\nNếu ngày mai chẳng hai lần gặp lại,\nMột người qua xtôi như đã xa lạ\nĐâu thể nói đã từng là của nhau.\nLà quá khứ hai là thực tại đây\nVà ngày mai cũng là hai kẻ lạ\nĐi một đường nhưng hướng đến nơi đâu\nNếu cuộc đời chỉ một lần như thế.\nĐâu chi buồn, những gì đã mang đến\nĐắng cay lòng, trong nỗi khúc bơ vơ\nVì nỗi lòng đã sầu đậm bơ vơ\nTrong trái đắng của mùi đời sa ngã,\nNay thêm lần buồn nữa rồi sẽ quên\nMai thêm lần buồn nữa rồi sẽ quen\nNhững đêm sống, trong nỗi buồn vô tận\nRồi sẽ lãng quên mau, nỗi buồn của bản thân này.\nVà một ai chẳng bao giờ nhớ nữa\nNếu cuộc đời chẳng hai lần gặp mặt\nĐể ai còn nuốt tiếc với ngày xưa\nĐể biết rằng, đã tồn tại ngày xưa\nCho hi vọng, và mong muốn đợi chờ.\nNếu cuộc đời chẳng hai lần gặp lại",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "NẾU CUỘC ĐỜI CHẲNG HAI LẦN GẶP LẠI",
+        "source_start": "2018-02-03T22:52",
+        "source_end": "2018-02-03T23:07"
+      }
     },
     {
       "id": 1591,
@@ -22465,11 +22689,18 @@
       "collection": null,
       "started_at": "2018-02-06T22:08",
       "ended_at": "2018-02-06T22:17",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32811,
+      "content": "Mang quá khứ trở về\nNgười nhìn đến vết tích của ngày xưa\nMà đâu còn là thực tại\nHiện thực hôm nay, đã gọi là xa vời\nVới những nỗi buồn trong tại lòng.\nTại lòng chất chứa nhiều khổ cay\nHay vì tiết rẽ một thứ gì trong quá khứ\nĐáng buồn thay, lòng đã thay đổi\nBước đi nhanh, qua những thứ đâu còn\nĐáng buồn thay…\nMột người đã đến rồi đã đi\nChưa biết còn ai còn tình cảm\nSống với cái lòng đã đổi thay\nMà đã biết, chưa ai sa ngã\nĐến những điều, ôm lấy kí ức thời gian…\nNuốt tiết chi, ngày đã sắp tàn\nLòng đang lạnh, cho quá đời quá khứ\nLại nhìn chi, quá khứ đã trôi đi\nMột điều đã qua, là điều không quay lại\nThời gian trôi có trả lại điều gì\nVà cái dấu của niềm tin, đã chết\nĐã bật khóc, tiết nuốt, thời gian trôi\nĐã đâu còn\nGiờ đã đâu còn.\nDấu ấn niềm xưa còn đâu\nNếu còn nhớ đến nhau, sẽ không còn đâu\nĐã biết thế nào là điều đã nói\nLời hứa trăm năm sao sớm vội phai mờ\nĐâu còn gì, đâu còn là gì\nQuá khứ đã như màng dĩ vãng\nBuồn cười cho tiếc nuốt thời gian giơn\nQuá khứ đâu còn  niềm tin nữa\nĐã quên rồi, tất cả quên rồi\nCòn ai đâu, nằm mơ đến lòng ai giá lạnh\nCả dấu ấn, của quá khứ thời gian\nVà niềm tin tồn tại.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Word title ĐẶT DẤU NIỀM TIN; catalogue says ĐẶT DẤU NIỀM TÌNH",
+        "source_title": "ĐẶT DẤU NIỀM TIN",
+        "source_start": "2018-02-06T22:08",
+        "source_end": "2018-02-06T22:17"
+      }
     },
     {
       "id": 1592,
@@ -22478,11 +22709,18 @@
       "collection": null,
       "started_at": "2018-02-06T22:19",
       "ended_at": "2018-02-06T22:28",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32811,
+      "content": "Đã đi đến từ nơi đã cô đơn, đã rất buồn\nNay quay về nỗi cô đơn và cơn buồn ấy\nAi đã tồn tại trong hư ảo thật lâu\nCười thật lâu, và lãng quên nỗi cô đơn và buồn của mình,\nĐã sống và quên rằng mình là kẻ cô đơn giữa thế gian.\nNgười trở về cô đơn nữa rồi\nĐâu còn vui, với cuộc sống hư vô giả tạo.\nNay cô đơn, sao mà lạ lẫm như vậy\nNỗi buồn dài, mang cả một niềm tin đã mất\nThất vọng thật đắng cay, đau lòng cả quá khứ, đã mất\nHay đau lòng vì thực tại, hư ảo đã trôi qua\nNhanh như cơn gió, thổi qua, chiếc lá rụng rơi, nỗi buồn\nThật đắng cay, thật đớn đau, cho lòng này yếu ớt\nSống qua ngày, tìm đến những thứ niềm vui nhỏ nhoi\nĐể sống qua ngày trong cơn cô đơn tẻ nhạt\nRồi cũng quên nỗi cô đơn, nỗi buồn của bản thân\nĐể sống cuộc đời, ngốc ngếch thế mà vui.\nNgười trở về, với cô đơn hôm nay lại cô đơn hơn rồi\nKhi biết cuộc sống đâu lúc nào cũng là giấc mơ\nNiềm tin đã mất, lòng đã vụt tan, cả những giọt nước mắt\nÔi sao đáng buồn, người nhìn về đâu cho quá khứ\nÔi sao đáng buồn, người vẫn chưa quên quá khứ\nNgười, trở về với cô đơn.\nTrở về đi, với nỗi cô đơn, nỗi buồn của mình\nNgười nhìn lại đi, cuộc sống này có ai sống vì mình\nNgười khóc nữa sao cho những nỗi đắng cay ấy\nĐã rất thất vọng nên buồn rất nhiều, phải không?\nTrái tim đang đau cho một niềm tin đã mất\nTrái tim đang khóc, nuốt tiếc cả thối đời\nĐể cô đơn hôm nay, là hi vọng ngày mai\nSống cuộc sống, độc thân dù cô đơn dù buồn thê snào.\nNgười trở về với cô đơn bản thân\nVì nỗi cô đơn, nỗi buồn mới là cuộc sống của người\nĐâu có chi, đau buồn những đêm đơn độc\nNhìn về bầu trời đêm, lẽ nhạt và lạnh lẽo.\nĐâu có chi, những cơn gió thoát lạnh\nĐã vương vấn nỗi đượm sầu mưa rơi, ước lạnh con tim\nNgười trở về với cô đơn.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "NGƯỜI TRỞ VỀ CÔ ĐƠN",
+        "source_start": "2018-02-06T22:19",
+        "source_end": "2018-02-06T22:28"
+      }
     },
     {
       "id": 1593,
@@ -22508,11 +22746,18 @@
       "collection": null,
       "started_at": "2018-02-07T22:23",
       "ended_at": "2018-02-07T22:37",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Người mang tôi đi đến nơi từng là quá khứ\nKỉ niệm đã lụi mờ và cả kí ức\nRồi cũng sẽ qua thôi, tất những nỗi đau ấy\nNhững nỗi đau, cho tôi im lặng, một chút nào\nĐể tôi có thể biết mình im lặng thật lâu\nGiữa cuộc đời, đắng cay và đau khổ\nRồi cũng sẽ qua thôi, muôn đời nào im lặng\nĐó là quá khứ, của cuộc đời lặng im\nGiữa nỗi buồn, giữa tiếng lòng lặng im\nNgười có sống, trong đêm của kẻ buồn\nMà biết kẻ buồn, đau khổ như thế nào.\nNỗi đau chờ với nỗi phải nhìn\nCảnh đau lòng, ai bước đi với ai\nRồi cũng sẽ qua thôi, nỗi buồn lòng im lặng\nCả cuộc đời, của sự đơn độc, của người buồn\nGiữa cuộc đời, im lặng, của những điều đã sai\nTôi bước đi, tìm đến nỗi buồn mình\nĐâu ai nữa, tìm về kí ức xưa\nBật khóc vì, muôn điều đã tiếc rẽ\nĐâu còn là, quá khứ của nhau, đâu còn nữa.\nNỗi buồn chờ, một ai đã biết đến lòng tôi\nSẽ sẻ chia, một phần nào, buồn của tôi\nĐã khi nào tôi khát vọng có một người\nĐể lòng mình, thoát cảnh, kiếp người cô đơn.\nĐâu còn gì, cho kẻ muốn tôi đơn độc\nKẻ cô đơn, giữa nước mắt, của lòng mình\nThôi bước đi nhanh, tìm về, nhìn về giấc mơ dĩ vãng.\nRồi sẽ qua thôi, không còn gì lãng vãng\nCả cuộc đời, kí ức mãi buồn thế đi.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "RỒI CŨNG SẼ QUA",
+        "source_start": "2018-02-07T22:23",
+        "source_end": "2018-02-07T22:37"
+      }
     },
     {
       "id": 1595,
@@ -22521,11 +22766,18 @@
       "collection": null,
       "started_at": "2018-02-07T22:42",
       "ended_at": "2018-02-07T22:52",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Giữa cuộc đời, ai đi và ai trở lại\nAi cô độc cùng tôi bước đi xa\nGiữa cuộc đời cô độc, tôi sợ người bỏ tôi đi xa\nĐể lại tôi đây, với chính mình, cuộc sống của kẻ buồn\nGiữa cuộc đời cô độc của tôi, tôi là một con người\nTrong sự cô độc, đáng thương, cần người bên cạnh.\nTô sợ người, sẽ bỏ tôi khi đang bên tôi\nĐể lại đây muôn vạn đắng cay lòng\nBỏ tôi lại, như một điều vô nghĩa\nChẳng còn biết, tôi đã vì ai, sống vì ai\nNgười có sẽ, bỏ tôi như thế không?\nKhi lòng ngườ, tôi không biết, người có cần tôi không\nKhi tôi đi, cứ bước đến những điều vô tưởng\nĐể đâu còn biết, sống cuộc đời đã say\nVào cơn say của giấc mộng quá dài\nĐâu còn ai, thấu tình buồn, tình người đơn độc\nĐâu thấu cho ai, cho người lại, kẻ buồn là tôi.\nKhi tôi sống giữa cuộc đời đơn độc\nNgươời tìm về đâu, đâu ai phải đợi mong\nĐâu ai phải đợi chờ những ước mong của mình\nKhi tôi buồn, tôi chỉ cần người thôi\nDù thế nào, xa cách có thể nào, khiến tôi buồn\nChỉ là khi, tôi biết người muốn quên tôi đi\nGiữa thế gian, ồn ào như thế\nTiếc rẽ lòng, người đã đi đâu\nDẫu tôi tìm, khóc tìm lại được.\nTôi xin người, đừng như thế, đừng bỏ tôi đi\nTôi vô tình, đã sống với kiếp này\nĐã đắng cay, mang lòng nặng trĩu lòng\nĐã vì ai, sống trong lòng đã ngã\nTôi đâu còn, tôi nữa, tôi ngày xưa.\nGiữa cuộc đời, đơn đâu, chỉ mình tôi.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "GIỮA ĐỜI CÔ ĐỘC",
+        "source_start": "2018-02-07T22:42",
+        "source_end": "2018-02-07T22:52"
+      }
     },
     {
       "id": 1596,
@@ -22534,11 +22786,18 @@
       "collection": null,
       "started_at": "2018-02-08T22:14",
       "ended_at": "2018-02-08T22:30",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "tr\nthế gian tôi khóc, vì ngưởi bỏ tôi\nthế gian có ai, khóc vì tôi không?\nthế gian tôi buồn, ai đi trước những điều đau khổ\nchắc rằng đã rất đau khổ vì điều đã qua\nđiều làm tôi nhớ, cũng là điều đã qua\ncó còn ai nhắc để tôi buồn\nthân lặng im, đi về đường cũ ấy\nmà lỡ buồn, thêm lần nữa, đêm nay\nTôi đợi người, một ngày, quay về với tôi\nXin người đừng đi, để tôi thêm buồn.\nNếu cuộc đời, là những đớn đau lòng\nThì còn ai trong mong người đã khóc\nNếu còn chờ trong giây phút tại lòng\nĐã còn mơ tưởng giấc mơ đã xa\nNếu khi nào, tôi lặng bước đi xa\nNgười có sẽ lặng lẽ bước đến tôi\nNắm lấy bàn tay tôi, để tôi quay về.\nVà lau đi những dòng lệ chảy, trên đường tôi qua.\nNhững nỗi buồn và những điều đã qua\nCó còn không là kí ức của người\nVà đó, là vết thương của tôi.\nĐã vì đâu và rời xa quá khứ rời xa tất cả\nAi cũng mong chờ về điều thật sự tồn tại\nMột trái tim thắp lên một ngọn lửa\nNgọn lửa ấy, đã tắt trong tôi, từ bao giờ.\nAi đã từng mang kí ức để đến bên tôi\nTôi vẫn nhớ, vẫn chờ và vẫn đợi\nĐi xa rồi, xa mãi, một nụ cười và tôi.\nTưởng! một cuộc đời của tôi\nLà một giấc mơ của cuôc đời giá lạnh\nTưởng! một người cô độc nhất thế gian\nĐang ở đây, bên cạnh tôi, trong tim tôi này\nMột cuộc đời đáng buồn làm sao\nChỉ nơi có những lúc một mình\nVà tưởng rằng mình đã không cô đơn\nNay phải buồn, trong lần đơn độc ấy.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "TƯỞNG",
+        "source_start": "2018-02-08T22:14",
+        "source_end": "2018-02-08T22:30"
+      }
     },
     {
       "id": 1597,
@@ -22547,11 +22806,18 @@
       "collection": "người đến sau",
       "started_at": "2018-02-09T22:44",
       "ended_at": "2018-02-09T23:24",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Đã đến trước, nên chẳng đến ta\nTa đến sau, nên phía sau chờ đợi\nNgười đến ta đã đến và đã thế\nNgười đến sau ta, còn thế vào đây\n\nĐến trước, đến sau, buồn đau là kẻ hiện tại là tôi\nĐâu nữa còn đi, bước đến  nơi vướng sầu\nĐến trước, đến sau, đâu còn là n ơi cho kẻ hiện tại cho tôi\nLà tôi đó, là quá khứ của tôi, và tôi.\nVà chính bản thân người, bản thân tôi đừng nói ai đã\nBật khóc vì những điều đã đến từ đâu\nXa từ đâu, đâu phải ai đã buồn cay đắng\nĐến trước, đến sau, người đau là kẻ là tôi\nHay chính bản thân người cho tôi kẻ đến sau\nDù tôi là kẻ đến trước, thế rồi vẫn đau\nDo sao cuộc đời, bất công với kẻ như tôi.\nNỗi lòng nào, chất chứa cho người buồn\nAi cũng đã từng đâu bước đượm sầu này\nĐâu cũng còn ai, nói đến lời đã nói\nKẻ phía sau là tôi nên đau khổ thé rồi\nĐâu còn lời nào cho bước tiến rời xa\nNơi kẻ đau là kẻ đã sai rồi\nNên đâu còn, gì nữa, nói cho nhau.\nĐừng đi xa, hãy vẫn còn cach xa\nDù đến trước, đến sao vẫn vậy hoài đau\nĐâu còn gì, đâu còn gì nữa\nĐau thân này, khóc đượm đắng cay lòng",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "ĐẾN TRƯỚC ĐẾN SAU",
+        "source_start": "2018-02-09T22:44",
+        "source_end": "2018-02-09T23:24"
+      }
     },
     {
       "id": 1598,
@@ -22560,11 +22826,18 @@
       "collection": null,
       "started_at": "2018-02-10T22:35",
       "ended_at": "2018-02-10T22:46",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Đến trước, đến sau, buồn đau là kẻ hiện tại là tôi\nAi biết tôi buồn khi đi đã khóc\nChỉ nhìn đã khóc, điều gì đớn đau\nNgười sẽ hiểu tôi, nghe tôi lần này không\nKhi mà tôi, đến sau, cuộc đời người\nTôi đã là ai, trong lòng người đây\nHay đã vô nghĩa bước vào đời người đây\nHay đến sau, nên rằng vô nghĩa\nĐiều đã làm tôi, nhưng một nghĩa vẹn đời.\nĐời người như hoa tàn\nNgười sẽ vì sao nói đến lời kết thúc\nĐã còn đâu, buồn nữa lòng tôi, khóc nữa mà thôi\nĐời người như cách hoa tàn\nSẽ còn đâu, một cứ đã xa vời với những điều đã nói\nVới những điều đã nói, là điều làm tôi khóc\nNgười sẽ chịu được những cơn đau từ trái tim\nKhi mà lòng này, đã nói lời từ đâu\nTôi, là kẻ đến sau, là người chịu đau\nCho những lần người nói tôi đến sau.\nSao người không cho tôi một lần như thế\nTại sao cứ phải đến sau tôi thế lại buồn\nHay ích kỉ, cho lòng mình cứ khóc đây\nRồi mỗi đêm, thêm những chuyến muôn sàu\nDù nhìn đâu, vẫn là nỗi đau\nCho trái tim bật nhói đau thật đau\nĐến bao giờ, tôi mới trong lòng người\nKhông còn là kẻ đến sau?\nĐến bao giờ, lòng người hứa bên tôi\nLời người hứa, đã vì điều gì nữa\nƯớc một điều, trong kí ức quá mong manh\nĐiều mong manh thật sự, tan vở cả cỗi lòng.\nĐời người, như chiếc lá tàn\nChiếc lá rơi, nơi đâu mặc gió thổi\nLời nói dau lòng, dành cho kẻ phía sau.\nKẻ phía sau, là lòng tôi đau lắm\nNgười sẽ biết, sẽ còn nói nữa chăng\n\n\n\n\nKhi người biết, tôi nhận ra\nTôi chỉ là một người, một người đến sau\nVà những điều đã trải qua giữa tôi và người\nSẽ vô nghĩa thế thôi, chẳng là gì\nĐâu còn gì, cho quá khứ của những điều bên nhau\nHay cả những lời nói?\nSao người không thể nói, một lần, người cần tôi.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "Ộ ĐỜI NGƯỜI NHƯ CÁNH HOA TÀN",
+        "source_start": "2018-02-10T22:35",
+        "source_end": "2018-02-10T22:46"
+      }
     },
     {
       "id": 1599,
@@ -22573,11 +22846,18 @@
       "collection": "người đến sau",
       "started_at": "2018-02-10T23:04",
       "ended_at": "2018-02-10T23:12",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Tôi sẽ làm gì, khi mình đã biết,…\nBản thân…\nLà kẻ đến sao?\nTôi sẽ làm gì, khi biết, bản thân này\nNgười không cần đến, một người đến sau.\nVào lòng tôi này, sẽ có phải rất đơn đau\nKhi nhận ra sự thật\nRằng là, chính bản thân tôi là ai\nSao lạc lối như thế, chỉ là như thế.\nĐâu còn gì, cho những điều đã qua.\nGiọt nước ấy, mang vị mặn của tôi\nKhi đã đau khổ, chỉ vì những đớn đau lòng\nĐâu còn ai thấy, một điều gì đã nhớ\nĐiều nhớ hôm nay, rằng là hôm nay tôi đau khổ\nKhi bản thân, đến sau mất rồi\nSao người không thể một lần vì nói\nNói một lời, người hãy cần tôi, bên cạnh tôi\nSao là tất cả, của những nỗi đau lòng\nNỗi đau của bản thân, và nỗi đau chính mình\nĐã đắng cay như thế, còn gọi là gì\nSao nước mắt, mang đắng vào lòng\nChỉ là những điều đau khổ\nĐã tồn tại, điều khổ đau\nĐã vì sao, đâu hỏi còn ai, khóc cho ai\nNgười có thể một lần, nói bao lời nói bên tôi\nNhư tôi đã là ai đó đã trong người.\nĐược không?",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "AI LÀ KẺ ĐẾN SAU?",
+        "source_start": "2018-02-10T23:04",
+        "source_end": "2018-02-10T23:12"
+      }
     },
     {
       "id": 1600,
@@ -22616,11 +22896,18 @@
       "collection": null,
       "started_at": "2018-02-12T18:40",
       "ended_at": "2018-02-12T18:55",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "tôi là người đến trễ\ntôi là kẻ thất bại\ntôi thật là ngu ngốc\ntôi muốn người nhìn thấy tôi\nkhi mỉm cười!\nvà chỉ bản thân tôi thấy tôi\nkhi khóc!\nlòng tôi nói\nmột tên khờ nói mình khổ đau\nkhi vì ai đã nói lời đau\nchỉ vì buồn nên đã đắng cay\nmột trái tim hóa ra đã hết\nkhông cảm xúc, cho người đến sau.\nlòng tôi nói\nkhi tôi buồn, nước mắt tôi rơi\nnhững giọt nước mắt đã cay đắng\ntôi lo lắng, điều gì ở tương lai\ntôi vẫn buồn điều trong quá khứ.\nlòng tôi nói,\nĐã lo lắng nhiều lắm rồi\nsao không nghĩ ngơi?\nbuồn cũng nhiều lắm rồi\nsao cứ mãi giữ trong lòng.\nbuồn, cũng đã buồn rồi\nngười đến sau tiếp tục là người đến sau\nnói lời gì để không đau\nphải làm gì để vui hơn\nlòng tôi nói, khi người bỏ tôi\ncũng là lúc, người đã chán tôi\nnên lời nói, dù là bao nhiêu\ncũng không đủ cho những đêm lạnh.\ntôi là người đến sau\ntôi là kẻ thất bại\nlòng tôi nói\ntôi là người đến trễ\ntôi là kẻ thất bại\ntôi thật là ngu ngốc.\nlòng tôi nói sao cứ ngu ngốc mãi\nai cũng bỏ tôi mà đi\nđâu bên tôi mãi mãi làm gì\nnên tiếc chi, những lời đau khổ\ncứ nhớ hoài, kí ức đã qua\nlòng tôi nói\ncớ chi nhớ hoài những kí ức đã qua.\nđiều đau khổ vẫn tồn tại\nchưa bao giờ biến mất\nvà lời nói đã nói ra\nthời gian trôi qua, nó cũng không mất.\nvà ai nói, hãy nói tôi nghe\ntôi đã vì điều gì tồn tại\nai sẽ buồn một người như tôi\ntôi thật là ngu ngốc.\nlòng tôi nói sao cứ ngu ngốc mãi\nai cũng bỏ tôi mà đi\nđâu bên tôi mãi mãi làm gì\nnên tiếc chi, những lời đau khổ\ncứ nhớ hoài, kí ức đã qua\nlòng tôi nói\ncớ chi nhớ hoài những kí ức đã qua.\nđiều đau khổ vẫn tồn tại\nchưa bao giờ biến mất\nvà lời nói đã nói ra\nthời gian trôi qua, nó cũng không mất.\nvà ai nói, hãy nói tôi nghe\ntôi đã vì điều gì tồn tại\nai sẽ buồn một đứa như tôi\nđiều tôi cần thật sự là gì?\nlòng tôi nói,\nthật sự đừng nghĩ đến\nđiều tôi cần chẳng thể có được đâu\nthế gian này rộng lớn\ncuộc đời dài bao nhiêu\nhỏi ai sống được bao nhiêu?\nlòng tôi nói\nngày tôi ra đi cũng là ngày mọi người quên tôi\ntôi thật nhỏ bé và vô nghĩa biết chừng nào\nai sẽ cần, một người như tôi\nlòng tôi nói\nbản thân tôi hãy cần đến tôi\nsống cho qua, kiếp người tẻ nhạt,",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Source year mistyped as 108; time 18:40 and end 18:55 match",
+        "source_title": "see-specified-source-paragraph",
+        "source_start": "see-source",
+        "source_end": "see-source"
+      }
     },
     {
       "id": 1603,
@@ -22629,11 +22916,18 @@
       "collection": null,
       "started_at": "2018-02-13T23:27",
       "ended_at": "2018-02-13T23:58",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Một lời nào, đã khiến ta cách xa\nAi có thể mang chúng ta trở lại\nTháng năm buồn người có sẽ đi tiếp\nLời nói có ai, mang nỗi buồn tan biến\nĐể ta có thể thêm một lần là của nhau\nChúng ta im lặng rồi đánh mất nhau mãi\nAi sẽ hối tiếc cho trái tim đã tan vở đây\nAi sẽ nhìn vào cái thực tại này?\nTháng năm bên nhau, đâu còn là gì nữa\nLời đã nói ra đủ để ta cách xa nhau rồi\nĐâu ai hối tiếc cho cuộc đời ta tan vỡ\nChẳng ai buồn, cho chính buồn của hai ta.\nhai chỉ bản thân tôi ngu ngốc mà buồnt hôi\nNgười có đi, trong dòng lệ chảy\nĐã đâu còn tháng năm ta bên nhau\nNgười đang vui, hay người đang khổ đau\nSao không nói, để tôi bên cạnh người\nQuay trở về thời gian ta đã bên nhau.\nNỗi buồn trong lòng khóc nhớ rồi đau\nChỉ vì điều đã, qua rồi dĩ vãng\nĐiều tôi buồn, tôi khóc là vì ai\nNỗi đắng cay, trong lòng ứ lệ\nAi sẽ buồn cho kẻ như tôi\nKhi tháng năm, hạnh phúc đã qua rồi\nTôi một mình ngồi khóc nhớ ngày xưa\nAi đã bên tôi, mà để giờ đơn đôc\nKhóc cho cuộc đời mang nỗi tình bơ vơ,\nĐã tan vỡ chỉ vì những niềm đau\nVì lời nói của  ai trong quá khứ\nSao không tìm về kí ức của ngày xưa.\nMà dù tìm về, người có quay về với tôi\nKhi cuộc đời, đang trong nỗi đau khổ\nNgười đi đâu, tôi đâu nhận ra nữa\nĐã thế rồi, buồn cuối đến cuối đời này\nĐâu còn nữa tháng năm ta bên nhau\nGiờ lời nói cũng là lời từ beiẹt\nSự gợi nhớ cũng chỉ là đớn đau\nChỉ là đớn đau cho quá khứ khui tàn\nMà cuộc đời, đặt ở trái tim",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Start 13-2-2018 23:27 has no date after time; end 23:58 same day",
+        "source_title": "see-specified-source-paragraph",
+        "source_start": "see-source",
+        "source_end": "see-source"
+      }
     },
     {
       "id": 1604,
@@ -22642,11 +22936,18 @@
       "collection": null,
       "started_at": "2018-02-14T21:18",
       "ended_at": "2018-02-14T21:27",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Đường ai bước đến tới nơi tới nỗi buồn\nNơi bên nhau là nơi nhiều kỉ niệm\nTháng năm chờ cùng tháng năm bên nhau\nAi cho hỏi, đã vì sao, tại sao\nChúng ta đi tới nơi nào mà lạt mất\nKhông còn gì, cười những lúc vu vơ\nĐường đã dài, nay lại phải cô đơn\nĐã sống từ những cơn mưa buồn thật sự.\nĐã từ lâu, người đâu còn cần tôi\nNhững lời người nói, đều dối lừa gạc tôi\nTất cả chỉ là, suy nghĩ của kẻ dại khờ\nCứ tin hoài, vào cái lí quá xa\nĐiều giả dối, tồn tại từ giấc mơ buồn\nHay giấc mơ của người cứ chờ đợi\nSao đợi hoài tháng buồn của cô đơn.\nNơi ta đi tới càng làm tôi đau hơn\nVì cảm thấy mình lạc lỗi vô cùng\nNơi ta đi tới là nơi tôi bị bỏ rơi\nKhi vì người, đã vì những điều gì đó\nMà lãng quên tôi, sống cuộc đời, tẻ nhạt thế\nĐời tôi buồn vì những điều đã qua\nTôi không vui cho từng giây tôi sống\nNơi tôi buồn người có ở bên tôi?\nNơi đớn đau, cho nước mắt òa chảy\nTiếng khóc lòng trong nỗi lòng cô đơn\nNgười sẽ cùng tôi sống cuộc đời cô đơn không\nLời nói ngu ngốc cho người đã bị bỏ đi\nĐừng nói làm chi cho thêm ngàn đớn khổ\nĐắng cay cuộc đời, nói tiếng than chính mình\nĐời của buồn nay là ai, vì ai\nSống với cuộc đời cách khổ chính bản thân",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Source time [21:!8] malformed; catalogue start 21:18, end 21:27",
+        "source_title": "see-specified-source-paragraph",
+        "source_start": "see-source",
+        "source_end": "see-source"
+      }
     },
     {
       "id": 1605,
@@ -22655,11 +22956,18 @@
       "collection": null,
       "started_at": "2018-02-14T21:29",
       "ended_at": null,
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Nếu như tôi, cách xa cuộc đời\nGiữa nỗi chờ và nỗi cô đơn\nSống đi tiếp đường đời dài quá\nNếu tôi còn người ở lại đây\nSống đi tiếp, cuộc đời ngắn quá.\nĐâu còn gì cho tháng ngày qua\nMột nỗi đợi chờ, trong khiếp sống, chờ ai đi\nChờ ai lại rồi để ai một mình\nNếu tôi thay đổi, người có sẽ thay đổi vì tôi\nNgười sẽ một lần, sống cho kiếp người tâm tối\nNgười nhìn tôi đi, sống cuộc đời tĩnh lặng tâm tối\nĐã khi buồn, mà từ bỏ cuộc đời.\nTình buồn này, đếm từng vì sao trên bầu trời\nĐêm nay có lẽ, sẽ một mình tôi thôi\nVà nơi nào đó, người có ngắm nhìn chúng\nNgắm nhìn chúng, người có nhớ tôi không\nTình buồn này, tôi không nhớ đến người\nVì thời gian, tôi mong sao quên lãng\nĐược bóng người trong kí ức của tôi.\nNgười buồn không khi tôi muốn quên người\nSống cuộc đời ích kỉ không đớn đau.\nNếu ngày mai, tôi rằng thay đổi\nThì cuộc đời này, sống tiếp với thời gian, ai đã đợi\nĐời tình buồn, muốn khóc và muốn đi\nTìm về hồi ức xa đi rất lâu rồi\nĐâu còn gì, cho nước mắt chảy rơi\nĐâu cần đau khổ, vì cuộc đời quá đỗi vô vị\nĐời tình này, người hãy sống vui đi\nTình buồn này, để tôi khổ được rồi\nKhi tôi quên, chắc rằng không đau nữa\nTình đời buồn, cô đơn, lạc lối thế\nĐâu mong chờ, tình đến lời của ai.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Catalogue end missing; Word body runs to [21:35] 14-2-2018",
+        "source_title": "see-specified-source-paragraph",
+        "source_start": "see-source",
+        "source_end": "see-source"
+      }
     },
     {
       "id": 1606,
@@ -22668,11 +22976,18 @@
       "collection": null,
       "started_at": "2018-02-15T21:35",
       "ended_at": "2018-02-15T23:41",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Nơi ánh nắng của lòng tôi\nGió se lạnh, những đợt gió xuân về\nNào ai nhớ đến ngày người trở về\nCảm xúc tôi, vui mừng dường như không thể.\nNào ai nhớ, đến hình bóng ấy\nMột con người, vẹn nghĩa đôi chung\nĐôi tay nắm, chặc hoàng hôn buổi hạ\nĐể u sầu, của nắng dưới ngàn sầu thương\nVà người còn nhớ không\nMột con người sống ngày đêm trong tối\nMang giọt sầu lệ chứa chan những giấc mơ sầu\nLà giấc mơ của quá khứ đượm sầu\nĐâu ai nhớ buồn vui của người\nVà giấc mơ của ngày lần trở lại\nNhớ những điều mà người ấy nói ra\nGiũa phương trời cao, đã buồn đau thế nào\nAi còn nhớ đến con người ấy không\nNgồi một mình mà buồn vì úa khứ\nSống trong đêm của đời lặng lẽ\nHay những lời nói cô độc đã nói ra\nAi đã bỏ lỡ cả cuộc đời phía trước\nChỉ mong nhớ cho úa khứ đã xa\nĐã quá buồn khổ cay đắng ấy\nNhững giấc mơ tìm về quá khứ.\nGiữa phương trời cao bao la rộng lớn\nCó những nỗi buồn tìm đến thế gian\nAi đã tìm đến nhau những nỗi đợi chờ\nĐợi chờ nhiều, rồi cũng sẽ uên thôi\nThế gian là chuỗi ngày đơn độc\nMột con người sống giữa nhân gian",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "GIỮA PHƯƠNG TRỜI CAO",
+        "source_start": "2018-02-15T21:35",
+        "source_end": "2018-02-15T23:41"
+      }
     },
     {
       "id": 1607,
@@ -22681,11 +22996,18 @@
       "collection": null,
       "started_at": "2018-02-17T13:38",
       "ended_at": "2018-02-17T13:44",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Sống đi tiếp, tìm về lòng ai\nNhớ khi ai, bên nhau là tất cả\nTôi và cậu, bên nhau ngày hôm nay\nLà ngày mai, xin đừng rời cách biệt\nKhi đã muôn trùng trùng xa cách biệt\nNhững lời nói của ngày đã xa\nVà khi còn là con đườn trở lại\nTa bên nhau, đi đến cuối đường này.\nVà nhìn nhau cho lòng im lặng\nKhông khóc chi hoài, với nỗi nhớ nhung\nNỗi nhớ nhung cho ngày buồn trở lại.\nTình mình sẽ mãi thế, vĩnh cửu một cỗi lòng\nNếu như vẫn còn tin nhau, như ngày hôm nay\nVà tôi này, và cậu này\nSống tiếp cuộc đời trở về ngày hôm sau\nSẽ không nói lời tiếc chi cả cuộc đời\nĐể sống, buồn vui số phận\nĐể tìm nụ cười, với chính bản thân\nVà cậu ơi, đừng nói ai đi tiếp cùng ai\nKhi ai ta, đã đi chung nhau lối này\nCậu có biết, tôi có thể sống vì cậu\nGiữa thế gian, giữa đơn độc của mình\nKhi ta bên nhau, đã gọi là tất cả\nKhi tất cả giữa dấu lặng im\nĐâu còn gì, cho những điều tĩnh lặng\nCậu và tôi, đôi lần nói thêm nữa\nNỗi đợi chờ, của cả sự cô đơn.\nMuôn lòng vĩnh cửu. người hãy vì tôi một lần\nKhông đi xa, không vì ai cô đơn\nSống tiếp cỗi lòng sa ngã bản thân này",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Source starts 14:38 rather than catalogue 13:38; ends 13:44",
+        "source_title": "see-specified-source-paragraph",
+        "source_start": "see-source",
+        "source_end": "see-source"
+      }
     },
     {
       "id": 1608,
@@ -22694,11 +23016,18 @@
       "collection": null,
       "started_at": "2018-02-17T14:51",
       "ended_at": "2018-02-17T14:56",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Giấc mơ nào in đậm kí ức hai ta\nSẽ không xa, lời nào ai đã nói ra\nĐã vì chờ, đã khóc vì đau\nĐã hỏi vì sao, cho lòng ứ lệ\nNay đi rồi, đến tận bao lâu.\nNày người ơi, nước mắt nào chảy rơi cho hai ta\nKhi đi xa, là cả lòng ứ đọng\nCỗi lòng đợi mong, nỗi đợi chờ\nTìm giấc mơ nào cho hai ta\nĐã khóc vì điều đã qua.\nRồi ta đợi chờ\nCũng đột nhiên tỉnh giấc\nGiấc mơ của ai, thấm thuần kí ức\nNỗi cô đơn, in vết mong chờ\nĐã cô đơn, tìm giấc mơ đợi mong\nNếu khi xa, là đường kí ức,\nĐã đâu gì\nNay đâu còn, là kí ức hôm qua, phải không người\nTìm giấc mơ vee\nGiấc mơ đôi ta bên nhau\nNhững điều cỗi lòng ứ động\nNỗi đợi chò, nay đã cô đơn\nSống vì đâu, cho qua khiếp này\nNếu người còn, nhớ đến tôi\nSống tiếp cho lòng, đi xa quá khứ này, đit tiếp thôi\nSẽ đi thôi, đâu còn là kí ức\nNỗi đợi chờ, dĩ vãng\nThời gian gian\nTìm giấc mơ về.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "GIẤC TÌM GIẤC MƠ VỀ",
+        "source_start": "2018-02-17T14:51",
+        "source_end": "2018-02-17T14:56"
+      }
     },
     {
       "id": 1609,
@@ -22707,11 +23036,18 @@
       "collection": null,
       "started_at": "2018-02-19T22:35",
       "ended_at": "2018-02-19T22:45",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "đã từng thôi, tất cả đã từng thôi\nngười có bao giờ nhớ đến không\nkí ức mà ta, là của nhau?\nkhi tôi nói những lời buồn\nmưa có trôi đi nỗi buồn ấy\nkhi ai chờ, cách biệt quá xa\nrồi sẽ còn gì, cho hai ta là một\nđã từng là, hồi kí ức dài\nhay bên nhau lâu quá rồi tĩnh lặng\nngười nói người cần tôi\nvậy mà người lại bỏ tôi khi mà tôi duy nhất\ntất cả có phải là thật\nngười đã, đi xa quá rồi.\nđã từng thôi, tất cả đã từng thôi\nngười đã, đi xa quá rồi.\nkhi níu bước, nỗi buồn tận lòng\nnhìn về nơi xa, thấy khóc trong lòng nhiều hơn\nngười sẽ bên tôi, thêm một lần nữa nhé\nkhông ai chờ, nói điều ai cô đơn\nhay mong chờ, cách bước xa hơn\nđiều tồn tại, đã từng trong, quá khứ\nlà quá khứ của hai ta.\nmà bây giờ, chỉ có thể nói\n\"đã từng thôi\"\nai mang nụ cười che giấu nỗi buồn\ngiấu được không, cảm xúc cô đơn ấy\nkhi ai còn chờ đợi thêm ai\nkhi mong chờ tiếng khóc kẽ ru ai\nnhững đắng cay lòng\nhay những nỗi xót xa\nthật tủi lòng, như thế.\nngười có bao giờ, nói đến không\nlời người yêu thương tôi như thế\nkhi mà người từng nói không xa tôi\nlà giờ nói dối\nai tin được nữa\nchỉ có tôi thôi.\nđã từng thôi, con người trong mang tối\nđứng khóc vì, những điều đã qua.\nngười còn biết gì ở tôi\nmột con người, trong lần gặp gỡ\nđã đi theo linh hồn cự tuyệt\nvà bật khóc, vì điều đã qua\nđã từng thôi\ntất cả đã từng thôi.\nđâu có thể nói, là nhau mãi mãi\nkhi đã biết rằng, sẽ có ngày xa\nvà ngày người quên tôi\nđã qua rồi\nnhưng sao điều im lặng vẫn vướt víu\nngười sống trong nỗi lòng của thời gian\nđiều cần nói bao giờ nói ra\nlà tất cả quá khứ là giả\nđâu kêu than, điều trong quá khứ\nngười sẽ chờ\nhay sẽ đi\ntôi sẽ buòn một mình tôi khi\nbiết lời người, khinh bỉ lòng tôi\nđã tin người như thế mà thôi.\nđã từng thôi\nta sẽ nói rằng. \"đã từng thôi\".",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "ĐÃ TỪNG THÔI",
+        "source_start": "2018-02-19T22:35",
+        "source_end": "2018-02-19T22:45"
+      }
     },
     {
       "id": 1610,
@@ -22720,11 +23056,18 @@
       "collection": null,
       "started_at": "2018-02-20T22:30",
       "ended_at": "2018-02-20T23:48",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "“Hai ta nắm tay nhau\nĐến chân trời phía trươc.”\n\nNếu ngày mai, mặt trời không mộc\nNơi nỗi buồn sẽ cất đi xa\nVà tôi và cậu, đến rồi qua\nNhững điều còn chỉ trong hồi ức ấy.\n\nNếu ngày mai, mặt trời không mọc\nÁnh sáng nào, chíu sáng tim tôi\nNhìn về đâu, chân trời đã mất\nBước đi đâu, tình đã nhạt nhòa\n\nNếu ngày mai, mặt trời không mọc\nAi sưởi ấm, tình chúng ta đây\nai sôi sáng, giọt lệ đang rơi\nbởi đau lòng, tình đêm dài quá.\n\nnếu mong chờ, kí ức mong manh\nthì cứ thế, sống hoài tuyệt vọng\nhôm qua đã, đâu là thực tại\nngày mai đã, chỉ là đtôi tối.\n\nrồi người khóc, cuộc đời tội lỗi\nđếm bước chân, đường đã bao nhiêu\nnhìn cỗi lòng đớn khổ mấy nhiều\nthật đắng cay, cho nhiều nhung nhớ\n\nnỗi nhung nhớ chỉ người trong tim\nđã hóa đen, của nỗi mội phiền\ncậu và tôi  bên nhau đã lâu\nnay bõng chóc, thiếu vắng cậu rồi.\n\ncậu bỏ tôi để mặt trời không mọc\nnơi màu đen, bao phủ của không gian\nmột vùng trời đen tối nỗi buồn mênh mang\nchắc chỉ khóc, khó lòng  cảm động\n\nnơi trái tim, đã khóc vì đau\nnơi ánh mặt trời, sao ngoài không mộc\nai sẽ buồn vì kẻ như tôi\nsống giữa đời, hiu quạnh đơn buồn.\n\nnếu ngày mai người bỏ toi đi\nmặt trời không mộc giữa cuộc đời\nai đứng khóc nhìn về màn đêm ấy\ntrái tim buồn, nỗi nhớ đã là chi\n\nrồi lặng lẽ, một người bước đi\nnơi trời cao có sống được bao giờ\nnếu ngày mai mặt trời không mộc lại\ntôi và cậu, đến bao giờ tìm được nhau",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Source start 23:30 vs catalogue 22:30; heading uses MỌC instead of MỘC",
+        "source_title": "see-specified-source-paragraph",
+        "source_start": "see-source",
+        "source_end": "see-source"
+      }
     },
     {
       "id": 1611,
@@ -22733,11 +23076,18 @@
       "collection": null,
       "started_at": "2018-02-21T18:46",
       "ended_at": "2018-02-22T18:39",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Đều đã là điều gì đó, của nhau\nNgày hom qua, trong kí ức đang chờ\nĐâu thấy ai, trong ngày mong, ngày đợi,\nNgày hôm qua, tôi đi cùng người\nNơi đêm có những cơn gió lanh,\nNgười biết không, nơi bầu trời đầy sao kia\nNhư những linh hồn tìm về nhau\nKhi đã đi qua, chốn thiên đường.\nNày người ơi, người biết không\nKhi tôi nói điều rằng tôi thay đổi\nNghĩ là người, đã quan trọng với tôi\nNên xin người hãy vẫn là như thế\nTôi cần người như thế mà thôi.\nNên tôi cần, đau đớn chỉ thế thôi.\nKhi thế gian buông bỏ tôi đi\nTôi vẫn biết, rằng người vẫn cần tôi\nGiữa muôn cuộc đời trong lẽ tối\nNơi mỗi đêm, tôi và người đi trên.\nNgười sẽ còn mang kí ức mang nỗi buồn\nKhi xa tôi, những lần ta đi mãi\nĐâu còn ai, sống trong từng kí ức.\nChỉ là những hồi ức đã già.\nNgày hôm qua, toi đã nói như thế\nNên đi xa, với những nỗi muộn màn\nTìm ai qua, trong kí ức xa quài\nNhững chuyện buồn tìm đến người đi\nNếu khi quên đi là mãi mãi.\nNày người ơi, sẽ còn là tôi\nSẽ mãi còn là người\nVà khoảng thời gian ta bên nhau\nTôi mong sao là khoảng thời gian đẹp nhất hai ta\nBước đi xa dài mãi với nỗi cuộc đời này.\nSẽ vì thế, nên cách bước xa đi\nNếu vẫn còn nhớ nhau thêm nữa.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Word ends 21-2-2018 18:39, catalogue says 22-2-2018 18:39",
+        "source_title": "NGÀY HÔM QUA",
+        "source_start": "2018-02-21T18:46",
+        "source_end": "2018-02-21T18:39"
+      }
     },
     {
       "id": 1612,
@@ -22746,11 +23096,18 @@
       "collection": null,
       "started_at": "2018-02-21T22:21",
       "ended_at": "2018-02-21T22:35",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Từ những giấc mơ\nNgười đến tìm tôi\nTrong lời nói chứa từng nỗi buồn, từng nỗi đau\nĐã còn sao\nCòn nhớ rất nhiều, những nỗi buồn.\nNgười sẽ tìm lại tôi\nNgười sẽ khóc, vì tôi\nTiếng khóc nào, cất vọng từ xa\nNgười bước qua, đã còn gì quen biết\nĐôi ta xa lạ như lần đầu gặp mặt\nGiữa chốn đông người, ta vô tình, quên nhau.\nRồi đã cách xa nhau\nĐã còn đâu, như nào từ biệt.\nTiếng khóc nào, cất vọng từ xa\nLà nỗi đau nào, mang quá khứ của hai ta\nLà tôi và người\nHay là chính chúng ta, và chính người.\nĐiều gì quá khứ ấy đã hứa\nSố phận bạc, chỉ mong không xa thôi\nRồi một ngày, chúng ta đã xa rồi\nĐâu mong nhớ, gì chi quá khứ nữa\nQuá khứ của tôi\nQuá khứ của người\nGiấc mơ như đã chìm vào lãng quên\nVà những điều tồn tại\nHai ta là ai? Hai ta là gì của nhau.\nMột bước đi, cho lòng bật nỡ\nTiếng khóc lòng, chảy rỉ vào tim\nHai ta qua nhau\nHai ta như hai người xa lại\nGiữa cuộc đời, cứ đến rồi cứ đi.\nHai ta là ai? Hai ta là gì của nhau?\nLời quá khứ đã quên mất giờ\nAi minh chứng cho cuộc đời đã cũ\nKhông nhớ hoài\nCũng chẳng nhớ chi\nQuá khứ đã còn khi nào mong nhớ\nCòn khi nào, còn bao giờ.\nĐến bao giờ nước mắt sẽ hết đau\nVà nỗi đau là quá khứ\nNiềm vui chất chứ\nNhững đắng cay lòng, ta long đông, ta chờ đợi.\nTa khóc vì những đêm say của chính mình.\nCất vọng từ xa, tiếng khóc của chính mình\nGiữa đêm thanh vắng\nĐêm tĩnh lặng của cỗi lòng.\nSẽ đâu còn là sự nhơ snhau\nSẽ đâu là lời hứa nhớ nhau\nĐã đâu gì, cho đêm dài lắm mộng\nGiấc mộng tìm, người của thời gian.\nCất vọng từ xa, tiếng kêu gọi người\nNhưng người đi mất\nAi đứng khóc lại đây\nNhưng người nghe thấy\nMà đi cũng khuất rồi.\nCất vọng từ xa những đắng cay lòng\nĐã mơ tưởng, rất nhièu buồn vui\nHay chính bản thân là tất cả\nĐã mơ tưởng điều rằng không tưởng\nGiấc mơ cất gọi nơi xa.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "CẤT VỌNG TỪ XA",
+        "source_start": "2018-02-21T22:21",
+        "source_end": "2018-02-21T22:35"
+      }
     },
     {
       "id": 1613,
@@ -22759,11 +23116,18 @@
       "collection": null,
       "started_at": "2018-02-23T15:26",
       "ended_at": "2018-02-23T15:44",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Thời gian mang lời nói ngày xưa chìm vào dĩ vãng\nVà kí ức của tháng năm đợi chờ, đã là quá khứ\nKhi mà lòng tôi, đã từng sống vì người.\nĐã một thời gian rồi, ta đã đi đâu?\nNgười đi nơi của riêng bản thân người\nĐâu nhớ tôi đã từng là một nguời\nMột người mà, tôi và người đã là bên nhau.\nĐã một thời gian rồi, ta đã xa nhau\nChỉ vì tôi, ích kỉ cả cỗi lòng\nNên bây giờ, đơn độc giữa nhân gian\nSống trong đêm, đêm mai đêm mai nữa\nTìm về khoảng thời gian, sống trong mãi đợi chờ\nĐâu có được, khoảng vui buồn được nữa\nChỉ là nỗi lặng im của cảm xúc, người cô đơn.\nNgười cô đơn, sống từng giây phút, trong im lặng\nChỉ là nỗi đắng cay của những điều đã say, điều chưa tĩnh\nĐiều mà tôi, đã hứa sẽ đợi chờ\nTôi vẫn đợi, trong kiếp người trong  quá khứ.\nMong sao trở về, quá khứ những điều còn thương\nLà trở về, nơi kí ức vấn vương, tình đong đầy kỉ niệm\nSao quên đi,tháng năm đầy kỉ niệm\nLà bản thân tôi, đã đánh mất nó rồi\nĐâu còn dám, nói lời gì, mà đòi lại\nĐể cuộc đời, sống từng giây, phút, ngậm ngùi cô đơn.\nNgậm ngùi cô đơn, đâu còn niềm vui nữa\nĐã đợi chờ mãi mãi mà thế đã ngừng từ bao giờ.\nTôi muốn đi, đến nơi không ai nhận ra tôi\nĐi về nơi, không chút vướng chuyện mình\nĐi về nơi, không ai biết lòng mình\nĐã từng mang lời dối trá ngày xưa.\nLời đối trá ngày xưa tôi mang mãi\nNhững điều khiến tôi đau khổ\nNhững điều khiến tôi phải khóc\nChỉ là những điều ích kỉ của của cuộc đời, của tôi\nĐâu im lặng như thế trong màng tối\nMàng đêm mang, kí ức, u tối cả cuộc đời\nĐợi chờ, mãi mãi, người sẽ không đợi chờ tôi nữa\nVì bản thân đã ích kỉ, xóa đi tất cả quá khứ rồi\nĐợi chờ mãi mãi, tôi không thể nào có thể đợi chờ người nữa\nVì bản thân đã ích kỉ, xóa đi tất cả, quá khứ rôi\nVà tất cả đã xóa đi, ai mang lòng tôi khóc trong im lặng\nĐể nỗi lặng im tìm sâu trong dĩ vãng\nĐể nỗi đắng cay, tìm về màng đêm, đã vãng tàn từ nơi xa.\nTừ nơi xa, dù tôi thấy người\nNhưng vẫn lặng im, đôi ta đã xa lạ\nĐi nhau đâu, là hai người xa lạ\nĐâu thể nào, nói thêm lời nào, cho người thêm cô đơn\nNói thêm lời nào cho oán ghét nhau thêm\nThôi thì cứ để, quá khứ hãy ngủ yên\nĐó là quá khứ, vui buồn của hai ta\nHãy để nó trong một góc kí ức của đời mình\nNhưng người có thể quên, nghười có thể quên tôi đi\nVì bản thân tôi, đã tự xóa người khỏi cuộc đời, ngu ngốc.\nVà nếu dù bây giờ tôi muốn quay trở lại\nThì làm sao, tôi, có thể không tự trách thân mình\nĐã từng lâu, lời hứa đợi chờ, đã mất từ lâu.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "ĐỢI CHỜ MÃI MÃI",
+        "source_start": "2018-02-23T15:26",
+        "source_end": "2018-02-23T15:44"
+      }
     },
     {
       "id": 1614,
@@ -22772,11 +23136,18 @@
       "collection": null,
       "started_at": "2018-02-23T21:50",
       "ended_at": "2018-02-23T22:05",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Đến khi nào, mong nhớ rồi cũng xa lạ\nVà khi còn là những điều quan trọng,\nngười đã không để tôi ở lại.\nNgười sống về đêm, từ bao giờ\nSao không tìm đến, người như tôi\nTrong đêm người còn thức, tĩnh lặng cỗi tâm lòng\nNhư chẳng muốn nhớ, ai bước rồi đã qua.\nKhi còn buồn, mong nhớ rồi cũng đếm lúc xa\nVà hôm nay, là tôi và cậu, một lần cách biệt\nSẽ còn không, những chuyện buồn khiến lòng tha thiết\nCả cỗi quá khứ, mong nhớ, đã về đâu.\nĐã còn đâu, những đêm người tìm tôi\nTrong những đêm, mà đời tôi tối tâm nhất/\nTôi muốn tìm, sự thật sau nỗi buồn\nNhững điều đã qua, đều đã xa, đều quên lãng\nĐêm nay người thức, tại vì sao?\nĐêm nay tôi im lặng mà để thời gian trôi\nNhìn thời gian qua, thấy người buồn lắm thế\nNhững điều trong màng đêm quá khứ\nCó thế không, nhạt nhẽo của chữ buồn.\nĐâu ai muón, nói lời buông tay\nĐâu ai sẽ khóc, cuộc đời lung lay\nKhi bị bỏ rơi, giữa đêm, đêm lại lạnh.\nTrái tim mang sự giá lạnh đến lạ thường.\nTìm về đâu, nơi thời gian trở lại\nTìm về nơi lòng chưa vấn vương người\nSống nơi đôi ta, là xa lạ của nhau.\nĐêm nay, chắc chỉ có nỗi buồn của tôi và người\nKhi sự lặng im đã bao trùng lấy tôi\nNgười thấy không. trong im lặng ấy\nCó hình bóng, thấp thoáng là người sau?\nNgười thấy không. trong trái tim ấy, là người phải không?\nĐêm nay người thức, người không tìm đến tôi\nChắc lẽ tôi đã không, còn trong trái tim người\nĐêm nay, người muốn đến giờ ngủ\nTôi đâu thể cứ mãi dỗi theo người.\nKhi thời gian đang cách xa hai ta\nVà niềm tin, đã ngụi dần năm tháng.\nĐêm nay, người thức thêm chút nữa\nRồi sẽ đến lúc trời sáng thôi\nĐêm nay nếu người buồn, thì hãy buồn thêm chút nữa\nVì nỗi buồn, qua những điều chịu đựng của bản thân\nSẽ nhạt nhòa như lần đã từng với tôi.\nVà dù thế nào, tôi vẫn để người trong lòng mình.\nTôi vẫn mong sao, tôi vẫn còn là chút gì đó với người\nVà mong sao, người hãy trong trái tim của kẻ ích kỉ\nĐêm nay,tôi mong sao người tìm đến tôi\nĐể đôi hai ta, nói chuyện nhau thêm lần nữa\nKhi đã lâu, từ khi nào, không nói được lời gì cho nhau.\nNgười sẽ tiếp tục, thức nữa đêm mai không?",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "TRONG ĐÊM NGƯỜI CÒN THỨC ngày 21 tháng 02 năm 2018",
+        "source_start": "2018-02-23T21:50",
+        "source_end": "2018-02-23T22:05"
+      }
     },
     {
       "id": 1615,
@@ -22785,11 +23156,18 @@
       "collection": null,
       "started_at": "2018-02-25T22:17",
       "ended_at": "2018-02-25T22:29",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Giữa lúc đời tớ cô đơn\nCậu tìm đến tớ, làm tớ vui hơn\nGiữa lúc thế gian buông bỏ\nĐâu ai tìm, đến tới để tớ vui\nAi cũng đi con đường vắng tớ\nGiữa đêm đơn độc, khi còn mình tớ\nDám khóc vì ai, xa tớ rồi\nChỉ cay đắng trái tim tớ thôi\nGiữa đêm đơn độc, ai nghe lời tớ nói\nTớ đã đi, nơi chẳng còn vui nữa\nTớ đã buồn, buồn hơn trước lúc xưa.\nLời của tớ, ai nghe tớ nói\nNhững nỗi buồn tìm đến cô đơn\nCô đơn tìm đến tĩnh lặng của cuộc đời,\nRời Cậu tìm đến tớ, giữa cuộc đời.\nKhiến tớ vui hơn,  tớ hạnh phúc\nTớ muốn bên cậu, từng giây phút\nGiữa khoảng cô đơn của chính mình.\nLời của tớ, tớ muốn cậu nghe\nNhững nỗ buồn mà tớ đã trải qua\nNỗi buồn khi những lúc tớ một mình\nCô đơn ra sao, những đêm trong góc tối\nChờ đợi ai đó, đến cạnh bên.\nĐã khi nào, tớ mang những điều cay đắng\nKhi ngừa xưa, đến rồi cũng đi\nKhi thực tại quá khứ khác xa đi\nĐâu ai biết, con người tớ thế nào\nĐã thay đổi, chỉ vì những khổ đau.\nNếu bây giờ, cậu bỏ tớ đi\nTớ biết còn tìm ai giữa cuộc đời này\nTrong nỗi cô đơn buồn vì tĩnh lặng\nKhóc vì bản thân hóa đã ngốc ngếch\nGiữa cuộc đời tĩnh lặng thêm thôi.\nNếu bây giờ, lời nói hóa cay đắng\nTớ sẽ làm sao, im lặng mà rời đi sao\nLời của tớ, lời của niềm đau\nTớ đã đâu còn là tớ nữa",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "LỜI CỦA TỚ",
+        "source_start": "2018-02-25T22:17",
+        "source_end": "2018-02-25T22:29"
+      }
     },
     {
       "id": 1616,
@@ -22815,11 +23193,18 @@
       "collection": "gió của trời",
       "started_at": "2018-02-27T23:26",
       "ended_at": "2018-02-27T23:39",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Cách thân buồn, nuốt tiếc ngày xưa\nNếu nơi còn đâu chỉ còn là người yêu đấu\nNgười đã đi nơi cách biệt, xa chân trtời\nThời gian xuân, nơi nước mắt chảy rơi vì quá khứ\nHai chính thực tại xa lạ mà quên đi\nThời gian xuân, hay chính lòng nguòi thay đổi đi\nCái quá khứ, chất niềm dĩ vãng\nNơi âm thầm, tìm nước mắt chảy rơi\nNơi còn ngườim yêu dấu nước mắt rơi\nVì kẻ hèn buồn thiu nơi góc khuất của đời.\nNơi dòng sông chảy đến đầu nguồn bao xa\nNơi cánh chim bay đến chân trời ba oxa\nVà nơi tôi đi đến cuối cùng đời bao xa\nCũng chỉ là vô vị giữa sống đời\nThời gian xuân cũng thế mà cuộc đời lặng trôi\nCũng thế mà dòng đời buồn trôi\nCách chim thay lối, nói lời vì ai, lời tìm người vĩ vãng\nThời gian xuân, cuối đường này dĩ vãng\nAi cũng mong, lối quá khứ của mưa đời.\nTìm về nhau, cho vui lần nữa thôi.\nThời gian xuân, của cuộc đời dĩ vãng\nAi mong còn lưu luyến tiếc mong qúa khứ\nĐể mong chờ, tìm lối xa thực tại\nCon người ấy đã rời xa thực tại\nNíu kéo chờ, buồn vui những ngày đau.\nThời gian xuân, của tháng đợi ngày chờ\nNơi lối xa, trong nhìn vào kí ức",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Word ends 1-3-2018 23:39, catalogue 27-2-2018 23:39",
+        "source_title": "THỜI GIAN XUÂN",
+        "source_start": "2018-02-27T23:26",
+        "source_end": "2018-03-01T23:39"
+      }
     },
     {
       "id": 1618,
@@ -22828,11 +23213,18 @@
       "collection": null,
       "started_at": "2018-03-06T20:55",
       "ended_at": "2018-03-06T21:01",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "“Gió của trời”\n\nLênh đênh đời sống nỗi bân chuyên\nNgười làm sao quên lúc chuyện buồn\nNgọt gió của trời xanh thâm thẩm\nCuộc đời gió lại, thổi đi xa.\n\nGió muốn tôi đi, xa nơi đâu\nKí ức cùng mong, lúc buồn phiền\nKí ức còn xa vời với gió\nÂm thầm, chờ đợi, cuộc đởi vui\n\nKhi ngày mai đi là kết thúc\nNhững lúc nhìn nhau đã lạ nhau\nĐâu khi là lúc ngày xưa cũ\nĐã từng chung lối, đã chung tay.\n\nTrong gió mơ ấy, gió thổi bay\nChuyện cũ buồn vui đến nỗi nào\nLong đong, một kiếp người lặng lẽ\nMặt sầu, mặt nước mắt chảy rơi.\n\nSẽ đâu sẽ đi sẽ đợi chờ\nGió cuốn lòng mong những nỗi chờ\nAi trong dĩ vãng tìm dĩ vãng\nAi trong quá khứ dĩ vãng tàn;\n\nĐừng vì đâu, mà đã còn vì nhau\nKí ức bên lỗi hẹn cuộc đời sầu\nĐâu ai muốn tìm về đâu ai tìm\nNỗi cô đơn, của gió giữa đời bể rộng.\n\nNgọn gió của trời, xanh xa kí ức\nĐời người mang nặng chiếc bóng lẽ loi\nĐời người lẽ lôi với tiếng nói cô buồn\nU buồn là quá khứ của gió cuốn mây bay.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "NGỌN GIÓ CỦA TRỜI XANH",
+        "source_start": "2018-03-06T20:55",
+        "source_end": "2018-03-06T21:01"
+      }
     },
     {
       "id": 1619,
@@ -22841,11 +23233,18 @@
       "collection": null,
       "started_at": "2018-03-06T21:04",
       "ended_at": "2018-03-06T21:10",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Từ từ tôi bước đi về trước\nÁnh mặt trời đang dần khuất sau chân trời kia\nĐiều tôi cần lúc này là gì\nKhi người mang tôi\nMang cả sự dối lừa cho tôi, một sự giả dối.\nChuyện tôi buồn, tôi muốn sống biết một mình tôi thôi\nChuyện tôi chờ, không muốn ai biết\nNữa đâu thôi\nVì ai tôi khóc, cả cuộc đời đến giờ\nVì tôi là kẻ ngốc\nSống rồi khóc cả cuộc đời cô đơn,\nCả cuộc đời mang dấu nặng cô đơn của đời.\nCâu chuyện đời tôi buồn lắm thế\nAi mang nguòi cảm xúc về sau\nĐã từ mơ tưởng giấc mơ của mình\nĐến từng lúc đợi chờ cô đơn nữa.\nKí ức cô đơn hơn thế\nVà nỗi đợi chờ, tĩnh lặng của khoảng kí ức quá thật mong manh\nĐời người tìm, mong kí ức hóa sầu.\nMuốn đi đâu tìm lại bản thân mình.\nCô đơn tình lại bản thân mình.\nKí ức từ từ đến về sau.\nĐã mang sầu, mang kí ức về sau\nTa đi đâu mang nỗi nhớ quá dài\nTa cô đơn, mang từ những cô đơn",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "MỘT CÂU CHUYỆN BUỒN",
+        "source_start": "2018-03-06T21:04",
+        "source_end": "2018-03-06T21:10"
+      }
     },
     {
       "id": 1620,
@@ -22854,11 +23253,18 @@
       "collection": null,
       "started_at": "2018-03-07T21:52",
       "ended_at": "2018-03-07T22:18",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Chốn biệt li, kí ức người đi, người đi mà khóc\nĐời buồn vì nỗi nhớ quá dài\nHay vì ai, đã tìm vào kí ức của nhau\nChưa bao giờ rời xa.\nTôi biết người, vẫn còn dỗi theo tôi\nDù rằng hai ta đã cách xa cỗi lòng\nKhi tôi đã từng rời bỏ tất cả, bỏ đi tất cả, bỏ nỗi sự lòng\nChính trái tim quá khứ còn tồn tại\nNói lời chờ, cũng bỏ cũng mà xa\nNếu như kí ức còn tồn tại\nCũng là vì, bản thân quá ít kỉ\nNên đôi buồn, tĩnh lặng với thời gian, quá khứ buồn.\nChưa bao giờ, người rời xa tôi\nChưa bao giờ, lòng tôi mang tội lỗi\nKhi hối hận, cuộc đời đã còn đôi khi còn buồn\nĐớn đau chờ, mang giấc mơ mang kí ức\nGiấc mơ chờ, mang người trả lại đây\nKí ức mang giấc mơ sầu đắng trả lại sầu.\nĐâu ai mong, đâu ai đợi, đợi chờ rồi cũng quên\nĐợi chờ rồi cũng xa, người xa tôi.\nChưa bao giờ người nói giữa cuộc đời\nVì sao sáng, chói chang mộ trái tim\nTrái tim mà tôi, tôi đặt vào người\nNgười đã từ bao giờ, rời xa với quá khứ\nTôi đã bao giờ, rời xa với lòng mình\nNước mắt chảy, cỗi tận thâm tâm\nChẳng còn gì, mang nhớ cỗi tâm\nChưa bao giờ, cách xa\nQuá khứ chưa bao giờ người đi qua tôi\nMà nói rằng, kí ức là thật\nChúng ta bên nhau, bên nhau thêm một lần.\nChưa bao giờ quá khứ xa nhau thêm một lần\nTa đã là của nhau từ bao giờ\nTa là người dưng từng lúc gặp nhau\nHay lúc bao giờ, người rời bỏ tôi\nCó bao giờ rời xa\nNỗi nhớ có bao giờ tồn tại",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "CHƯA BAO GIỜ RỜI XA",
+        "source_start": "2018-03-07T21:52",
+        "source_end": "2018-03-07T22:18"
+      }
     },
     {
       "id": 1621,
@@ -22867,11 +23273,18 @@
       "collection": null,
       "started_at": "2018-03-08T23:33",
       "ended_at": "2018-03-08T23:39",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Kí ức nào mang quá khứ của kẻ buồn\nKhi ai xa, khi ai qua, cũng là khi đã mất\nKí ức đi chung, đường lạc lối\nNgười có cùng tôi đi một lúc\nCon đường đi về phía chân trời xa\nNỗi buồn này qua đến nỗi buồn khác đến\nNỗi nhớ vương chờ, kí ức lẽ lôi\nCó khi nào vì kí ức lẽ lôi\nNên chẳng ai, tìm lời để tâm sự.\nChung một con đường, từ khúc biệt li\nNíu kéo đường buồn, xa vướng nỗi buồn\nMênh mông kí ức, từ lúc rời xa\nKí ức bước qua, lời dài vẫn cũ\nDâu chẳng chi lời, đã cũng vì ai khóc vì ai.\nCon đường kia, lối cũng lẽ lôi\nTừng cơn gió, âm thầm qua tiếng gió\nửi lời ai, mà tĩnh lặng thêm bao lời.\nbao lời kia, tĩnh lặng với tiếng cuộc đời\nmênh mong cả điệp khúc buồn dĩ vãng\nđau thương cả nỗi nhớ chờ người đã tan.\nKí ức mong người lang thang tìm về bến cũ,.\nNơi còn là quá khứ của cả hai.\nChung con đường, lối bước về trước\nNíu kéo con đường, chạm ngưỡng đời buồn than\nKí ức là đời, nỗi nhớ kí ức buồn mang\nNỗi nhớ buồn thương, đường đời là quá khú\nĐâu ai chờ, mang nỗi nhớ đã vãng tàn nơi xa.\nCon đường ta đi là con đường vô tân\nAi chung đường, nối lối tôi đi.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "CHUNG MỘT CON ĐƯỜNG",
+        "source_start": "2018-03-08T23:33",
+        "source_end": "2018-03-08T23:39"
+      }
     },
     {
       "id": 1622,
@@ -22880,11 +23293,18 @@
       "collection": null,
       "started_at": "2018-03-09T23:04",
       "ended_at": "2018-03-09T23:48",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "”gió của trời”\nGió của trời, bay lên cánh chim nhỏ\nLời lặng im mang nhiều điều chưa tỏ\nCánh hoa rơi, đời là chuỗi sự buồn\nTrong im vắng, tìm về đâu, về đâu?\n\nHạt bụi sa, cuộc đời không phải đỏ\nChân bước đi, nhưng lòng sao không nở\nTrăng trên cao, sôi sáng cả đất trời\nTrong thanh vắng của màn đêm tĩnh lặng.\n\nMàn đêm chất chứa, sự buồn cùng trăng\nĐêm đếm vì sao, của ngày yên tĩnh\nNgày yên tĩnh sống đếm từng nỗi buồn\nMột chiếc lá, của ngày chờ tháng đợi.\n\nNhững điều đẹp đẽ ấy của vần mây\nCũng dần theo cơn gió mà thổi bay\nKí ức một cuộc đời nào cũng là cũ\nVì cuộc đời, tình bỏ lại khúc si tình\n\nĐất và trời, nắng và cơn mưa ngang\nNơi trời kia, có chút gì đó chờ\nMột con người, sống với dòng thời gian\nGiữa cơn mưa, lạnh đời nơi kí ức.\n\nGiữa cả nỗi buồn, giữa đất trời vô tận\nCó một người đi đến chân trời xa\nCánh chia kia, bay về nơi trời xa\nNghiêng đôi cánh, giữa nền xanh trời rộng.\n\nCánh chim kia, nghiêng canh kiếp lông đông\nĐời là đi, hay là đang ngừng lại\nKiếp sống mai, một cánh hoa lại tàn\nHoa rơi xuống, như dòng người đã hết.\n\nMột dòng sông, nước mắt đến cuối bờ\nHoa kia nở, tìm về góc nguồn kia,\nKí ức có lá bay và những cơn gió\nĐời là người, người tìm về nơi đâu?\n\nTrời rộng bao la, cánh chim tung bay\nCơn gió đang thổi, chiếc lá đi xa\nDòng nước đang chảy nơi đến cội nguồn\nCánh chim sa xuống, cuộc đời ngừng trôi.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "TINH HOA SẮC TRỜI",
+        "source_start": "2018-03-09T23:04",
+        "source_end": "2018-03-09T23:48"
+      }
     },
     {
       "id": 1623,
@@ -22893,11 +23313,18 @@
       "collection": null,
       "started_at": "2018-03-10T23:27",
       "ended_at": "2018-03-10T23:39",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Nơi từ bỏ kí ức, của nỗi buồn\nNơi đôi ta buông tay\nCòn vì ai khóc cho người tĩnh lặng.\nNơi đôi ta, đi tiếp con đường\nNíu kéo lời đi người mang nỗi buồn dài.\nAi trong ai, trong kí ức đó\nMưa đang bay, tìm lại chính là mình.\nTrái tim kia, nhốt một cỗi lòng\nMong manh kí ức ấy\nXa trông của buồn\nBuồn vì ai xa mà trông kí ức buồn\nCuộc đời buồn\nVì chính ai vô tình như thế vậy\nĐể một người khóc với biệt li\nĐể cuộc đời bỏ đến rồi đi\nAi trong cuộc đời buồn thế làm chi\nCô đơn mang cả cuộc đời ngừng lại\nĐể mang nói\nCuộc đời còn\nĐi tiếp nữa\nSống mà thôi.\nSống tiếp nữa cuộc đời bao giừo ngừng lại\nAi đợi chờ, buồn mãi đợi chờ\nKí ức xa, là khi ta xa\nHay trái tim đã nhốt đi cỗi lòng\nMột linh hồn buồn thương tiếc nuốt\nQuá khứ đi chuyện cũ qua rồi\nHay đôi ta đang khóc\nHay đôi ta đang cười\nHay đôi ta đang xa và không gặp lại nữa.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "LỐI THOÁT TRÁI TIM",
+        "source_start": "2018-03-10T23:27",
+        "source_end": "2018-03-10T23:39"
+      }
     },
     {
       "id": 1624,
@@ -22906,11 +23333,18 @@
       "collection": null,
       "started_at": "2018-03-11T23:06",
       "ended_at": "2018-03-12T22:12",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Im lặng, buồn mong, trông quá khứ\nCuộc đời, lặng trong, màng đêm tối\nIm lặng, mà đi về phía tối\nNgười cô đơn, mang kí ức lời nói dối\nDù trăm năm, người vẫn nói dối tôi.\nCả  cỗi lòng, bước đi trên lối\nMột lời ai, kí ức sống từ thôi.\nDù trăm năm, người vẫn bắt tôi chờ\nHay kí ức, của cuộc đời ngừng lại\nKí ức của cuộc đời về đâu\nKí ức của, cuộc đời về trái tim đã chết\nKhóc cho buồn, cho khổ chẳng được vui.\nKí ức, lòng đâu, kí ức chôn vùi\nNỗi nhớ, còn đâu, quá khứ đi rồi\nKí ức đi rồi, tạm biệt thôi\nAi cũng vì ai, đi mất thôi\nĐừng vì lầm lỡ, ngã cuộc đời\nĐi về nơi chẳng nhớ ai chăng\nKí ức còn ai mang lối cũ\nMang rồi, buồn mong chi lời nói dối\nTrăm năm, người vẫn dối gạc tôi\nĐi về nơi đâu, khóc từ sầu\nCô đơn, tĩnh lặng, là chính mình\nCơn đau, cự tuyệt của trần ai.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Source starts 22:06 (catalogue 23:06), source ends 22:12 11-3 (catalogue 12-3); title DÙ instead of DÙNG",
+        "source_title": "see-specified-source-paragraph",
+        "source_start": "see-source",
+        "source_end": "see-source"
+      }
     },
     {
       "id": 1625,
@@ -22919,11 +23353,18 @@
       "collection": null,
       "started_at": "2018-03-12T22:22",
       "ended_at": "2018-03-12T22:29",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Chuyện xưa, kí ức, gió đưa tôi về với lòng mình\nNày người ơi, giấc mơ kia, sống với lòng buồn\nChuyên buồn bước qua, những điều đã xa\nKí ức đêu đã qua, hay điều làm im lặng.\nVần mây trôi đưa, như lòng tôi lơ lửng\nGiữ nỗi đau này, kí ức có phải say chuyện tình say?\nChuyện buồn mà tôi sống tiếp này\nCô đơn thêm chút, sự cô độc\nAi nào níu kéo ai qua tôi\nKhóc cho nước mắt, nhẹ nhàng cô độc.\nNày người ơi, nào cố sống cho ai thêm vui\nSự tồn tại, của tháng buồn tháng đợi\nHay sự vô tâm, sự ích kỉ của người\nSống trong từng kí ức của tôi\nSống trong từ, quá khứ tôi mang\nKí ức tràng vào khoảng không gian của đơn độc.\nSự tồn tại, của tháng đợi tháng chờ\nTôi cô đơn sống tiép đời lẽ lôi hơn thế.\nThế còn chi, sống còn đi, tìm đến chuyện buồn.\nNày người ơi, người sống bao giờ vì tôi\nTôi sống bao lần vì người\nKí ức tôi đâu dám, cách bước người đi xa\nMà sao cứ xa, những bước chân chậm rãi\nMang buồn đau, mà khóc từng hỏi vì sao?\nKí ức từ đâu, đi đến cuối đường\nKí ức cũng buồn, im lặng im lặng mà thôi.\nCủa cả cuộc đời, đi tìm tiếp đời trong tôi.\nMột người sống trong, chuyện buồn cô độc.\nAi tìm ai, mà sống tiếp chuyện buồn\nNếu khi xa, là khi qua, là khi đợi\nHay khi chờ, khi từ bỏ, khi cô độc.\nNgày đó nếu biết người đã qua\nNgười vô tâm làm lòng tôi đau thế\nCớ chi gì, sống tiếp đời người ơi.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "CHUYỆN BUỒN CỦA NGƯỜI ĐỘC THÂN",
+        "source_start": "2018-03-12T22:22",
+        "source_end": "2018-03-12T22:29"
+      }
     },
     {
       "id": 1626,
@@ -22949,11 +23390,18 @@
       "collection": null,
       "started_at": "2018-03-16T22:54",
       "ended_at": "2018-03-16T23:10",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Im lặng, giấc mơ, ngày tìm về\nKí ức xưa đó, có còn là giấc mơ hôm nay\nNgày hai ta, mang in dấu đậm chữ buồn\nKí ức có chuyện buôn, tay mang buồn chất chứ\nNgày mai, tôi quay về khóc vì hôm nay\nChẳng thể nói chuyện gì với người nữa\nIn vết chân, vào bãi cát chuyện đã đi rồi.\nNgày mai, tôi quay về khóc vì những nỗi đợi chờ một lần nữa\nHay đã đi, tìm về kí ức, nổi mong chờ.\nTiếng khóc vang trong nỗi đợi chờ\nHay chỉ vì, nỗi đợi chờ quá lâu\nQuá khứ tìm về đâu, trong kí ức muộn màng\nNhững đêm, nước mắt, tràn vào vết nứt trái tim\nNgày mai, tôi sẽ về nói lời tôi quay lại\nSẽ chẳng còn là tôi, sẽ chẳng ai nhớ nữa\nKí ức không cần nữa, quá khứ của tháng năm đợi chờ.\nNgày mai, tôi sẽ quay lại trước người\nLiệu rằng người sẽ mở một cuộc đới mới, cho tôi\nNgày mai, tất cả đều sẽ thay đổi\nLiệu rằng người, sẽ một lần thay đổi cùng tôi\nSống vì tôi, đi tiếp quãng đời tiếp còn lại.\nIm lặng giấc mơ, ngày tìm về\nAi đang sống, tiếp đời dĩ vãng\nNỗi cô đơn, trong vắng kí ức sầu\nNỗi sầu từ lâu, sống từ những nỗi đau\nNỗi đâu là kí ức, hay giấc mơ của bản thân\nHay tất cả, đã xa vời với những điều đã mất\nHay xa vãng với với những điều đã quên\nĐiều đã quên, cho tôi bên cạnh người\nSống tiếp đời im lặng của cuộc đời tiếp phía sau.\nNgày mai, tôi sẽ quay về\nNgười đi đâu, nhớ đến tôi không\nMột người xa lại, đến với đời người, trong nỗi nhớ.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "NGÀY MAI TÔI QUAY VỀ",
+        "source_start": "2018-03-16T22:54",
+        "source_end": "2018-03-16T23:10"
+      }
     },
     {
       "id": 1628,
@@ -22962,11 +23410,18 @@
       "collection": null,
       "started_at": "2018-03-17T22:30",
       "ended_at": "2018-03-17T22:36",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Từ lúc rời xa tôi, tôi mang buồn mang nước mắt\nKí ức tôi mang, dòng lệ tràng\nChảy cả vào, những giọt nước mưa\nTràng vào kí ức, là những chuyện buồn, chuyện cũ\nĐớn đau lòng, khóc vì không nói được lời gì\nHay trong mong xa, cũng bước đi qua, kí ức đời im lặng.\nDòng nước mắt, trong mưa.\nDòng lệ chảy cay đắng của lòng tôi\nNước mắt rơi, cho ai còng im lặng\nHay im lặng giữa cuộc đời sa ngã\nKí ức chờ, hay kí ức đã quên\nLần im lặng, khó vì những điều im lặng.\nMơ đến người qua, bước đi qua, rồi lại càng xa\nAi mong buồn vui, ai mang buồn đau, khóc cho lời\nNỗi nhớ thật chỉ buồn, khi dòng đời lặng lẽ\nAi cũng nói lời của kí ức phôi phai\nLời phôi phai nỗi nhớ đã qua buồn\nHay kí ức quá buồn, buông tay, một lần nữa.\nTìm về kí ức, xa hơn một lần nữa.\nDòng nước mắt trong mua\nDòng buồn vui có phải khóc hơn rồi\nAi cũng im lặng, để một mình lặng đi\nTrước cảm xucá của nỗi buồn, sâu tận lòng.\nKí ức hóa ra, là người tìm về tôi\nHay kí ức hóa ra, là người khóc vì tôi\nKí ức hóa ra, là người bỏ rơi tôi để lại tôii\nDòng kí ức, lệ tràng tuông chảy\nAi mang buồn, bước mãi đi xa.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "DÒNG NƯỚC MẮT TRONG MƯA",
+        "source_start": "2018-03-17T22:30",
+        "source_end": "2018-03-17T22:36"
+      }
     },
     {
       "id": 1629,
@@ -22975,11 +23430,18 @@
       "collection": null,
       "started_at": "2018-03-18T12:53",
       "ended_at": "2018-03-18T12:59",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Đôi mắt nhìn, cánh hoa rơi\nLời ai mang nỗi nhớ dài\nKí ức đi qua, cũng là điều hối tiếc\nTa mang gì đi tiếp đời ta.\nVà hôm nay, khi nhìn lại\nĐời hóa ra là nỗi buồn quá dài\nAi đi tiếp khóc tiếp đời im lặng\nAi mang nhớ, kế tiếp đời chẳng vui\nNếu, một lần, trót dại quên đi\nĐiều, đã từng, mong chờ trong quá khứ\nBóng dáng ấy, đi tiếp cùng ta không\nHay kết thúc, từ bước chân ngừng lại.\nĐã bao giờ, kí ức hóa dại ngây\nCòn là cơn gió, của đời chẳng lạnh\nTa im lặng, tìm về kí ức, của đời ta.\nBắt đầu từ đâu, kết thúc thế nào\nAi mang ta xa với những lời đắng khổ\nAi mang buồn của ta, đi tiếp tiếng khóc của bản thân.\nĐời là buồn hay đời là tiếng kẽ\nCơn gió cũ thổi tiếp qua đời ta.\nIm lặng, kết thúc và tiếp tục\nNgười sẽ đi, từ lúc khi nào\nHay ôm buồn, bước khẽ qua trái tim\nLời đã nói, hóa ra khờ dại\nChẳng bao giờ, sẽ chẳng bao giờ.\nTa bước đi, với nỗi nhớ tồn tại\nChẳng bao giờ, sẽ chẳng bao giờ.\nIm lặng, cơm gió nỗi nhớ dài mang tràng vào kí ức\nIm lặng, và chính lời nói ấy, sẽ còn không, lời thật sự.\nNếu xưa người giữa tôi lại\nĐiều gì không kết thúc được đâu\nNếu xưa người nói cần tôi\nThì đâu ai nào rẽ lối\nNếu bây giờ người vẫn cần tôi\nThì một lần, ai đứng khóc với những điều đã qua\nĐiều đã qua quá xa điều đã mất\nKhông còn cười, cho sự thật, dễ quên.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "MÔ Hạnh BẮT ĐẦU KẾT THÚC TIẾP TỤC",
+        "source_start": "2018-03-18T12:53",
+        "source_end": "2018-03-18T12:59"
+      }
     },
     {
       "id": 1630,
@@ -22988,11 +23450,18 @@
       "collection": null,
       "started_at": "2018-03-19T22:18",
       "ended_at": "2018-03-19T22:33",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Điều im lặng, là kí ức của hai ta\nNgười đã quên, hay người vẫn muốn nhớ?\nNhững điều tương tư\nBước đi sầu lẽ\nNgày kia tôi thấy\nKí ức tôi buồn\nHóa ra là tôi, lạc buồn.\nNhững điều trong, im lặng.\nĐiều im lặng là nỗi đớn đau trong hai ta\nKia mọt người qua\nVà khi một người đến\nTôi thấy tôi, trở về\nTiếng nói bỗng chợt, nhỏ buồn từ tiếng\nTôi thấy nhớ quá, chuyện cũ qua rồi\nLời nói vẫn chưa, còn chưa thấm đượm\nAi nỡ nào qua\nAi bước đi xa\nAi nỡ nào buồn\nChờ đợi, rồi chờ đợi.\nAi cũng có, điều buồn trong trái tim\nSao không nói, để tôi bớt phải buồn\nNhững kí ức, dòng đường đi rẽ lối\nĐiều im lặng, của khung cảnh lời này\nLời trong im lặng\nKí ức đã đi đâu\nLời hóa ra im lặng\nNỗi buồn đã từ đâu\nKí ức nay xa, lời nay im lặng\nNỗi buồn im lặng, vì lời buồn\nNhững điều trong, im lặng cay đắng cả con tim\nNỗi buồn sao lặng im, là người hay tôi\nLà người hay tôi.\nLời trong im lặng nỗi buồn dài\nKí ức hóa ra, đã vì ai\nĐiều trong im lặng tồn tại gì\nAi bước qua ai, để mà khóc\nNíu kéo tiếng ai, để mà chờ\nNỗi nhớ còn ai, để mà vui.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "NHỮNG ĐIỀU TRONG IM LẶNG",
+        "source_start": "2018-03-19T22:18",
+        "source_end": "2018-03-19T22:33"
+      }
     },
     {
       "id": 1631,
@@ -23003,9 +23472,16 @@
       "ended_at": "2018-03-20T22:23",
       "storage": "còn bản lưu",
       "source_file": "sakalis vol 1.docx",
-      "source_paragraph": 10864,
-      "content": null,
-      "content_status": "TRÙNG_NGUỒN_CẦN_KIỂM_TRA"
+      "source_paragraph": 32812,
+      "content": "Giấc mơ kí ức, ai tìm về, ai trả lại về\nNgày tôi đếm từng giây trong quá khứ\nHóa ra là buồn của chính bản thân tôi.\nCả quãng đời, kí ức hóa buông lơ\nLời sa ngã, và lời cách đi xa ngã\nThức tình lòng tôi buồn thêm lần nữa thôi\nThức tỉnh cỗi lòng chờ, ngày tôi chờ thê giây phút nữa\nThức tỉnh kí ức đi xa, kí ức hóa ra, lời đã buồn\nNỗi nhớ đã buông tay, chờ ngày mai, im lặng\nThức tỉnh lòng tôi, khóc một lần để tưởng nhớ lời ai\nNỗi nhớ còn vì ai, trong kí ức đợi chờ.\nThức tỉnh cả đời tôi, trong níu vướng đợi chờ.\nLời người có, kí ức lời cần tôi, quákhứ người là của tôi\nLời của tôi, là lời của gió\nHay lời chờ, hay lời của thời gian\nLời níu vướng, cạnh khuất bóng tâm cang\nLời khuất bóng lời mang, lời mang tâm sự\nKí ức hóa đợi, xa vời đến từ đâu?\nKí ức hóa đợi, mong chờ hóa chờ nhau\nChờ nhau một lúc, rồi  chẳng ai thấy người\nBóng dáng người về, nơi của niềm vui.\nThức tỉnh cỗi lòng tôi, ai tìm về giấc mơ ngã đổ\nNíu vướng một tình si, kí ức hóa ra tình về nơi đã vỡ\nNgã bước kí ức đã cùng chi, nỗi nhớ vấn vương nhiều\nMong nhớ vấn vương xa đi tìm thực tại\nMà thực tại, đã , đã tìm  về đâu?",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "THỨC TỈNH",
+        "source_start": "2018-03-20T22:17",
+        "source_end": "2018-03-20T22:23"
+      }
     },
     {
       "id": 1632,
@@ -23014,11 +23490,18 @@
       "collection": null,
       "started_at": "2018-03-20T22:47",
       "ended_at": "2018-03-20T22:53",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Đếm khi nào, tôi mới hiểu được cậu?\nNhững lởi cậu nói, những điều cậu làm\nĐiều cậu đang nghĩ đến là gì\nCậu bao giờ, hiểu được buồn của tôi?\n\nKhi tôi nhìn cậu, tôi không biét cậu đang nghĩ gì\nĐôi khi những điều, cậu vô tình làm tôi buồn\nMà có bao giờ, cậu nhận ra\nNơi hai ta, cất buồn vào trái tim.\n\nNói đi, đừng khóc, chuyện buồn dài\nAi trong, kí ức cũng là sai\nTôi im lặng, cậu có hiểu vì sao\nTôi đã từng, đúng khóc hoài vì đau\n\nĐau trái tim này, trong kí ức quá dài\nĐau kí ức xưa, vì ai đã khóc\nTôi nỡ vô tình, người biết tại vì sao\nCó phải vì người, không biết vì sao?\n\nLời lặng im, gió của nỗi buồn\nNói tôi nghe, người cần tôi khi nào\nSao những khoảng khấc người bỏ tôi\nNgười có bao giờ, khóc giùm tôi.\n\nĐứng buồn, tựa cảnh, tôi im lặng\nNhìn nhiều cũng chỉ, một lúc hu tàn\nKí ức đã qua, đời đã lặng\nGió cũng đã ngừng, tôi vẫn là tôi.\n\nMột trái tim đau, và lời nỗi nhớ\nMột lúc dợi mong cũng là dòng lệ chảy\nHoa có rơi khi người chạm đến\nTôi có đau khi người không nói đến tôi?\n\nSao người vô tâm, không hiểu cho tôi\nSao người đúng đó, mà khóc bỏ tôi\nSao người từ bỏ, một nỗi đợi chờ này\nNói đi, đừng khóc cuộc đời tôi ơi.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Source ends 22:58, catalogue says 22:53",
+        "source_title": "see-specified-source-paragraph",
+        "source_start": "see-source",
+        "source_end": "see-source"
+      }
     },
     {
       "id": 1633,
@@ -23027,11 +23510,18 @@
       "collection": "hương biển xa",
       "started_at": "2018-03-22T22:24",
       "ended_at": "2018-03-22T23:31",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Nỗi vương vấn chờ điều dã xa nhớ\nNgười trong tim, thực tại đã dư buồn\nKí ức xưa, là dòng buồn nỗi nhớ\nAi trong trái tim, thức tỉnh trái tim ta\nĐể trong quá khứ, tìm về ai, lắng động.\nMột dòng sông, chảy động trái tim đã phai. Đã mờ.\nThức tỉnh lòng ta, nay bật khóc vì người\nHay trái tim, đỗ vỡ lần đã ra đi.\nNgày ra đi, đón bao nhiêu chuyện đã buồn\nNay kí ức, nỗi buồn này sẽ sớm cô đơn.\nAi cũng nói với tôi lòng người giả dối\nTiết thay gì, nỗi lòng giả dối, thật đắng cay\nKhi hôm nay tôi sống vì người, đỗ vỡ\nNgày mai này, người sẽ xa tôi, phai tàn\nPhai tàn kí ức ở đàng đông kỉ niệm\nTrở về, chính bảnt hân, khóc mãi một bản niệm buồn.\nThức tỉnh lòng ai, cay đắng sầu cay, cạy đắng hơn.\nThức tỉnh lòng ai, nỗi nhớ cũng qua lời tĩnh biệt\nKí ức hóa ra, là ta đã sai, là ta đã sầu\nBao lâu cho một nỗi nhớ để quên\nBao lâu cho một kỉ niệm buồn bao lâu.\nThức tỉnh đợi chờ. Trong kí ức ấy\nThức tỉnh muộn màng, ngồi khóc dưới thời gian\nThức tỉnh vì ai, một lần tan vở\nKí ức thời gian, chia sẻ quá khứ đã chờ.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Source starts 23:24, catalogue says 22:24",
+        "source_title": "see-specified-source-paragraph",
+        "source_start": "see-source",
+        "source_end": "see-source"
+      }
     },
     {
       "id": 1634,
@@ -23040,11 +23530,18 @@
       "collection": null,
       "started_at": "2018-03-23T23:43",
       "ended_at": "2018-03-23T23:52",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Chậm rãi đi trên bãy cát dài\nCơn gió nhẹ thổi, những đợt lạnh\nLời ai mang máng, phút tình biển\nMong lòng ai nhớ, cho ai thương?\n\nBước chậm về đâu là biển xa\nNgười bước từ đâu, đêm biển lạnh\nKí ức hóa rầu điều vương lại\nĐương buồn, chóc đã hóa vô vị.\n\nNgười bước trong đêm, trên bãi cát\nBiển kia lạnh lẽo chút gì sầu\nAi trong biển ấy mau hiện diện\nAi nhớ ai thương nỗi muộn màng.\n\nChờ đi kí ức, hoài với gió\nChờ đi mưa gió có lạnh không\nTình không mong chờ tình vẫn vướng\nBiển xa hương lạ chốn chân trời.\n\nAi cũng vời ai vờ không biết\nAi cũng chối từ nỗi đau lòng\nĐau lòng vì khóc, khóc vì ai\nKhóc vì người đã, đi quá xa.\n\nĐi quá xa nơi biển xa kia\nCho ai nhớ và cho ai thương\nLời của biển, thấm được tình buồn\nTiếng gió rì rào những nhịp độc\n\nĐộc cô thân bước đi về trước\nĐộc buồn thân cũng lần bước xa\nBuồn xa kí ức hóa ra đợi\nĐợi chờ bao lâu với biển xa.\n\nBiển xa kia thương nhớ thương nhiều\nBiển xa buồn thương nhớ bao lâu\nNgười bước vào biển xanh sâu thẩm\nĐi đâu rồi, cũng đã xa rồi.\n\nNơi biển đêm, có hương gió lạ\nLòng bớt lạnh nhưng lạnh con tim\nCon tim nào đơn độc thế trần\nCon tim chờ thương nhớ, nhớ thương.\n\nAi lặng lẽ, lẽ sầu muôn lẽ\nAi muốn ai nói lời đau khổ\nGió biển xa là lời của biển\nHay biển xa với lời gió biển.\n\nCho ai chờ, cho ai nhớ thương\nNỗi niềm nào, cũng là dĩ vãng\nKí ức mong chờ ngày hợp mặt\nĐể trach biển kia quá vô tình",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "CHO AI NHỚ CHO AI THƯƠNG ?",
+        "source_start": "2018-03-23T23:43",
+        "source_end": "2018-03-23T23:52"
+      }
     },
     {
       "id": 1635,
@@ -23053,11 +23550,18 @@
       "collection": null,
       "started_at": "2018-03-23T23:54",
       "ended_at": "2018-03-24T00:00",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Trời xanh thẩm như biển cả,..\nMây trắng ngà như hòn núi lạ\nCánh chim bay giữa bầu trời\nNgười tìm đôi cánh,bay cùng chúng\nChấp cánh nơi xa,…\nBay đến nơi xa…\nBay giữa bầu trời cao rộng\nNơi có một tình khúc si tình\nBay giữa cuộc đời say mộng\nMột người đi, một người quên, nơi đôi cánh ta bay\nĐôi cánh ta cùng bay đến bầu trời kia\nMênh mông một nỗi kí ức, của thời gian.\nĐôi cánh ta đã từng chung một lối\nChỉ là lúc, từ bỏ\nHay là lúc, quên đi\nHay chính lúc ta đi rồi quên lãng\nCũng chỉ vì quên lãng mà đi.\nBay\nBay giữa bầu trời\nBay\nBay giữa cuộc đời\nTa là cơ n gió thổi mây đi\nTa là cánh chim của tạo hóa\nĐôi cánh ta tung bay giữa trời\nĐôi cách ta lượn giữa không trung\nTìm về đâu\nNgười nhìn về đâu tìm về đâu.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "BAY GIỮA BẦU TRỜI",
+        "source_start": "2018-03-23T23:54",
+        "source_end": "2018-03-24T00:00"
+      }
     },
     {
       "id": 1636,
@@ -23083,11 +23587,18 @@
       "collection": null,
       "started_at": "2018-03-26T22:14",
       "ended_at": "2018-03-26T22:21",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Tháng năm trôi qua, ngày im lặng\nCứ ngỡ là xưa, đếm ngày đi\nKí ức ai từng, ai hứa bên ai\nNgười đếm từng ngày buồn vui có còn nữa không?\nNgày mai sẽ còn như năm xưa đã từng\nNgày tôi đang chờ hay năm xưa vẫn nhớ\nTháng năm nào, im lặng lời nói, tôi khẽ đi\nTôi khẽ nhìn về chân tình quá khứ\nTôi là ai của cái thực tại này\nTôi không muốn nhớ cũng chẳng muốn uên\nNhững đớn đau mà tôi phải chịu\nQuá khứ đường dài, kí ức mênh mông quãng đường buồn\nTôi chợt nghĩ đến quá khứ của tôi\nÂm thầm trong tiếng buồn, kêu ca cả quá khứ\nNày ai trong màng đêm trong chất chứ\nSống trở về đơn độc của chính bản thân\nSống trở về tháng năm xữa được không\nKhi thay đổi, chẳng còn vì ai, khóc một lời\nNói một lần, là mãi mãi của quãng thời gian, tôi đợi.\nNgày mai có còn nữa không khi xưa\nNgày mai có còn nữa chăng tôi đi đến buồn\nNăm tháng trôi qua vết thương chưa lặng\nNgười đi còn khóc, khóc vì ai\nNgười đi còn nhớ, nhớ còn bóng tôi\nNgười khóc cho tôi cô đơn thêm đêm nữa\nĐã một năm ròng, rã trôi qua một năm buồn.\nNếu như xưa, mạnh mẽ một trái tim\nĐâu có ai, sống tiếp giùm tôi sống cuộc đời.\nĐâu có ai, cảm nhận tim tôi nói một lời\nLà quá khứ của tháng đợi mong chờ\nLà tôi của cả cuộc đời tôi cô đơn.\nNgười, đã từ trong quá khứ mà maát\nTôi không còn luyến tiếc gì nhiều\nQuá khứ đấy, ta là gì của nhau\nThực tại này, ta cũng chẳng là gì của nhau\nKí ức chờ quá khứ nào đã là của nhau\nNếu xưa còn, bên nhau không xa nhau\nThì nước mắt của ai chảy thành dòng\nĐớn đau buồn vì đắng cay nên mãi một lòng\nCô đơn.\nNgày mai có còn nữa không?\nNgày xưa, tôi của quá khứ\nCô đơn, một người cô đơn một người khóc\nĐứng buồn mang níu kéo lời buồn\nKhông tin nữa, tôi và người sẽ không tin nữa.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "NGÀY MAI CÒN KHÔNG ?",
+        "source_start": "2018-03-26T22:14",
+        "source_end": "2018-03-26T22:21"
+      }
     },
     {
       "id": 1638,
@@ -23096,11 +23607,18 @@
       "collection": null,
       "started_at": "2018-03-26T22:33",
       "ended_at": "2018-03-26T22:57",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "“Một lúc nào đó, nước mắt của tôi sẽ thức tỉnh tôi\nVào một lần nào đó, khi tôi gặp lại người.\nVào một nào đó, tôi sẽ đứng về nơi cũ\nNói những lời mà người từng nói cho tôi.”\n\nĐó là cả quá khứ, một cuộc đời thanh xuân của tôi\nĐó là những giọt nước mắt, cả một quãng đời buồn\nMột cơn gió nào thổi, lời nói quá khứ về nơi đây\nĐể tôi thức tỉnh đi, bản thân của chính mình.\n\nNgàn lời nói, tôi đi tìm qúa khứ thuộc về tôi\nNgày tôi mỏi mòn vì cả cuộc đời trong quá khứ,\nTôi đã từng tin một người là cả quá khứ thời cuộc đời\nNay lặng im, ai chôn giấu nỗi buồn giúp tôi.\n\nCả quá khứ ấy, đâu ai đâu biết, chuyện tôi buồn\nĐâu ai đâu biết, chuyện tôi im lặng\nĐời là chuỗi bi hài kí ức đã có đã vì ai\nNõio buôn buông lối tìm về nỗi buồn.\n\nGửi nỗi buồn vào cơn gió để thổi về sau này\nĐể tôi có thể nhớ về một con người của tôi\nĐã từng sống trong vốn dĩ đợi chờ quá lâu\nĐã từng mong chờ quá lâu một niềm tin\n\nLời hứa ấy có tiếp tục thực hiện không\nNgười có còn thương nhớ người quá khứ\nĐể nỗi buồ tiếp tục là nỗi đau khổ\nTháng năm đi trôi qua là cơn đau khổ.\n\nAi còn luyến tiếc, lụy tình đổ vỡ\nAi còn mong nhớ ai, lời đã xa rồi\nKhông biết ai xa, nên im lặng hơn nữa\nLời cô đơn, tôi đã đi đâu lời cô đơn.\n\nTháng năm này, là chuỗi ngày cô độc\nTôi từ lúc nào không còn tin ai nữa\nCả bản thân tôi tôi cũng không tin nữa\nCơn gió của cuọc đời của tôi ở đâu",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "NGÀN LỜI NÓI THEO CƠN GIÓ CUỘC ĐỜI THỔI VỀ SAU NÀY",
+        "source_start": "2018-03-26T22:33",
+        "source_end": "2018-03-26T22:57"
+      }
     },
     {
       "id": 1639,
@@ -23109,11 +23627,18 @@
       "collection": null,
       "started_at": "2018-03-28T20:52",
       "ended_at": "2018-03-28T21:24",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Tình ta bước đến nơi xa\nTình buồn cũng có lúc tan vỡ\nLòng người của tôi sống tiếp lời im lặng\nVì lời nói mãi mãi của người đã im lặng\nNên biết đi, cũng là lúc buồn chờ buồn khổ.\nNỗi thương nhớ niềm xưa là nước mắt\nAi cũng còn nước mắt để chảy vào tim\nVì nỗi lòng tin tưởng khoét sâu lòng\nSẽ còn ai, đi trên niềm thân phận\nQuá khứ chờ, niềm kí ức ở ai?\nNỗi thương nhớ ở ai mang niềm cay đắng\nNỗi buôồn này, tĩnh lặng sống và tiếp tục đi đâu?\nKhi tất cả, giấc mơ đều đõ vỡ.\nTôi đã từng tin, sống đời kí ức\nGiấc mơ tôi vẫn còn chờ vì người\nTháng năm kí ức, nhòe buồn nỗi khổ\nAi cũng ra đi, theo nước mắt lòng mình.\nVà thời gian, là nỗi niềm chờ đợi\nKí ức trả dài buồn, theo năm tháng về đâu?\nThương nhớ niềm xưa, niềm thương nhớ quá dài\nAi cũng cô đơn, theo năm tháng im lặng\nCuộc đời này là chuỗi buồn im lắng\nKí ức đã mặn vị của nước mắt đã rơi\nLời đã không còn là lời hứa ấy\nTa bên nhau cho đến bao giờ buồn\nTa cô đơn, thêm một tiếng buồn.\nThương nhớ niềm xưa, ai trở lại\nMột dáng nghiêng bóng từ màng đêm",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Word ends 29-3-2019 (likely typo), catalogue 28-3-2018",
+        "source_title": "THƯƠNG NHỚ NIỀM XƯA",
+        "source_start": "2018-03-28T20:52",
+        "source_end": "2019-03-29T21:24"
+      }
     },
     {
       "id": 1640,
@@ -23139,11 +23664,18 @@
       "collection": null,
       "started_at": "2018-03-30T20:45",
       "ended_at": "2018-03-30T22:52",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Bên nhau hôm nay còn bên nhau mai không?\nNỗi lặng im cả cuộc đờit hang năm qua\nNếu nỗi đợi chờ vẫn cứ tiếp tục.\nBóng dáng của người rồi một ngày tôi cũng sẽ quên\nNhưng phôi phai cả đời, tĩnh lòng cô độc\nTình mà tôi đã sâu đậm với người đã nhiều\nCũng đến khi phai nhạt và không còn nữa\nTôi đã đưa nước mắt tôi trao vào quá khứ\nĐể tình không nhớ nữa kí ức của hai ta\nLời nói của tôi như cơn mưa tĩnh lặng\nLặng lẽ nói cần người rồi lặng lẽ quên người\nTrong cơn mưa cuộc đời đã về đâu?\nTrái tim tôi về đâu nỗi đắng cay\nKhi lời đã quên lời im lặng\nBên nhau hôm nay còn bên nhau mai không?\nToi không biết nữa vì tất cả là số phận\nVà cỗi lòng tôi cũng sẽ một ngày\nSẽ một ngày tôi sẽ quên người đi\nTrong lối mưa tĩnh lặng, lòng người?\nIm lặng lối mưa tĩnh lặng lòng người.\nTôi đã về đâu mà tình lại mình\nSống cứ đi mà quên quá khứ\nNỗi đau xưa thoát đã quên rồi\nTháng năm đi qua là bao im lặng\nCủa đời nỗi nhớ, của đời tôi.\nLời của tôi như mưa im vắng\nNgười đã đâu tìm về đâu nữa.\nNếu bây giờ, nước mắt chảy rơi\nChắc chỉ vì, mình đã thay đổi.\nLời mưa tĩnh lặng ai thay đổi\nTrái tim kia, đã là tôi là người\nNước mắt tôi chảy rơi vì người?\n.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "checked-variant",
+        "source_warning": "Word title LỜI MƯA TĨNH LẶNG, start 22:45; catalogue LỜI MƯA IM LẶNG start 20:45",
+        "source_title": "see-specified-source-paragraph",
+        "source_start": "see-source",
+        "source_end": "see-source"
+      }
     },
     {
       "id": 1642,
@@ -23152,11 +23684,18 @@
       "collection": null,
       "started_at": "2018-04-01T16:06",
       "ended_at": "2018-04-01T16:23",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Giấc mơ  tìm về hình bóng xưa\nNhìn mưa nhớ lại bóng người xưa\nCô đơn trong khoảng khắc khéo dài\nNỗi vấn vương nào cũng vì người cũ\nĐã vương sầu gieo rắt nỗi cô đơn\nTừ ấy tôi cũng quên, cả những niềm đáng thương\nMà tôi đã sống, từ khi bao giờ?\nKhi vẫn chờ, vẫn nhớ, vẫn vì ai?\nKhi tôi quên từ ấy tôi là ai\nNgười có biết nỗi sâu lặng cỗi lòng\nNào cũng vì vương vấn quá lâu thôi\nVì cũng đã một lần gây nên nỗi nhớ\nMà nỗi nhớ, cũng dần phai thời gian không trở lại.\nNhư cơn gió thổi bay tất cả rồi.\nNgười có mang nỗi buồn phía sau tôi\nTìm đến quá khứ, tôi quên từ lúc ấy\nThật đáng thương, buồn và cay đắng\nThật sự đáng buồn cay đắng lòng tôi người có biết.\nVì nỗi lòng nào không ai tin ai nữa\nVì nỗi đợi chờ nào không ai nhìn ai nữa\nTôi đã quên chính mình là ai\nKhi từ ấy cô đơn quá nỗi cô đơn.\nTôi đã nhìn nỗi cô đơn của người bao lâu\nNhìn ngắm người bao lâu trong quá khứ\nNhìn ngắm buồn bao lâu trong tại lòng\nTôi đã quên, quên đi hết mất rồi\nTừ ấy tất cả, tôi đã quên hết rồi\nChẳng còn gì, trong trông mong đợi chờ\nChẳng còn gì, trong lời nói của tôi quá khứ\nTôi đã từng tin, từ ấy tôi từng tin\nTôi đã từng khóc từ ấy người làm tôi đau khổ\nNhưng nỗi đau khổ sau quá nỗi nhẹ nhàng\nNhư cơn gió nhẹ lướt qua đời, từ ấy.\nVà tôi biết tôi, giấc mơ chỉ là nỗi niềm đau khổ\nVì ai đã một lần tin tưởng quá nhiều.\nTôi đã từng biết một lần người đã buồn\nTừng sống vì tôi, từng khóc vì tôi\nCó phải người trong quá khứ từ ấy.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "TÔI QUÊN TỪ ẤY",
+        "source_start": "2018-04-01T16:06",
+        "source_end": "2018-04-01T16:23"
+      }
     },
     {
       "id": 1643,
@@ -23165,11 +23704,18 @@
       "collection": null,
       "started_at": "2018-04-02T23:16",
       "ended_at": "2018-04-02T23:23",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Kí ức cơn mưa, giữa nỗi buồn\nNgười đi trong ngóng một người đi\nNào ai xa vương vấn một người chờ\nCó còn không nỗi buồn vì người đó?\n\nMột lần chờ, khi tôi nhớ người đã xa tôi\nNgười có ở nơi cỗi cô đơn thầm lặng\nVì lỡ trót gặp gỡ lại nhau\nĐể nói lời ta đã từng là quá khứ.\n\nMột con đường, ta từng đi cùng nhau\nTa cùng nhìn về nơi cuối đường ấy\nNgười có cảm thấy điều gì trong người\nNhư tôi càng nhớ lại càng buồn thôi.\n\nThời gian trôi lạc, tôi về đâu\nNgười bước nơi đâu, xa tôi rồi\nTôi đây ở lại, với một người\nCô đơn in vết chấm đời riêng bản thân.\n\nNgười bước đi theo vết chân tôi\nNỗi nhớ để sau những nụ cười\nAi cũng một lần lầm lỡ bước\nTôi khóc vì tôi đã thay đổi rồi.\n\nTôi thay đổi, tôi chẳng còn là tôi\nTôi ở nơi đâu, không còn tin thật sự\nGiấc mơ có còn, nói lời từ giã\nCô đơn từ biệt, khóc lời quên nhau.\n\nNgười sẽ quên tôi hay đã quên tôi\nTừ ngày hôm ấy, tôi đi xa người\nĐường xưa lối cũ, người có động lòng\nMột chút tình cũ, đôi ta từng là quá khứ của nhau.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "tôi TÌNH KHÚC THỜI GIAN TRÔI LẠC",
+        "source_start": "2018-04-02T23:16",
+        "source_end": "2018-04-02T23:23"
+      }
     },
     {
       "id": 1644,
@@ -23178,11 +23724,18 @@
       "collection": null,
       "started_at": "2018-04-04T22:46",
       "ended_at": "2018-04-04T23:01",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Tôi không muốn nói chuyện tôi buồn\nChuyện của hôm qua, chuyện tôi chờ\nNếu người đi tiếp hỏi tại sao\nNgười chẳng hỏi tại sao tôi buồn\nVì chính người, chẳng khóc cho tôi\nChẳng đêm cô đơn, đêm tôi lạnh\nNhớ ai trong quá khứ, đã chờ\nNhớ người trong, nỗi nhớ đã lâu.\n\nTôi không muốn nói, chuyện tôi cười\nKhi người đi đến kế bên tôi\nChuyện đã qua rồi, không nhớ nữa\nNiềm vui có mãi, tồn tại đâu\nĐâu rằng quá khứ quá buồn vui\nĐể người sống tiếp,  nỗi buồn vui\nĐể đêm chờ, đêm nhớ, chờ người\nĐêm tôi không quên, lời đau nữa\nNhững chuyện qua rồi, có nhớ không?\n\nTôi không muốn nói, chuyện qua rồi\nNếu rằng không được hãy quên thôi\nĐường đi phía trước, còn dài lắm\nKhông nữa còn đi, nhớ làm gì\nSẽ đau nhói tim, người đang nhớ\nSẽ đau nhói lòng, tôi đang quên\nChuyện cũ qua rồi, sao nhớ lại\nĐể còn vương vấn, điều gì chăng\nKí ức muốn đi xin để đi\nĐừng níu kéo nữa. lời khóc nữa.\n\n\nTôi không muốn nói, điều gì đã\nLà quá khứ, là những nỗi buồn\nChuyện cô đơn của tôi đã mất\nDấu lặng im vào điều dĩ vãng\nAi mong chờ để quá khứ quên\nNỗi nhớ nhung trong lần thương nhớ\nKhông mong đợi, điều buồn của bản thân",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "TÔI KHÔNG MUỐN NÓI",
+        "source_start": "2018-04-04T22:46",
+        "source_end": "2018-04-04T23:01"
+      }
     },
     {
       "id": 1645,
@@ -23191,11 +23744,18 @@
       "collection": "trời khuya vắng bóng sao",
       "started_at": "2018-04-04T23:02",
       "ended_at": "2018-04-04T23:21",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "“trời khuya vắng bóng sao”\n\n“Nhợn nhạt cảnh tối mưa buồn tôi không ngủ”\n\nKí ức tôi mong, quá khứ chờ trong, ngày tôi tỉnh mộng\nGiấc mộng cô đơn, tìm về nỗi cô đơn\nTừ khi tôi muốn, tôi khóc vì lời đau, lời buồn\nNỗi buồn từ lúc, nỗi nhớ về đâu đã về đâu?\nCảnh tối tôi buồn, tôi không ngủ được\nAi đã chờ tôi, tôi nhớ được không?\nCô đơn giữa khuya trời vắng không một vì sao\nChẳng một vì sao nào sôi sáng cho tôi\nĐể tôi có thể, một lần, nói lời tôi muốn quay trở lại\nTôi muốn quay trở lại là chính bản thân mình.\nAi sẽ mang tôi trở lại được đâu?\nKí ức mưa có rơi, những đêm như hôm nay không?\nKí ức có lạnh, một con người với trái tim lạnh\nMọt con người với một trái tim thật mỏng manh\nKhông còn nhớ, điều gì để nhớ\nKhông thể quên được, điều gì cô đon\nKhi nỗi cô đơn, tìm về dĩ vãng lòng tôi\nNgười có biết đêm nay tôi thức vì cớ chi\nNỗi buồn không đến và cũng không đi\nKhông biết tại sao, hỏi người như thế.\nNỗi niềm hạnh phúc, tìm về vui thế có cớ chi\nKí ức của tôi là đêm chờ đợi\nTháng buồn năm mong nhớ người bước đi xa.\nTừ khi tôi muốm, ngày buồn trôi nhanh\nĐêm đừng cô đơn, người đừng vang vẳng đời tôi\nTôi muốn quên điều tôi cần quên\nTháng năm chờ đợi, đã quên mất rồi\nKhông còn nhớ nữa, chuyện tôi và người.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "TỪ KHI TÔI MUỐN",
+        "source_start": "2018-04-04T23:02",
+        "source_end": "2018-04-04T23:21"
+      }
     },
     {
       "id": 1646,
@@ -23204,11 +23764,18 @@
       "collection": null,
       "started_at": "2018-04-05T21:59",
       "ended_at": "2018-04-05T22:20",
-      "storage": "mất bản viết tay",
-      "source_file": null,
-      "source_paragraph": null,
-      "content": null,
-      "note": "Không còn nội dung; bản viết tay đã thất lạc."
+      "storage": "còn bản lưu",
+      "source_file": "sakalis vol 1.docx",
+      "source_paragraph": 32812,
+      "content": "Lên đênh buồn\nTôi hỏi ai buông tay tôi, lúc buồn này\nKhi ngày hôm qua, đã đưa tôi về nơi thiên đường\nGiấc mơ trở về, kí ức đã về đâu\nNỗi nhớ chợt hóa đau, ta đã vì nhau bao lâu như thế\nTrên bầu trời ai cho tôi hỏi\nNếu ngày mai không thể điều gì\nThì liệu rằng, tôi và người, có thể tiếp tục không?\nThì giấc mơ ngày xưa còn thật không?\nNếu kí ức, là con đường giả dối\nLừa gạc tôi, mang nước mắt, đau lòng\nNếu ngày mai không thể nói điều gì\nThì chắc có lẽ, tôi và người cũng chẳng là gì\nKhi giấc mơ, tan vỡ một lời thề\nRằng tôi và người, đã đi về đâu xa mất nhau rồi.\nThì đó có phải là quá khứ không?\nNước mắt có buồn, vì nước mắt đã rơi\nLòng tôi có còn, cảm nhận nỗi đau lòng.\nNgày mai, tôi biết sẽ không còn gì cho hai ta.\nNếu sự lặng im vẫn cứ thế mà như thế\nNày người sẽ nói tôi là kẻ ích kỉ\nTôi không quan tâm khi mình đau, đã đau quá rồi.\nNếu ngày còn xa cách giấc mơ xưa\nNỗi cô đơn, trở về tìm quá khứ\nNỗi cô đơn cho ngày mai của tôi\nTôi lặn vắng quên điều mình đã hứa\nVà ngày mai, tôi và  người không thể nói gì được nữa.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "NẾU NGÀY MAI KHÔNG THỂ NÓI ĐIỀU GÌ",
+        "source_start": "2018-04-05T21:59",
+        "source_end": "2018-04-05T22:20"
+      }
     },
     {
       "id": 1647,
@@ -23323,9 +23890,16 @@
       "ended_at": "2018-04-16T23:46",
       "storage": "còn bản lưu",
       "source_file": "sakalis vol 1.docx",
-      "source_paragraph": 19234,
-      "content": null,
-      "content_status": "SOURCE_CẦN_KIỂM_TRA"
+      "source_paragraph": 32812,
+      "content": "Kí ức  hôm qua là những gì cay đắng…\nCậu đã khi nào, tìm đến tôi\nNhững lúc tôi quên, chợt quên mất mình rồi\nĐớn đau chi, niềm đau chỉ là niềm đau khổ\nChẳng phải niềm đau, của chính mình quên lãng\nTôi cũng chỉ biết, một mình sẽ là tôi thôi.\nNỗi buồn từ đâu kéo đến đây\nKí ức hôm qua là những gì cay đắng\nCho lòng tôi, im lặng với lòng người\nChẳng nói chi, cho lời thêm đau khổ\nVì những nỗi đau khổ bước qua cả chính mình.\nNỗi buồn của chính lòng này vẫn chưa ngui.\nNgày hôm qua, có một lần tôi té ngã\nTôi lặng thầm đứng dậy với nỗi đau,\nChẳng ai tin tôi đang ncó ỗi đau\nVì tôi đã có ai để tin nữa.\nNgày hôm qua chẳng còn ai bên nữa\nChuyện qua rồi, kí ức vẫn lưu dấu\nChuyện của đời trong vết thương trái tim,\nChẳng muốn nhớ nhưng chẳng thể mà quên.\nNgày hôm qua, nỗi buồn trong vết thương\nNgày im lặng, bước rồi nhớ lại\nAi làm tôi cô đơn hơn chính mình?\nNơi chính lòng tôi, im lặng bước chường nào\nĐã vì sao, cô đơn hơn thế nữa\nĐã vì đợi chờ mà đã quên nhau\nHay chính ích kỉ của trái tim chỉ một.\nVết thương lòng, tôi qua tôi mang nỗi buồn\nĐã trôi qua tháng năm kí ức,\nNhưng vẫn chưa quên tháng năm tôi buồn.\nNgày hôm qua, ai mang lòng tôi với quá khứ\nNước mắt ai hiểu lòng tôi.\nCho tôi xin cả kí ức cuộc đời\nĐể tôi quên chuyện ngày hôm qua té ngã\nChẳng cần ai điều đó là vô nghĩa\nTôi đến với ai trong nỗi lặng im của chính mình\nAi đến với tôi, cả sự lặng im của trái tim\nTôi với nỗi buồn của mình.",
+      "content_status": "RESTORED_WORD_2018",
+      "restoration_2018": {
+        "source_confidence": "exact-source",
+        "source_warning": null,
+        "source_title": "NỖI BUỒN",
+        "source_start": "2018-04-16T23:38",
+        "source_end": "2018-04-16T23:46"
+      }
     },
     {
       "id": 1656,
@@ -41007,5 +41581,55 @@
         "to_paragraph": 21395
       }
     }
-  ]
+  ],
+  "restoration_2018_merge": {
+    "source": "sakalis-2018-restore.json",
+    "original_backup": "sakalis.json",
+    "filled": 82,
+    "preserved_existing": 0,
+    "needs_review": 0,
+    "source_reported_missing_count": 84,
+    "source_unresolved": [
+      {
+        "id": 1601,
+        "source_id": 1605,
+        "title": "lời tôi nói",
+        "year": "2018",
+        "started_at": "2018-02-12",
+        "ended_at": null,
+        "collection": null,
+        "source_file": null,
+        "source_paragraph": null,
+        "storage": "mất bản viết tay",
+        "content_status": null,
+        "content_length": 0,
+        "report_status": "needs-verification",
+        "status_label": "Danh mục cũ đánh dấu mất — cần xác minh"
+      },
+      {
+        "id": 1814,
+        "source_id": 1737,
+        "title": "phai dấu cuộc tình",
+        "year": "2018",
+        "started_at": "2018-09-19T23:07",
+        "ended_at": "2018-09-19T23:11",
+        "collection": null,
+        "source_file": null,
+        "source_paragraph": null,
+        "storage": "mất bản viết tay",
+        "content_status": null,
+        "content_length": 0,
+        "report_status": "needs-verification",
+        "status_label": "Danh mục cũ đánh dấu mất — cần xác minh"
+      }
+    ],
+    "policy": "Only fill matching existing id+title+start time with empty content; original id/title/timestamps preserved; no database written.",
+    "original_summary": {
+      "completed": 2604,
+      "available": 1820,
+      "lost_original": 784,
+      "with_text": 1786,
+      "available_text_unverified": 34
+    }
+  }
 }

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <base href="/">
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#21392f">
+  <meta name="description" content="Phòng sáng tác Sakalis - viết thơ, lưu bản nháp, biên tập và đồng bộ Google Sheets.">
+  <title>Phòng sáng tác | Sakalis Google Sheets</title>
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./assets/css/admin.css?v=sheets-netlify-2.2.0">
+  <link rel="stylesheet" href="./assets/css/youtube-playlist.css?v=sheets-netlify-2.2.0">
+  <script src="./sheets-config.js?v=sheets-netlify-2.2.0"></script>
+  <script src="./assets/js/sheets-client.js?v=sheets-netlify-2.2.0"></script>
+  <script defer src="./assets/js/youtube-playlist.js?v=sheets-netlify-2.2.0"></script>
+  <script type="module" src="./assets/js/admin.js?v=sheets-netlify-2.2.0"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="./index.html?view=books" aria-label="Sakalis - về tủ sách">
+      <span class="wordmark-symbol">S<span>✳</span></span>
+      <span class="wordmark-name">sakalis <small>PHÒNG SÁNG TÁC</small></span>
+    </a>
+    <div class="topbar-right">
+      <div class="studio-audio-controls" aria-label="Nhạc nền phòng sáng tác">
+        <button id="studioMusicToggle" class="studio-audio-btn" type="button" aria-pressed="false" title="Bật hoặc tắt nhạc có sẵn">♫ <span>Bật nhạc nền</span></button>
+        <label for="studioMusicVolume" class="sr-only">Âm lượng nhạc nền</label><input id="studioMusicVolume" class="studio-audio-volume" type="range" min="0" max="1" step="0.01" value="0.38" aria-label="Âm lượng nhạc nền">
+        <button id="studioYouTubeOpen" class="studio-audio-btn" type="button" title="Mở trình phát playlist YouTube có video hiển thị">▶ <span>YouTube</span></button>
+      </div>
+      <audio id="studioBackgroundAudio" src="./assets/audio/sakalis-background.mp3" loop preload="none" aria-label="Nhạc nền phòng sáng tác"></audio>
+      <div class="sync-status" id="cloudStatus" role="status" aria-live="polite">Đang kết nối Google Sheets...</div>
+      <a class="book-link" href="./index.html?view=books" title="Về tủ sách Sakalis">↗ &nbsp; Tủ sách</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="login-card" id="authPanel" hidden>
+      <div class="eyebrow">SAKALIS · KHÔNG GIAN CÁ NHÂN</div>
+      <h1>Một nơi để<br><em>viết những điều chưa nói.</em></h1>
+      <p>Đăng nhập bằng tài khoản quản trị để mở bản thảo và đồng bộ thơ lên Google Sheets. Khi đổi tên miền sang Netlify, cần cập nhật WEBSITE_ORIGIN trong Apps Script.</p>
+      <form id="loginForm">
+        <label for="email">Mã quản trị</label>
+        <input id="email" type="text" autocomplete="username" required placeholder="Nhập mã quản trị">
+        <label for="password">Mật khẩu</label>
+        <input id="password" type="password" autocomplete="current-password" required placeholder="Mật khẩu đăng nhập">
+        <button id="loginButton" class="button button-primary" type="submit">Vào phòng sáng tác <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="login-note">Bản nháp được lưu trong trình duyệt. Chỉ chủ sở hữu mới được ghi dữ liệu lên Google Sheets.</p>
+    </section>
+
+    <section class="workspace" id="workspace" hidden>
+      <div class="workspace-heading">
+        <div>
+          <p class="eyebrow">GÓC NHỎ DÀNH CHO NHỮNG VẦN THƠ</p>
+          <h1>Phòng sáng tác<span>.</span></h1>
+          <p class="workspace-subtitle">Từng dòng viết đều được giữ lại.</p>
+        </div>
+        <div class="account-menu">
+          <span class="avatar" aria-hidden="true">S</span>
+          <div class="account-meta"><small>Đang đăng nhập</small><strong id="accountName"></strong></div>
+          <button class="icon-button" id="logoutButton" type="button" title="Đăng xuất" aria-label="Đăng xuất">↪</button>
+        </div>
+      </div>
+
+      <div class="studio-layout" id="studioLayout">
+        <aside class="library-pane" id="libraryPane" aria-label="Bài thơ và bản nháp gần đây">
+          <div class="pane-kicker">THƯ VIỆN CỦA TÔI <span class="small-dot"></span></div>
+          <button class="new-poem-button" id="newPoem" type="button"><span aria-hidden="true">＋</span> Viết bài thơ mới <span aria-hidden="true">↗</span></button>
+          <div class="sidebar-divider"></div>
+          <div class="search-wrap">
+            <span aria-hidden="true">⌕</span>
+            <input id="search" type="search" placeholder="Tìm tên bài hoặc STT..." autocomplete="off" aria-label="Tìm trong danh mục thơ">
+            <kbd>/</kbd>
+          </div>
+          <div class="sidebar-tabs" id="sidebarTabs" aria-label="Phân loại bài thơ">
+            <button type="button" class="active" data-tab="recent" aria-pressed="true">Gần đây</button>
+            <button type="button" data-tab="drafts" aria-pressed="false">Bản nháp</button>
+            <button type="button" data-tab="library" aria-pressed="false">Tất cả</button>
+            <button type="button" data-tab="trash" aria-pressed="false">Thùng rác <span id="trashCount" class="trash-count">0</span></button>
+          </div>
+          <div class="poem-results" id="searchResults" aria-live="polite"></div>
+          <div class="library-foot"><span id="archiveCount">Đang tải thư viện...</span><span class="library-foot-icon">✧</span></div>
+        </aside>
+
+        <section class="editor-shell" aria-label="Trang biên soạn bài thơ">
+          <div class="editor-toolbar">
+            <div class="editor-breadcrumb">
+              <span class="editor-circle">✦</span>
+              <div><span class="eyebrow" id="editorCaption">ĐANG SÁNG TÁC</span><strong id="editorHeading">Một trang giấy mới</strong></div>
+            </div>
+            <div class="editor-controls">
+              <button class="tool-button font-button" id="fontSmaller" type="button" title="Thu nhỏ chữ thơ" aria-label="Thu nhỏ chữ thơ">A−</button>
+              <span id="fontSizeValue" class="font-size-value">21</span>
+              <button class="tool-button font-button" id="fontLarger" type="button" title="Phóng to chữ thơ" aria-label="Phóng to chữ thơ">A+</button>
+              <span class="tool-divider"></span>
+              <button class="tool-button focus-button" id="focusToggle" type="button" aria-pressed="false" title="Ẩn các thanh bên để tập trung viết">▣ <span>Chế độ tập trung</span></button>
+              <button class="tool-button details-toggle" id="detailsToggle" type="button" aria-label="Hiện hoặc ẩn thông tin tác phẩm">☷</button>
+            </div>
+          </div>
+
+          <form id="poemForm" autocomplete="off">
+            <div class="paper">
+              <div class="paper-edge"></div>
+              <div class="paper-inner">
+                <div class="paper-label"><span id="paperDate">TRANG VIẾT MỚI</span><span aria-hidden="true">✳</span></div>
+                <input class="poem-title" id="poemTitle" name="title" maxlength="150" required placeholder="Tên bài thơ..." aria-label="Tên bài thơ">
+                <div class="paper-ornament" aria-hidden="true"><span></span> ✦ <span></span></div>
+                <label class="sr-only" for="poemContent">Nội dung bài thơ</label>
+                <textarea id="poemContent" name="content" placeholder="Hãy bắt đầu bằng một câu thơ...&#10;&#10;Mỗi dòng là một điều muốn giữ lại." spellcheck="false" aria-describedby="writingHint"></textarea>
+              </div>
+              <div class="paper-bottom-mark">S A K A L I S <span>✳</span></div>
+            </div>
+            <div class="writing-footer">
+              <div class="writing-progress">
+                <span class="saved-indicator" id="draftInfo">● Đang chuẩn bị trang viết</span>
+                <span class="writing-separator">·</span>
+                <span id="liveStats" aria-live="off" title="Ký tự tính cả khoảng trắng và xuống dòng">0 dòng · 0 từ · 0 ký tự</span><span class="writing-chars-secondary" id="liveCharsNoSpaces">0 không tính khoảng trắng</span>
+              </div>
+              <div class="actions">
+                <button type="button" id="moveToTrash" class="button button-danger-outline">Xóa bản nháp</button>
+                <button type="button" id="restorePoem" class="button button-primary" hidden>↶ &nbsp; Khôi phục bài thơ</button>
+                <button type="button" id="saveDraft" class="button button-outline">Lưu bản nháp</button>
+                <button type="submit" id="publishButton" class="button button-primary">Hoàn thành & đồng bộ <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+            <p class="keyboard-hint" id="writingHint">Tự viết hoa đầu dòng và sau dấu chấm · Tự lưu khi ngừng gõ · <kbd>Ctrl</kbd> + <kbd>S</kbd> để lưu nháp · <kbd>Ctrl</kbd> + <kbd>Enter</kbd> để hoàn thành và đồng bộ</p>
+          </form>
+        </section>
+
+        <aside class="details-pane" id="detailsPane" aria-label="Thông tin và tiến trình tác phẩm">
+          <div class="details-header"><div class="eyebrow">THÔNG TIN TÁC PHẨM</div><button id="closeDetails" type="button" class="hide-details" title="Ẩn thông tin" aria-label="Ẩn thông tin">×</button></div>
+          <div class="state-panel"><span class="state-dot"></span><div><strong id="poemState">Bản nháp</strong><p id="poemStateDescription">Nội dung vẫn nằm trên máy của mày.</p></div></div>
+          <button id="discardDraft" type="button" class="discard-draft" hidden>× &nbsp; Xóa bản nháp trên máy</button>
+          <div class="details-form">
+            <div class="date-editor" id="startDateGroup">
+              <div class="date-editor-heading"><strong>Bắt đầu sáng tác</strong><button type="button" id="nowStart" class="date-now">↺ Bây giờ</button></div>
+              <div class="date-pair">
+                <label for="startedAtDate"><span>Ngày <span class="date-hint">▦</span></span><input type="date" id="startedAtDate" lang="vi" aria-label="Chọn ngày bắt đầu sáng tác"></label>
+                <label for="startedAtTime"><span>Giờ <span class="date-hint">◷</span></span><input type="time" id="startedAtTime" lang="vi" step="60" aria-label="Chọn giờ bắt đầu sáng tác"></label>
+              </div>
+              <div class="date-shortcuts"><button type="button" id="todayStart">Hôm nay</button><button type="button" id="yesterdayStart">Hôm qua</button></div>
+              <p class="date-readable" id="startedAtPreview">Chưa có ngày bắt đầu</p>
+              <input type="hidden" id="startedAt">
+            </div>
+            <div class="date-editor" id="endDateGroup">
+              <div class="date-editor-heading"><strong>Hoàn thành lúc</strong><button type="button" id="nowEnd" class="date-now">↺ Bây giờ</button></div>
+              <div class="date-pair">
+                <label for="endedAtDate"><span>Ngày <span class="date-hint">▦</span></span><input type="date" id="endedAtDate" lang="vi" aria-label="Chọn ngày hoàn thành"></label>
+                <label for="endedAtTime"><span>Giờ <span class="date-hint">◷</span></span><input type="time" id="endedAtTime" lang="vi" step="60" aria-label="Chọn giờ hoàn thành"></label>
+              </div>
+              <div class="date-shortcuts"><button type="button" id="clearEnd">Chưa hoàn thành · Xóa ngày kết</button></div>
+              <p class="date-readable" id="endedAtPreview">Chưa có thời gian hoàn thành</p>
+              <input type="hidden" id="endedAt">
+            </div>
+            <label for="collection">Thuộc tập thơ</label>
+            <input id="collection" placeholder="Chọn hoặc nhập tên tập..." list="collectionSuggestions" autocomplete="off">
+            <datalist id="collectionSuggestions"></datalist>
+            <label for="storage">Tình trạng bản gốc</label>
+            <select id="storage"><option value="còn bản lưu">Có bản lưu</option><option value="mất bản viết tay">Mất bản viết tay</option><option value="chưa xác định">Chưa xác định</option></select>
+            <p class="details-help">Chọn ngày từ lịch và giờ theo định dạng 24 giờ. Có thể chỉ chọn ngày, bỏ trống giờ. Ngày giờ cũ được giữ nguyên khi mày không chỉnh sửa.</p>
+          </div>
+          <div class="details-separator"></div>
+          <div class="session-summary">
+            <div><span>Mã bài thơ</span><strong id="poemIdLabel">Chưa cấp</strong></div>
+            <div><span>Nguồn lưu</span><strong id="poemSourceLabel">Bản sáng tác mới</strong></div>
+          </div>
+          <div class="trash-information">Bài đã xóa được chuyển vào <b>Thùng rác Google Sheets</b> để khôi phục. Dữ liệu không bị xóa vĩnh viễn.</div>
+          <div class="quiet-quote">“Mỗi bài thơ là một khoảng trời, không nhất thiết phải vội hoàn thành.” <span>✦</span></div>
+        </aside>
+      </div>
+
+      <details class="utilities" id="utilities">
+        <summary><span>✳ &nbsp; Quản lý thư viện và sao lưu</span><span class="utility-hint">Nhập dữ liệu cũ · Xuất JSON · Công cụ quản trị</span></summary>
+        <div class="utility-grid">
+          <section class="utility-card importer">
+            <div class="eyebrow">GOOGLE SHEETS</div>
+            <h2>Thư viện đã nhập</h2>
+            <p>Đã nhập <strong>2.604 bài thơ</strong> vào Google Sheets. Nguồn này đang được dùng để đọc và lưu tác phẩm mới.</p>
+            <p class="utility-description"><a href="./restore-2018.html" target="_blank" rel="noopener" style="color:#205749;font-weight:700">↗ Khôi phục nội dung thơ 2018 từ Word (chỉ điền bài trống)</a></p>
+            <button type="button" id="importBasePoems" class="button button-outline" disabled>Đã có dữ liệu gốc</button>
+            <progress id="importProgress" max="2604" value="0" hidden></progress>
+            <p id="importStatus" class="utility-description" role="status">Dữ liệu nền đã có trên Google Sheets. Không cần nhập lại.</p>
+          </section>
+          <section class="utility-card backups">
+            <div class="eyebrow">AN TOÀN DỮ LIỆU</div>
+            <h2>Xuất bản sao dự phòng</h2>
+            <p>Tải thư viện đã ghép các thay đổi từ Google Sheets về một file JSON để lưu trữ riêng.</p>
+            <button type="button" id="exportJson" class="button button-outline">↓ &nbsp; Xuất JSON sao lưu</button>
+            <p class="utility-description">Bản nháp chưa đồng bộ được lưu trong trình duyệt đang sử dụng.</p>
+          </section>
+        </div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
