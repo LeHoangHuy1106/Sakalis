@@ -34,3 +34,9 @@
 
 /assets/css/app-longform-v3.css
   Cache-Control: no-cache, must-revalidate
+
+/admin.html
+  Cache-Control: no-store, max-age=0
+
+/assets/js/admin-studio-v3.2.js
+  Cache-Control: no-store, max-age=0

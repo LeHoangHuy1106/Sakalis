@@ -1,2 +1,2 @@
-SAKALIS READER v3.1.0
-Văn xuôi không bắt buộc; lưu thơ độc lập, không báo lỗi giả khi thiếu cột prose.
+SAKALIS READER v3.2.0
+Phòng sáng tác: thơ lưu độc lập, văn xuôi tùy chọn.
