@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta name="sakalis-studio-version" content="3.2.0">
+  <meta name="sakalis-studio-version" content="3.2.1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Pinyon+Script&family=Playwrite+DE+Grund:wght@100..400&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@
   <script src="./sheets-config.js?v=sheets-netlify-2.9.0"></script>
   <script src="./assets/js/sheets-client.js?v=sheets-netlify-2.9.0"></script>
   <script defer src="./assets/js/youtube-playlist.js?v=sheets-netlify-2.9.0"></script>
-  <script type="module" src="./assets/js/admin-studio-v3.2.js?v=3.2.0"></script>
+  <script type="module" src="./assets/js/admin-studio-v3.2.1.js?v=3.2.1"></script>
 </head>
 <body>
   <header class="topbar">
@@ -119,6 +119,7 @@
                   <label class="prose-editor-label" for="proseContent">(Văn xuôi chuyển thể · không bắt buộc)</label>
                   <p class="prose-editor-help">Không cần viết văn xuôi để lưu hay xuất bản bài thơ. Có thể thêm hoặc sửa phần này bất cứ lúc nào; văn xuôi được lưu riêng khi máy chủ hỗ trợ.</p>
                   <textarea id="proseContent" name="prose" maxlength="48000" placeholder="Viết bản chuyển thể thành văn xuôi ở đây..." spellcheck="true"></textarea>
+                  <button type="button" hidden id="syncProse" class="button button-outline">Chỉ đồng bộ văn xuôi</button>
                   <small id="proseStats" class="prose-editor-stats" aria-live="polite">0 từ · 0 ký tự</small>
                 </div>
               </div>
@@ -138,6 +139,7 @@
               </div>
             </div>
             <p class="keyboard-hint" id="writingHint">Tự viết hoa đầu dòng và sau dấu chấm · Tự lưu khi ngừng gõ · <kbd>Ctrl</kbd> + <kbd>S</kbd> để lưu nháp · <kbd>Ctrl</kbd> + <kbd>Enter</kbd> để hoàn thành và đồng bộ</p>
+            <footer style="text-align:right;font:11px system-ui;opacity:.75;padding:3px 8px">v3.2.1</footer>
           </form>
         </section>
 
