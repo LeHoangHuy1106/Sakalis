@@ -465,7 +465,7 @@
         </article>
         ${renderProseCompanion(p)}
       </div>
-      <footer class="reader-bottom sakalis-longform-footer"><div class="page-side"><button type="button" class="nav-button" data-action="prev" title="Đọc bài thơ trước">${icon('chev-left')}<span>Bài trước</span></button></div>
+      <footer class="reader-bottom sakalis-longform-footer" style="position:relative;padding-bottom:17px"><small style="position:absolute;bottom:1px;right:5px;font:11px system-ui;opacity:.72">v3.2.1</small><div class="page-side"><button type="button" class="nav-button" data-action="prev" title="Đọc bài thơ trước">${icon('chev-left')}<span>Bài trước</span></button></div>
       <div class="reader-bottom-center"><div class="reader-progress" id="readerProgress" role="progressbar" aria-label="Tiến độ cuộn trang đọc" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="readerProgressBar" style="width:0%"></span></div><div class="page-indicator" id="pageIndicator">Cuộn xuống để đọc</div></div>
       <div class="page-side"><button type="button" class="nav-button" data-action="next" title="Đọc bài thơ kế tiếp"><span>Bài tiếp</span>${icon('chev-right')}</button></div></footer>
     </section>`;
@@ -571,7 +571,7 @@
          <button type="button" class="studio-btn" data-action="mark-read">${icon(S.finished.has(p.id)?'check-circle':'check','sm')} ${S.finished.has(p.id)?'Đã đọc xong · Bỏ dấu':'Đánh dấu đã đọc'}</button>
       </section>
       ${matches.length?`<section class="inspector-section"><h3>Đọc tiếp</h3><div class="related-list">${matches.map((x,i)=>`<button class="related-item" data-poem="${x.id}" type="button"><span class="related-num">${String(i+1).padStart(2,'0')}</span><span><strong>${escapeHTML(x.title)}</strong><small>${escapeHTML(yearOf(x))} · ${escapeHTML(x.collection||'Bài thơ')}</small></span></button>`).join('')}</div></section>`:''}
-      <div class="inspector-footer">SAKALIS · THE MEMORY OF WORDS</div>`;
+      <div class="inspector-footer">SAKALIS · THE MEMORY OF WORDS · v3.2.1</div>`;
   }
   // A collection is a physical book in the UI; a poem is an individual leaf, not another book.
   const bookPalette=name=>{let hash=0;for(const c of normalize(name))hash=(hash*33+c.charCodeAt(0))>>>0;return hash%10;};

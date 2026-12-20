@@ -1,4 +1,4 @@
-/* SAKALIS Sheets API v2.7 — remember trusted browsers; public reads, protected writes.
+/* SAKALIS Sheets API v3.2.1 — remember trusted browsers; public reads, protected writes.
  * Set Script Properties: ADMIN_CODE, ADMIN_PASSWORD.
  * Netlify origin is fixed below, outside credentials.
  * Never include admin credentials in website source. */
@@ -29,7 +29,7 @@ function poem_(row){const p={};HEADERS.forEach((k,i)=>{p[k]=serialize_(row[i]);}
   for(const k of ['source_range','restoration_2018']){try{if(p[k])p[k]=JSON.parse(p[k]);else p[k]=null;}catch{ /* preserve original text */ }}
   return p;}
 function all_(){const sh=sheet_(),n=sh.getLastRow();if(n<=1)return [];return sh.getRange(2,1,n-1,Math.min(HEADERS.length,sh.getMaxColumns())).getValues().filter(r=>Number(r[0])>0).map(poem_);}
-function doGet(e){try{const a=(e&&e.parameter)||{};if(a.action==='ping')return json_({ok:true,service:'SAKALIS Sheets',timestamp:new Date().toISOString()},a.callback);
+function doGet(e){try{const a=(e&&e.parameter)||{};if(a.action==='ping')return json_({ok:true,service:'SAKALIS Sheets',version:'3.2.1',timestamp:new Date().toISOString()},a.callback);
   if(a.action==='list'||!a.action)return json_({ok:true,poems:all_(),serverTime:new Date().toISOString()},a.callback);
   return json_({ok:false,error:'Unknown action'},a.callback);
 }catch(err){return json_({ok:false,error:String(err.message||err)},e&&e.parameter&&e.parameter.callback);}}
@@ -91,6 +91,29 @@ function login_(v){
 function assertOwner_(v){if(!validSession_(v.token))throw Error('Phiên quản trị hết hạn hoặc đã đăng xuất. Đăng nhập lại.');}
 function indexOf_(sh,id){const last=sh.getLastRow();if(last<2)return -1;const values=sh.getRange(2,1,last-1,1).getValues();for(let i=0;i<values.length;i++)if(Number(values[i][0])===id)return i+2;return -1;}
 function asText_(v,max){const s=v==null?'':String(v);if(s.length>max)throw Error('Trường dữ liệu quá dài.');return s;}
+function syncProse_(v){
+  assertOwner_(v);
+  const id=Number(v.id);
+  if(!Number.isSafeInteger(id)||id<1||typeof v.prose!=='string'||!v.prose.trim())throw Error('Cần ID bài và nội dung văn xuôi.');
+  const prose=asText_(v.prose,48000);
+  const lock=LockService.getScriptLock();lock.waitLock(30000);
+  try{
+    const sh=sheet_(),row=indexOf_(sh,id);
+    if(row<2)throw Error('Không tìm thấy bài #'+id);
+    ensureProseColumn_(sh);
+    const read=()=>poem_(sh.getRange(row,1,1,17).getValues()[0]);
+    const old=read();
+    if(old.deletedAt||old.id!==id||old.title!==v.originalTitle)throw Error('Bài đã thay đổi. Hãy kiểm tra lại #'+id);
+    if(old.prose===prose)return {ok:true,poem:old};
+    if(old.prose!==v.previous)throw Error('Văn xuôi đã thay đổi trên Sheets. Hãy sao lưu nháp và tải lại trước khi sửa.');
+    sh.getRange(row,16,1,2).setValues([[new Date().toISOString(),proseCell_(prose)]]);
+    SpreadsheetApp.flush();
+    const saved=read();
+    if(saved.id!==id||saved.prose!==prose)throw Error('Chưa xác nhận được văn xuôi ở cột Q.');
+    return {ok:true,poem:saved};
+  }finally{lock.releaseLock();}
+}
+function proseCell_(text){return /^[=']/.test(text)?"'"+text:text;}
 function write_(v){assertOwner_(v);const p=v.poem;if(!p||typeof p!=='object')throw Error('Thiếu bài thơ.');
  const title=asText_(p.title,150).trim(),content=asText_(p.content,150000),prose=p.prose===undefined?undefined:asText_(p.prose,48000);if(!title||!content.trim())throw Error('Thiếu nhan đề hoặc nội dung.');
  const lock=LockService.getScriptLock();lock.waitLock(30000);
@@ -101,6 +124,7 @@ function write_(v){assertOwner_(v);const p=v.poem;if(!p||typeof p!=='object')thr
   if(prev.deletedAt)throw Error('Bài nằm trong thùng rác. Hãy khôi phục trước.');
   const data={...prev,...p,id,title,content,updatedAt:new Date().toISOString()};
   if(prose!==undefined)data.prose=prose;
+  if(data.prose)data.prose=proseCell_(data.prose);
   const cells=HEADERS.map(k=>{let x=data[k];if(x==null)return '';if(typeof x==='object')return JSON.stringify(x);return String(x);});
   if(row<0){sh.appendRow(cells);row=sh.getLastRow();}else sh.getRange(row,1,1,HEADERS.length).setValues([cells]);
   SpreadsheetApp.flush();const verified=poem_(sh.getRange(row,1,1,HEADERS.length).getValues()[0]);
@@ -117,5 +141,5 @@ function postResult_(result,nonce){
  return HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 function doPost(e){let data={},response;try{data=JSON.parse(e&&e.parameter&&e.parameter.payload||'{}');if(!data||typeof data!=='object')throw Error('Payload sai');
-  switch(data.action){case 'login':response=login_(data);break;case 'save':response=write_(data);break;case 'trash':response=trash_(data,false);break;case 'restore':response=trash_(data,true);break;case 'logout':assertOwner_(data);properties_().deleteProperty(sessionKey_(data.token));response={ok:true};break;case 'verify':assertOwner_(data);response={ok:true,persistent:true};break;default:throw Error('Hành động không hợp lệ.');}
+  switch(data.action){case 'syncProse':response=syncProse_(data);break;case 'saveWithProse':response=write_(data);break;case 'login':response=login_(data);break;case 'save':response=write_(data);break;case 'trash':response=trash_(data,false);break;case 'restore':response=trash_(data,true);break;case 'logout':assertOwner_(data);properties_().deleteProperty(sessionKey_(data.token));response={ok:true};break;case 'verify':assertOwner_(data);response={ok:true,persistent:true};break;default:throw Error('Hành động không hợp lệ.');}
  }catch(ex){response={ok:false,error:String(ex.message||ex)};}return postResult_(response,data.nonce);}

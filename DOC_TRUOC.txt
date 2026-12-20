@@ -1,0 +1,7 @@
+SAKALIS v3.2.1 • Nâng cấp từ v3.2
+1. Sao chép văn xuôi trong nháp #2718 ra một file riêng trước khi nâng cấp. Giữ nguyên trình duyệt, hồ sơ và tên miền đang dùng.
+2. Sao lưu Code.gs hiện tại. Đối chiếu DB_ID, TAB và WEBSITE_ORIGIN với cấu hình đang chạy. Bản này dùng Database_sakalis và https://sakalis.netlify.app. Cột Q dành cho prose. Nếu đang dùng Q vào việc khác thì dừng và kiểm tra.
+3. Thay nội dung Code.gs trong dự án Apps Script hiện có bằng APPS_SCRIPT/Code.gs. Giữ các Script Properties. Lưu và cập nhật chính deployment đang dùng sang phiên bản mới để giữ URL /exec trong sheets-config.js.
+4. Đưa nội dung NETLIFY_UPLOAD lên site Netlify hiện có. index.html phải ở gốc. Không đưa Code.gs lên Netlify.
+5. Mở https://sakalis.netlify.app/admin.html?edit=2718 sau khi cập nhật. Kiểm tra v3.2.1 ở cuối trang viết, đúng tiêu đề, đúng ID và bản nháp. Nhấn “Chỉ đồng bộ văn xuôi #2718”. Kiểm tra cột Q của dòng có ID 2718. Bản nháp vẫn được giữ. Nút này chỉ ghi văn xuôi và thời điểm cập nhật. Nếu máy chủ báo xung đột, đối chiếu hai bản trước khi lưu tiếp.
+6. Với bài mới, dùng Hoàn thành & đồng bộ như cũ. Thơ không cần văn xuôi. Các lệnh lưu có văn xuôi cần backend v3.2.1. Khi chưa có phản hồi, kiểm tra Sheets trước khi thử tạo bài lại.

@@ -1,4 +1,4 @@
-/* Sakalis Poetry Studio - Netlify v3.2.0; prose optional.
+/* Sakalis Poetry Studio - Netlify v3.2.1; prose optional.
    Drafts remain local until explicitly saved; server-side Apps Script checks each write.
    Legacy localStorage keys are preserved to protect unsynced drafts from older versions. */
 const $ = q => document.querySelector(q);
@@ -251,7 +251,9 @@ function setEditor(values,{id=null,draftId=null,draft=null,trashed=false}={}){
   const v=values||{};
   $('#poemTitle').value=v.title||'';
   $('#poemContent').value=v.content||'';
-  $('#proseContent').value=editorProse(v);
+  $('#proseContent').value=draft && typeof v.prose==='string'?v.prose:editorProse(v);
+  $('#syncProse').hidden=id===null||trashed;
+  $('#syncProse').textContent='Chỉ đồng bộ văn xuôi #'+id;
   setPoemDate('startedAt',v.started_at|| (id===null?nowLocal():''));
   setPoemDate('endedAt',v.ended_at||'');
   $('#collection').value=v.collection||'';
@@ -338,6 +340,30 @@ function errorText(e){const code=String(e?.code||'');const messages={
 };return messages[code]||e?.message||'Không xác định lỗi.';}
 function canSave(){return !!currentUser&&sheets?.configured()&&!busy;}
 function nextArchiveId(){return Math.max(2716,...catalog.filter(p=>p.id<10000000).map(p=>p.id),...trash.filter(p=>p.id<10000000).map(p=>p.id))+1;}
+function syncError(err){
+ const message=errorText(err);
+ return /hành động không hợp lệ|unknown action|invalid action/i.test(message)
+ ? 'Máy chủ chưa hỗ trợ đồng bộ văn xuôi. Cập nhật bản triển khai Apps Script lên v3.2.1.'
+ : message;
+}
+async function syncProse(){
+ const id=selectedId;
+ if(!canSave()||selectedTrashed||!id)return;
+ const old=remote.find(p=>Number(p.id)===id);
+ if(!old||old.deletedAt)return status('Chưa tải được bài từ Sheets. Kiểm tra kết nối.','error');
+ const prose=$('#proseContent').value;
+ if(!prose.trim())return status('Nhập văn xuôi trước khi đồng bộ riêng.','error');
+ if(!saveLocalDraft())return;
+ busy=true;$('#syncProse').disabled=true;$('#publishButton').disabled=true;
+ try{
+   const {poem}=await sheets.post({action:'syncProse',token:currentUser.token,id,prose,previous:old.prose||'',originalTitle:old.title});
+   if(Number(poem?.id)!==id||poem.prose!==prose)throw Error('Chưa xác nhận được cột Q.');
+   remote=remote.filter(p=>Number(p.id)!==id).concat([poem]);updateCatalog();
+   const msg='Đã đồng bộ văn xuôi #'+id+'. Giữ nguyên thơ và bản nháp trên máy.';
+   status(msg,'success');showToast(msg,'success');
+ }catch(err){if(!expiredWhileEditing(err))status(syncError(err),'error');}
+ finally{busy=false;$('#syncProse').disabled=false;$('#publishButton').disabled=false;}
+}
 async function submitPoem(e){
  e.preventDefault();if(selectedTrashed){status('Hãy khôi phục bài thơ trước khi sửa.','error');return;}flushDraft();
  if(!canSave()){saveLocalDraft();status('Cần đăng nhập quản trị Google Sheets. Nháp còn lưu trên thiết bị.','error');return;}
@@ -356,9 +382,10 @@ async function submitPoem(e){
  const patch={...form,source_id:original?.source_id??null,source_file:original?.source_file??null,source_paragraph:original?.source_paragraph??null,note:original?.note??null,content_status:original?.content_status??null,source_range:original?.source_range??null};
  if(!hasProseChange)delete patch.prose; // No prose => independent poetry save.
  if(selectedId!==null)patch.id=selectedId;
+ if(hasProseChange&&!saveLocalDraft())return;
  const priorDraftKey=currentDraftKey();busy=true;$('#publishButton').disabled=true;
  status('Đang ghi vào Google Sheets, chưa được rời trang...');
- try{const result=await sheets.post({action:'save',token:currentUser.token,create:selectedId===null,poem:patch});
+ try{const result=await sheets.post({action:hasProseChange?'saveWithProse':'save',token:currentUser.token,create:selectedId===null,poem:patch});
    const saved=result?.poem,id=Number(saved?.id);
    if(!Number.isSafeInteger(id)||id<1)throw Error('Google Sheets chưa xác nhận ID của bài thơ. Hãy kiểm tra trang tính trước khi lưu lại.');
    // Máy chủ đã xác nhận LƯU THƠ. Không coi việc thiếu trường prose là lỗi
@@ -379,13 +406,16 @@ async function submitPoem(e){
      const notice='Bài thơ #'+id+' đã lưu. Phần văn xuôi chưa được máy chủ xác nhận; '+(retained?'đã giữ trong bản nháp để đồng bộ sau.':'hãy sao lưu phần văn xuôi trước khi rời trang.');
      status(notice,'warning');showToast(notice,'error');
    }
- }catch(err){saveLocalDraft();if(!expiredWhileEditing(err))status('Chưa xác nhận lưu dữ liệu: '+errorText(err),'error');}
+ }catch(err){saveLocalDraft();if(!expiredWhileEditing(err))status('Chưa xác nhận lưu dữ liệu: '+syncError(err),'error');}
  finally{busy=false;$('#publishButton').disabled=false;}
 }
 async function listenPoems(){
  if(!sheets?.configured()){status('Thiếu URL Apps Script trong sheets-config.js','error');return;}
  try{const result=await sheets.list();remote=(result.poems||[]).map(p=>({...p,id:Number(p.id)}));
-   updateCatalog();status('Đã tải '+remote.length.toLocaleString('vi-VN')+' bài trực tiếp từ Google Sheets.','success');
+   updateCatalog();
+   const target=Number(new URLSearchParams(location.search).get('edit'));
+   if(target && selectedId===null && !edited && !contentExists(editorFields()) && remote.some(p=>p.id===target&&!p.deletedAt))selectPoem(target);
+   status('Đã tải '+remote.length.toLocaleString('vi-VN')+' bài trực tiếp từ Google Sheets.','success');
  }catch(e){status('Không đọc được Google Sheets: '+errorText(e),'error');}
 }
 function readDeviceToken(){
@@ -511,6 +541,7 @@ async function setup(){
   for(const el of document.querySelectorAll('#poemForm input,#poemForm textarea,#detailsPane input,#detailsPane select')){
     el.addEventListener('input',markDirty);el.addEventListener('change',markDirty);
   }
+  $('#syncProse').addEventListener('click',syncProse);
   $('#saveDraft').addEventListener('click',()=>saveLocalDraft(true));
   $('#moveToTrash').addEventListener('click',moveToTrash);
   $('#restorePoem').addEventListener('click',restoreFromTrash);
@@ -587,4 +618,4 @@ async function setup(){
 }
 setup();
 
-console.info('[Sakalis] Phòng sáng tác v3.2.0 - thơ lưu độc lập, văn xuôi tùy chọn.');
+console.info('[Sakalis] Phòng sáng tác v3.2.1 - thơ lưu độc lập, văn xuôi tùy chọn.');
