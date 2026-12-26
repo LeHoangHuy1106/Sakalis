@@ -116,6 +116,67 @@
       for(const k of [...confusions(a).map(x=>x+' '+b),...confusions(b).map(x=>a+' '+x)])if(!pairs.has(k)&&!wrongPairs.has(k))wrongPairs.set(k,good);
   }
 
+  /* Đoán theo ngữ cảnh: các cặp chữ hay đi liền nhau trong thơ (assets/data/spell-pairs.js).
+     Một chữ có thật nhưng lạc lõng ("xim lỗi") bị nhắc khi một chữ viết gần giống hợp với hai bên hơn hẳn. */
+  let model=null;
+  const MARGIN=6.5,SMOOTH=60,COMPOUND=20,SPAN=16384;
+  const DIGITS='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+,-./:;<=>?@[]^_{}~';
+  /* words: "chữ số-lần|...", xếp theo mức hay gặp. next: mỗi chữ một đoạn, trong đó các nhóm cách nhau bằng dấu cách
+     ứng với số lần base*1.5^k; mỗi nhóm là các chữ đứng sau, ghi bằng khoảng cách giữa hai số thứ tự
+     (nửa đầu DIGITS: hết số; nửa sau: còn chữ số tiếp theo). */
+  function learnPairs(data){
+    const id=new Map(),count=[],bi=new Map(),forms=new Map(),half=DIGITS.length>>1,value=new Map([...DIGITS].map((c,i)=>[c,i]));let total=0;
+    data.words.split('|').forEach((x,i)=>{const [w,c]=x.split(' ');id.set(w,i);count.push(+c);total+=+c;});
+    data.next.split('|').forEach((part,left)=>part.split(' ').forEach((group,k)=>{
+      const n=Math.round(data.base*Math.pow(1.5,k));let at=-1,num=0;
+      for(const c of group){const v=value.get(c);if(v>=half){num=num*half+v-half;continue;}at+=num*half+v+1;num=0;bi.set(left*SPAN+at,n);}
+    }));
+    for(const w of syllables.keys()){const {o,r,t}=parts(w),k=o+'|'+t;if(!forms.has(k))forms.set(k,[]);forms.get(k).push([r,w]);}
+    const plain=new Map();
+    for(const w of syllables.keys()){const k=w.normalize('NFD').replace(/\p{M}/gu,'').replace(/đ/g,'d');if(k===w)continue;if(!plain.has(k))plain.set(k,[]);plain.get(k).push(w);}
+    model={id,count,bi,total,forms,plain,near:new Map(),rimes:new Map()};
+  }
+  function parts(n){const s=split(n),m=s.plain.match(ONSET);return {o:m[1]||'',r:m[2],t:s.tone};}
+  const KEYS=['qwertyuiop','asdfghjkl','zxcvbnm'];
+  const adjacent=(a,b)=>KEYS.some((row,y)=>{const x=row.indexOf(a);if(x<0)return false;return [[y,x-1],[y,x+1],[y+1,x],[y+1,x-1],[y-1,x],[y-1,x+1]].some(([j,i])=>KEYS[j]?.[i]===b);});
+  /* Các chữ có thật chỉ khác một lỗi nhỏ, kèm mức phạt: càng ít gặp kiểu lỗi đó thì càng phải chắc mới nhắc. */
+  function neighbours(n){
+    let list=model.near.get(n);if(list)return list;
+    const out=new Map(),{o,r,t}=parts(n),add=(w,c)=>{if(w!==n&&syllables.has(w)&&!(out.get(w)<=c))out.set(w,c);};
+    const sw=swapTone(n);if(sw)add(norm(sw),-1.5);
+    if(ascii(n))for(const w of model.plain.get(n)||[])add(w,0); // quên bỏ dấu
+    for(const w of confusions(n))add(w,.5);
+    for(const x of ['','\u0300','\u0301',HOI,NGA,'\u0323'])add(norm(place(o+r,x)),1.5);
+    for(const [x,w] of model.forms.get(o+'|'+t)||[]){
+      const k=r<x?r+' '+x:x+' '+r;let d=model.rimes.get(k);
+      if(d===undefined){d=distance(spread(r),spread(x),1.1);model.rimes.set(k,d);}
+      if(d<=1.1)add(w,d<.6?1:d<=.7?1:1.8);
+    }
+    if(o.length===1)for(const x of 'bcdđghklmnpqrstvx')if(x==='đ'&&o==='d'||x==='d'&&o==='đ'||adjacent(o,x))add(norm(place(x+r,t)),1.5);
+    list=[...out];model.near.set(n,list);return list;
+  }
+  const wordCount=w=>model.count[model.id.get(w)]||0;
+  function pairCount(a,b){
+    const i=model.id.get(a),j=model.id.get(b);
+    return (i===undefined||j===undefined?0:model.bi.get(i*SPAN+j)||0)+(pairs.get(a+' '+b)?COMPOUND:0);
+  }
+  function fit(left,w,right){
+    const p=(wordCount(w)+3)/model.total;
+    let s=left?Math.log((pairCount(left,w)+SMOOTH*p+.5)/(wordCount(left)+SMOOTH)):Math.log(p);
+    if(right)s+=Math.log((pairCount(w,right)+SMOOTH*(wordCount(right)+3)/model.total+.5)/(wordCount(w)+SMOOTH));
+    return s;
+  }
+  function guess(left,n,right,margin){
+    if(!left&&!right||left===n||right===n||left&&pairs.has(left+' '+n)||right&&pairs.has(n+' '+right))return null;
+    const base=fit(left,n,right);let best=null;
+    for(const [w,cost] of neighbours(n)){
+      const l=left?pairCount(left,w):0,r=right?pairCount(w,right):0;if(Math.max(l,r)<20)continue;
+      const gain=fit(left,w,right)-base-cost;
+      if(gain>margin&&(!best||gain>best.gain))best={w,gain,side:l>=r?-1:1};
+    }
+    return best;
+  }
+
   /* Gõ Telex bị sót: "khoong", "ddau". */
   function telex(word){
     const m=word.toLowerCase().match(/^([^aeiouyw]*)([a-z]+)$/);
@@ -137,7 +198,7 @@
     return out;
   }
   /* Trả về các chữ nghi sai: {start,end,word,fix,ignoreKey}. fix chỉ có khi đoán theo cả cụm hai chữ. */
-  function check(text,{ignored=new Set()}={}){
+  function check(text,{ignored=new Set(),margin=MARGIN}={}){
     if(!syllables)return [];
     const found=[];let offset=0;
     for(const line of text.split('\n')){
@@ -175,6 +236,16 @@
         const key=a.low+' '+b.low;if(ignored.has(key))continue;
         flag(da?a:b,db?b:a,key,{phrase:good,text:da&&db?good:da?ga:gb});
         done.add(i);done.add(i+1);
+      }
+      if(model)for(let i=0;i<t.length;i++){
+        const x=t[i];if(done.has(i)||!syllables.has(x.n)||ignored.has(x.low))continue;
+        if(/^\p{Lu}\P{Lu}*$/u.test(x.raw)&&i&&!/[.!?…:;"“”'‘’()\-–—]\s*$/u.test(line.slice(0,x.start)))continue; // tên riêng
+        const l=joined(i-1)&&!done.has(i-1)?i-1:-1,r=joined(i)&&!done.has(i+1)?i+1:-1;
+        const g=guess(l<0?'':t[l].n,x.n,r<0?'':t[r].n,margin);if(!g)continue;
+        const j=g.side<0?l:r,text=syllables.get(g.w),key=j<i?t[j].low+' '+x.low:x.low+' '+t[j].low;
+        if(ignored.has(key))continue;
+        flag(x,x,key,{phrase:j<i?t[j].low+' '+text:text+' '+t[j].low,text});
+        done.add(i);
       }
       offset+=line.length+1;
     }
@@ -227,9 +298,20 @@
     return /^\p{Lu}/u.test(source)?target[0].toLocaleUpperCase('vi-VN')+target.slice(1):target;
   }
 
-  const api={build,check,suggest,norm,misplaced,telex,likeCase};
+  const api={build,learnPairs,tokens,check,suggest,norm,misplaced,telex,likeCase};
   if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
 
+  const base=(document.currentScript&&document.currentScript.src)||'';
+  const PAIRS_URL=base?new URL('../data/spell-pairs.js?v=3.5.0',base).href:'./assets/data/spell-pairs.js?v=3.5.0';
+  let pairsLoading=null;
+  function loadPairs(){
+    return pairsLoading||(pairsLoading=new Promise((ok,fail)=>{
+      const s=document.createElement('script');s.src=PAIRS_URL;
+      s.onload=()=>{const data=root.__SAKALIS_SPELL_PAIRS;if(!data)return fail(new Error('empty'));learnPairs(data);delete root.__SAKALIS_SPELL_PAIRS;ok();};
+      s.onerror=()=>{s.remove();pairsLoading=null;fail(new Error('network'));};
+      document.head.appendChild(s);
+    }));
+  }
   const PREF='sakalis:spell-on',IGNORED='sakalis:spell-ignored';
   const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch{return d;}};
   const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}};
@@ -311,7 +393,7 @@
         const text=field.value,before=(text.slice(0,m.start).match(/([\p{L}\p{M}]+)[ \t]+$/u)||[])[1],after=(text.slice(m.end).match(/^[ \t]+([\p{L}\p{M}]+)/u)||[])[1];
         const options=m.fix?[{text:m.fix.text,label:m.fix.phrase}]:suggest(m.word,{before,after}).map(s=>({text:s,label:s}));
         pop.append(el('p','spell-title',options.length?'Có phải là:':'Chữ này có vẻ chưa đúng chính tả.'));
-        if(options.length){const box=el('div','spell-options');for(const o of options)box.append(button(o.label,'spell-option',()=>replace(m,o.text)));pop.append(box);}
+        if(options.length){const box=el('div','spell-options');for(const o of options)box.append(button(/\p{Ll}/u.test(m.word)?o.label:o.label.toLocaleUpperCase('vi-VN'),'spell-option',()=>replace(m,o.text)));pop.append(box);}
         const foot=el('div','spell-foot');
         foot.append(button('Giữ nguyên, đừng nhắc nữa','spell-ignore',()=>ignore(m)),button('Đóng','spell-close',close));
         pop.append(foot);pop.hidden=false;position(m.node);
@@ -358,7 +440,10 @@
     const apply=()=>{views.forEach(v=>{v.native();v.refresh();});status();};
     toggle?.addEventListener('click',()=>{on=!on;write(PREF,on);apply();});
     status();
-    root.SakalisRhyme.words().then(data=>{if(!syllables)build(data);ready=true;apply();},()=>{if(toggle)toggle.hidden=true;});
+    root.SakalisRhyme.words().then(data=>{if(!syllables)build(data);ready=true;apply();
+      // Chưa có kho cặp chữ thì vẫn nhắc theo từ điển; có rồi thì dò lại kỹ hơn.
+      loadPairs().then(()=>views.forEach(v=>v.run()),()=>{});
+    },()=>{if(toggle)toggle.hidden=true;});
     document.fonts?.ready.then(()=>views.forEach(v=>v.layout()));
     return {refresh:()=>views.forEach(v=>v.refresh()),layout:()=>views.forEach(v=>v.layout())};
   }

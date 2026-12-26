@@ -780,7 +780,7 @@
   function loadSpellAssets(){
     return spellAssets||(spellAssets=loadRhymeAssets().then(()=>new Promise((ok,fail)=>{
       const css=document.createElement('link');css.rel='stylesheet';css.href='./assets/css/spell-hint.css?v=3.4.0';document.head.appendChild(css);
-      const js=document.createElement('script');js.src='./assets/js/spell-hint.js?v=3.4.0';js.onload=ok;js.onerror=()=>{js.remove();css.remove();fail(new Error('spell'));};document.head.appendChild(js);
+      const js=document.createElement('script');js.src='./assets/js/spell-hint.js?v=3.5.0';js.onload=ok;js.onerror=()=>{js.remove();css.remove();fail(new Error('spell'));};document.head.appendChild(js);
     })).catch(e=>{spellAssets=null;throw e;}));
   }
   function mountSpell(){
