@@ -1,0 +1,30 @@
+@charset "UTF-8";
+/* Sakalis - nhắc lỗi chính tả. Dùng chung cho admin.html và phòng sáng tác trong trang đọc. */
+.spell-wrap{position:relative}
+.spell-wrap>textarea{position:relative;z-index:1}
+.spell-mirror{position:absolute;z-index:0;box-sizing:border-box;margin:0;overflow:hidden;pointer-events:none;border:0 solid transparent;color:transparent;white-space:pre-wrap;overflow-wrap:break-word;user-select:none}
+.spell-mirror mark{color:transparent;background:rgba(226,163,62,.26);box-shadow:inset 0 -2px 0 rgba(196,120,28,.8);border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.spell-mirror mark.is-open{background:rgba(226,163,62,.5)}
+.spell-pop{position:absolute;z-index:95;width:max-content;max-width:min(310px,100%);padding:11px 13px 7px;background:var(--panel,#fffefb);color:var(--text,#27362e);border:1px solid var(--line,#d9ddd2);border-radius:10px;box-shadow:0 10px 32px #13271c30;font:13px/1.5 "Segoe UI",Arial,sans-serif;text-align:left}
+.spell-pop[hidden]{display:none!important}
+.spell-pop p.spell-title{margin:0 0 5px;font-size:12px;color:var(--sub,#66766a)}
+.spell-pop button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.spell-options{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.spell-pop .spell-option{padding:4px 11px;min-height:36px;border:1px solid var(--line,#d9ddd2);border-radius:8px;font:18px/1.4 Cambria,"Times New Roman",serif}
+.spell-pop .spell-option:hover{background:var(--panel2,#eef3ea)}
+.spell-foot{display:flex;justify-content:space-between;gap:16px}
+.spell-foot button{padding:7px 0;font-size:12px;color:var(--sub,#66766a);text-decoration:underline;text-underline-offset:3px}
+.spell-foot button:hover{color:var(--text,#27362e)}
+.spell-pop button:focus-visible{outline:2px solid #8bab92;outline-offset:1px}
+.spell-count{display:inline-block;min-width:18px;margin-left:5px;padding:0 5px;border-radius:9px;background:rgba(226,163,62,.32);font-size:11px;line-height:18px;text-align:center}
+.spell-count[hidden]{display:none!important}
+.studio-btn .spell-count{margin-left:0}
+.tool-button.spell-toggle{display:inline-flex;align-items:center;padding:0 9px;white-space:nowrap}
+.tool-button.spell-toggle[aria-pressed=true]{background:#e6eee4;color:var(--pine)}
+.studio-btn.spell-toggle[aria-pressed=true]{background:var(--panel2);border-color:var(--accent)}
+.studio-actions{flex-wrap:wrap}
+.studio-actions .studio-btn{white-space:nowrap}
+@media(min-width:701px){.studio-actions{flex:none}}
+@media(max-width:560px){.studio-actions{gap:6px}.studio-actions .studio-btn{padding:10px 9px;gap:5px}.studio-actions .studio-btn svg{display:none}}
+.tool-button.spell-toggle{flex:none}
+@media(min-width:1081px) and (max-width:1280px){.focus-button span{display:none}}

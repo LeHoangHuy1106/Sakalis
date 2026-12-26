@@ -72,12 +72,12 @@
 
   const base=(document.currentScript&&document.currentScript.src)||'';
   const DATA_URL=base?new URL('../data/rhyme-words.js?v=3.3.0',base).href:'./assets/data/rhyme-words.js?v=3.3.0';
-  let loading=null;
+  let loading=null,words=null;
   function load(){
     if(index)return Promise.resolve();
     return loading||(loading=new Promise((ok,fail)=>{
       const s=document.createElement('script');s.src=DATA_URL;
-      s.onload=()=>{const data=root.__SAKALIS_RHYME_WORDS;if(!data){loading=null;fail(new Error('empty'));return;}buildIndex(data);delete root.__SAKALIS_RHYME_WORDS;ok();};
+      s.onload=()=>{const data=root.__SAKALIS_RHYME_WORDS;if(!data){loading=null;fail(new Error('empty'));return;}words=data;buildIndex(data);delete root.__SAKALIS_RHYME_WORDS;ok();};
       s.onerror=()=>{s.remove();loading=null;fail(new Error('network'));};
       document.head.appendChild(s);
     }));
@@ -194,5 +194,5 @@
     sync();if(vv)onViewport();start();
     return {refresh(){manual=false;holdOnce=false;word='';follow();},sync};
   }
-  root.SakalisRhyme={...api,mount};
+  root.SakalisRhyme={...api,mount,words:()=>load().then(()=>words)}; // words: kho từ thô, spell-hint.js dùng chung
 })(typeof window!=='undefined'?window:globalThis);

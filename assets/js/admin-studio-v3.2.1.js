@@ -17,6 +17,7 @@ let currentUser=null,busy=false;
 let edited=false,autosaveTimer=null,fontSize=21;
 let poemImeComposing=false;
 let rhymes=null; // bảng gợi ý vần, xem rhyme-suggest.js
+let spell=null; // nhắc chính tả, xem spell-hint.js
 const companionFallback=new Map();
 const yearOfPoem=p=>String(p?.started_at||'').slice(0,4);
 function editorProse(p){
@@ -270,7 +271,7 @@ function setEditor(values,{id=null,draftId=null,draft=null,trashed=false}={}){
   $('#discardDraft').hidden=!draft||trashed;
   updateEditorActions();
   updateWritingStats();updatePaperDate();renderResults();
-  rhymes?.refresh();
+  rhymes?.refresh();spell?.refresh();
 }
 function updateEditorActions(){
   const trashed=selectedTrashed;
@@ -513,7 +514,7 @@ function initStudioMusic(){
 }
 
 function setSidebarTab(tab){sidebarTab=tab;for(const button of document.querySelectorAll('#sidebarTabs button')){const current=button.dataset.tab===tab;button.classList.toggle('active',current);button.setAttribute('aria-pressed',String(current));}renderResults();}
-function adjustFont(n){fontSize=Math.max(17,Math.min(28,fontSize+n));document.documentElement.style.setProperty('--poem-font-size',fontSize+'px');$('#fontSizeValue').textContent=fontSize;try{localStorage.setItem(fontSizeKey,String(fontSize));}catch{}}
+function adjustFont(n){fontSize=Math.max(17,Math.min(28,fontSize+n));document.documentElement.style.setProperty('--poem-font-size',fontSize+'px');$('#fontSizeValue').textContent=fontSize;try{localStorage.setItem(fontSizeKey,String(fontSize));}catch{}spell?.layout();}
 async function setup(){
   try{
     const response=await fetch('./assets/data/sakalis.json',{cache:'default'});
@@ -566,6 +567,7 @@ async function setup(){
   $('#focusToggle').addEventListener('click',()=>{const active=document.body.classList.toggle('focus-mode');$('#focusToggle').setAttribute('aria-pressed',String(active));$('#focusToggle').title=active?'Thoát chế độ tập trung':'Ẩn các thanh bên để tập trung viết';rhymes?.sync();requestAnimationFrame(fitPoemPage);});
   // Cột phải cố định khi đủ rộng; màn hình nhỏ hoặc chế độ tập trung thì mở bằng nút Vần.
   rhymes=window.SakalisRhyme?.mount({textarea:poemField,host:$('#rhymePanel'),toggle:$('#rhymeToggle'),docked:()=>window.matchMedia('(min-width:1081px)').matches&&!document.body.classList.contains('focus-mode')})||null;
+  spell=window.SakalisRhyme&&window.SakalisSpell?.mount({fields:[poemField,$('#proseContent')],toggle:$('#spellToggle')})||null;
   $('#detailsToggle').addEventListener('click',()=>$('#detailsPane').classList.toggle('open'));
   $('#closeDetails').addEventListener('click',()=>$('#detailsPane').classList.remove('open'));
   $('#importBasePoems').addEventListener('click',importBaseLibrary);$('#importBasePoems').disabled=true;
