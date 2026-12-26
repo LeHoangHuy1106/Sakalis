@@ -16,6 +16,7 @@ let base=[],remote=[],catalog=[],trash=[],selectedId=null,activeDraftId=null,sel
 let currentUser=null,busy=false;
 let edited=false,autosaveTimer=null,fontSize=21;
 let poemImeComposing=false;
+let rhymes=null; // bảng gợi ý vần, xem rhyme-suggest.js
 const companionFallback=new Map();
 const yearOfPoem=p=>String(p?.started_at||'').slice(0,4);
 function editorProse(p){
@@ -269,6 +270,7 @@ function setEditor(values,{id=null,draftId=null,draft=null,trashed=false}={}){
   $('#discardDraft').hidden=!draft||trashed;
   updateEditorActions();
   updateWritingStats();updatePaperDate();renderResults();
+  rhymes?.refresh();
 }
 function updateEditorActions(){
   const trashed=selectedTrashed;
@@ -561,7 +563,9 @@ async function setup(){
   $('#clearEnd').addEventListener('click',()=>{setPoemDate('endedAt','');markDirty();});
   $('#fontSmaller').addEventListener('click',()=>adjustFont(-1));
   $('#fontLarger').addEventListener('click',()=>adjustFont(1));
-  $('#focusToggle').addEventListener('click',()=>{const active=document.body.classList.toggle('focus-mode');$('#focusToggle').setAttribute('aria-pressed',String(active));$('#focusToggle').title=active?'Thoát chế độ tập trung':'Ẩn các thanh bên để tập trung viết';requestAnimationFrame(fitPoemPage);});
+  $('#focusToggle').addEventListener('click',()=>{const active=document.body.classList.toggle('focus-mode');$('#focusToggle').setAttribute('aria-pressed',String(active));$('#focusToggle').title=active?'Thoát chế độ tập trung':'Ẩn các thanh bên để tập trung viết';rhymes?.sync();requestAnimationFrame(fitPoemPage);});
+  // Cột phải cố định khi đủ rộng; màn hình nhỏ hoặc chế độ tập trung thì mở bằng nút Vần.
+  rhymes=window.SakalisRhyme?.mount({textarea:poemField,host:$('#rhymePanel'),toggle:$('#rhymeToggle'),docked:()=>window.matchMedia('(min-width:1081px)').matches&&!document.body.classList.contains('focus-mode')})||null;
   $('#detailsToggle').addEventListener('click',()=>$('#detailsPane').classList.toggle('open'));
   $('#closeDetails').addEventListener('click',()=>$('#detailsPane').classList.remove('open'));
   $('#importBasePoems').addEventListener('click',importBaseLibrary);$('#importBasePoems').disabled=true;

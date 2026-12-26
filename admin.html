@@ -16,10 +16,12 @@
   <link rel="icon" href="./favicon.ico">
   <link rel="stylesheet" href="./assets/css/admin.css?v=sheets-netlify-2.9.0">
   <link rel="stylesheet" href="./assets/css/youtube-playlist.css?v=sheets-netlify-2.9.0">
+  <link rel="stylesheet" href="./assets/css/rhyme-suggest.css?v=3.3.0">
   <script src="./sheets-config.js?v=sheets-netlify-2.9.0"></script>
   <script src="./assets/js/sheets-client.js?v=sheets-netlify-2.9.0"></script>
   <script defer src="./assets/js/youtube-playlist.js?v=sheets-netlify-2.9.0"></script>
-  <script type="module" src="./assets/js/admin-studio-v3.2.1.js?v=3.2.1"></script>
+  <script defer src="./assets/js/rhyme-suggest.js?v=3.3.0"></script>
+  <script type="module" src="./assets/js/admin-studio-v3.2.1.js?v=3.3.0"></script>
 </head>
 <body>
   <header class="topbar">
@@ -100,6 +102,7 @@
               <span id="fontSizeValue" class="font-size-value">21</span>
               <button class="tool-button font-button" id="fontLarger" type="button" title="Phóng to chữ thơ" aria-label="Phóng to chữ thơ">A+</button>
               <span class="tool-divider"></span>
+              <button class="tool-button rhyme-toggle" id="rhymeToggle" type="button" aria-pressed="false" title="Hiện gợi ý vần">Vần</button>
               <button class="tool-button focus-button" id="focusToggle" type="button" aria-pressed="false" title="Ẩn các thanh bên để tập trung viết">▣ <span>Chế độ tập trung</span></button>
               <button class="tool-button details-toggle" id="detailsToggle" type="button" aria-label="Hiện hoặc ẩn thông tin tác phẩm">☷</button>
             </div>
@@ -143,6 +146,8 @@
           </form>
         </section>
 
+        <div class="side-column">
+        <aside id="rhymePanel" hidden></aside>
         <aside class="details-pane" id="detailsPane" aria-label="Thông tin và tiến trình tác phẩm">
           <div class="details-header"><div class="eyebrow">THÔNG TIN TÁC PHẨM</div><button id="closeDetails" type="button" class="hide-details" title="Ẩn thông tin" aria-label="Ẩn thông tin">×</button></div>
           <div class="state-panel"><span class="state-dot"></span><div><strong id="poemState">Bản nháp</strong><p id="poemStateDescription">Nội dung vẫn nằm trên máy của mày.</p></div></div>
@@ -183,6 +188,7 @@
           <div class="trash-information">Bài đã xóa được chuyển vào <b>Thùng rác Google Sheets</b> để khôi phục. Dữ liệu không bị xóa vĩnh viễn.</div>
           <div class="quiet-quote">“Mỗi bài thơ là một khoảng trời, không nhất thiết phải vội hoàn thành.” <span>✦</span></div>
         </aside>
+        </div>
       </div>
 
       <details class="utilities" id="utilities">

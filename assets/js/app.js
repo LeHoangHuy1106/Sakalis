@@ -762,9 +762,26 @@
     updateAuditRows();
   }
   function renderStudio(){
-    $('#mainContent').innerHTML=`<section class="studio-view"><div class="studio-container"><div class="studio-head"><div><span class="eyebrow">SAKALIS STUDIO · VIẾT CHO RIÊNG MÌNH</span><h1>Một trang giấy mới.</h1><p>Viết nháp offline hoặc xác thực quản trị để sửa và đồng bộ bài thơ.</p><p><a class="studio-cloud-link" href="./admin.html">${icon('feather','sm')} Mở trình quản lý & đồng bộ Google Sheets</a></p></div><div class="studio-actions"><button class="studio-btn" type="button" data-action="draft-clear">${icon('x','sm')}Xóa nháp</button><button class="studio-btn primary" type="button" data-action="draft-export">${icon('download','sm')}Xuất .txt</button></div></div>
-    <div class="draft-paper"><input id="draftTitle" type="text" placeholder="Tên bài thơ..." value="${escapeHTML(S.draft.title)}" maxlength="150" aria-label="Tên bài thơ"/><textarea id="draftBody" placeholder="Một dòng thơ bắt đầu từ đây..." aria-label="Nội dung bản nháp"></textarea></div><p class="draft-note">Bản nháp ở khung này chỉ lưu cục bộ. Mở “Quản lý & đồng bộ Google Sheets” để lưu tác phẩm lên đám mây.</p></div></section>`;
+    $('#mainContent').innerHTML=`<section class="studio-view"><div class="studio-container"><div class="studio-head"><div><span class="eyebrow">SAKALIS STUDIO · VIẾT CHO RIÊNG MÌNH</span><h1>Một trang giấy mới.</h1><p>Viết nháp offline hoặc xác thực quản trị để sửa và đồng bộ bài thơ.</p><p><a class="studio-cloud-link" href="./admin.html">${icon('feather','sm')} Mở trình quản lý & đồng bộ Google Sheets</a></p></div><div class="studio-actions"><button class="studio-btn rhyme-toggle" id="draftRhymeToggle" type="button" aria-pressed="false">${icon('feather','sm')}Gợi ý vần</button><button class="studio-btn" type="button" data-action="draft-clear">${icon('x','sm')}Xóa nháp</button><button class="studio-btn primary" type="button" data-action="draft-export">${icon('download','sm')}Xuất .txt</button></div></div>
+    <div class="draft-layout"><div class="draft-paper"><input id="draftTitle" type="text" placeholder="Tên bài thơ..." value="${escapeHTML(S.draft.title)}" maxlength="150" aria-label="Tên bài thơ"/><textarea id="draftBody" placeholder="Một dòng thơ bắt đầu từ đây..." aria-label="Nội dung bản nháp"></textarea></div><aside id="draftRhymes" hidden></aside></div><p class="draft-note">Bản nháp ở khung này chỉ lưu cục bộ. Mở “Quản lý & đồng bộ Google Sheets” để lưu tác phẩm lên đám mây.</p></div></section>`;
     $('#draftBody').value=S.draft.body;
+    mountRhymes();
+  }
+  /* Gợi ý vần chỉ được tải khi mở phòng sáng tác, để phòng đọc không nặng thêm. */
+  let rhymeAssets=null;
+  function loadRhymeAssets(){
+    return rhymeAssets||(rhymeAssets=new Promise((ok,fail)=>{
+      const css=document.createElement('link');css.rel='stylesheet';css.href='./assets/css/rhyme-suggest.css?v=3.3.0';document.head.appendChild(css);
+      const js=document.createElement('script');js.src='./assets/js/rhyme-suggest.js?v=3.3.0';js.onload=ok;js.onerror=()=>{js.remove();css.remove();rhymeAssets=null;fail(new Error('rhyme'));};document.head.appendChild(js);
+    }));
+  }
+  function mountRhymes(){
+    const host=$('#draftRhymes'),textarea=$('#draftBody'),toggle=$('#draftRhymeToggle');
+    loadRhymeAssets().then(()=>{
+      if(!host.isConnected)return;
+      // Đo bề rộng thật của khung viết, vì phòng đọc còn có các thanh bên.
+      window.SakalisRhyme.mount({textarea,host,toggle,docked:()=>(host.closest('.studio-container')?.clientWidth||0)>=700});
+    }).catch(()=>{toggle.hidden=true;toast('Không tải được phần gợi ý vần.');});
   }
   function draftSave(){S.draft={title:$('#draftTitle')?.value||'',body:$('#draftBody')?.value||''};safeSet('draft',S.draft);}
   function exportDraft(){draftSave();if(!tidy(S.draft.title)&&!tidy(S.draft.body)){toast('Chưa có nội dung để xuất.');return;}
